@@ -7,6 +7,7 @@ export const showcaseCategories: ShowcaseCategory[] = [
   {
     title: "Layout & Structure",
     items: [
+      { id: "infocard", label: "InfoCard" },
       { id: "panel", label: "Panel" },
       { id: "card", label: "Card" },
       { id: "accordion", label: "Accordion" },
