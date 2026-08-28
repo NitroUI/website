@@ -15,6 +15,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { showcaseCategories } from "../config/categories";
+import routes from "../config/routes";
 
 const navItems = [
   { id: "overview", label: "Overview", href: "/" },
@@ -125,7 +126,7 @@ export default function AppLayout() {
             footer={
               <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
                 <StatusDot variant="online" label="Ready" />
-                <span>39 components</span>
+                <span>{routes[0].children.length - 2}</span>
               </div>
             }
             className="overflow-hidden rounded-3xl shadow-sm"
