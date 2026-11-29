@@ -60,10 +60,9 @@ import AppLayout from "../components/AppLayout";
 
 const routes: RouteObject[] = [
   {
-    path: "/",
     Component: AppLayout,
     children: [
-      { index: true, Component: Overview, },
+      { path: "docs", Component: Overview },
 
       { path: "components/infocard", Component: InfoCard },
       { path: "components/panel", Component: Panel },
