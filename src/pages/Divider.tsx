@@ -12,7 +12,7 @@ export default function DividerPage() {
       { name: "label", type: "string", default: "—", description: "Optional centered text badge" },
       { name: "className", type: "string", default: "''", description: "Style customizations" },
     ],
-    code: "import { Divider } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"space-y-6\">\n      <Divider />\n      <Divider label=\"OR CONTINUE WITH\" />\n      <Divider label=\"✨ FEATURED SECTION ✨\" />\n    </div>\n  );\n}",
+    code: "import { Divider } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"space-y-6\">\n      <Divider />\n      <Divider label=\"OR CONTINUE WITH\" />\n      <Divider label=\"FEATURED SECTION\" />\n    </div>\n  );\n}",
     renderDemo: () => (
       <div className="space-y-6 py-4">
         <div>
@@ -34,7 +34,7 @@ export default function DividerPage() {
         <div>
           <p className="text-xs font-semibold text-fg-muted mb-2">Divider with Icon/Special Emoji Label</p>
           <div className="bg-surface p-4 border border-line rounded-xl">
-            <Divider label="✨ FEATURED SECTION ✨" />
+            <Divider label="FEATURED SECTION" />
           </div>
         </div>
       </div>
