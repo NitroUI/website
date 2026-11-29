@@ -1,6 +1,7 @@
 import type { RouteObject } from "react-router-dom";
 
 import {
+  Landing,
   Overview,
   InfoCard,
   Panel,
@@ -59,6 +60,7 @@ import {
 import AppLayout from "../components/AppLayout";
 
 const routes: RouteObject[] = [
+  { path: "/", Component: Landing },
   {
     Component: AppLayout,
     children: [
@@ -118,10 +120,9 @@ const routes: RouteObject[] = [
       { path: "components/kbd", Component: Kbd },
       { path: "components/codesnippet", Component: CodeSnippet },
 
-
-      { path: "*", Component: Overview, },
     ],
   },
+  { path: "*", Component: Landing },
 ];
 
 export default routes;

@@ -52,3 +52,4 @@ export { default as Toast } from "./Toast";
 export { default as DataTable } from "./DataTable";
 export { default as Kbd } from "./Kbd";
 export { default as CodeSnippet } from "./CodeSnippet";
+export { default as Landing } from "./Landing";
