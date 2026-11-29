@@ -30,9 +30,9 @@ export default function NavbarPage() {
     code: "import React, { useState } from \"react\";\nimport { Navbar, Button } from \"@nitrobrain/ui\";\nimport { Sparkles } from \"lucide-react\";\n\nexport default function Example() {\n  const [active, setActive] = useState(\"dash\");\n\n  const items = [\n    { id: \"dash\", label: \"Dashboard\", href: \"#\" },\n    { id: \"billing\", label: \"Billing\", href: \"#\" },\n    { id: \"support\", label: \"Support\", href: \"#\" }\n  ];\n\n  return (\n    <Navbar\n      surface=\"glass\"\n      logo={\n        <span className=\"font-bold flex items-center gap-1.5\">\n          <Sparkles className=\"h-4 w-4\" /> NitroUI\n        </span>\n      }\n      items={items}\n      activeItemId={active}\n      onItemClick={(item) => setActive(item.id)}\n      endSlot={<Button size=\"sm\">Register</Button>}\n    />\n  );\n}",
     renderDemo: (state, setState) => {
       const items = [
-        { id: "f1", label: "Dashboard", href: "#" },
-        { id: "f2", label: "Billing", href: "#" },
-        { id: "f3", label: "Support", href: "#" },
+        { id: "f1", label: "Dashboard", href: "" },
+        { id: "f2", label: "Billing", href: "" },
+        { id: "f3", label: "Support", href: "" },
       ];
       return (
         <div className="space-y-6">
