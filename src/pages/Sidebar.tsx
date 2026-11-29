@@ -48,7 +48,9 @@ export default function SidebarPage() {
             onItemSelect={(id) => setState({ sidebarItemDemo: id })}
             logo={<span className="font-semibold text-info flex items-center gap-1.5"><Layers className="h-4 w-4" /> CloudConsole</span>}
             footer={<span className="text-[10px] text-fg-subtle">Host: aws-us-east-2</span>}
+            className="rounded-2xl border border-line"
           />
+
           <div className="bg-surface border rounded-2xl p-6 text-sm space-y-4 border-line">
             <p className="font-medium text-fg">Dynamic Sandbox Selection Context</p>
             <p>Active Menu Item ID: <strong className="text-info">{state.sidebarItemDemo || "over"}</strong></p>
@@ -61,7 +63,7 @@ export default function SidebarPage() {
       );
     },
   };
-  
+
   return (
     <ShowcasePageLayout
       name={item.name}
