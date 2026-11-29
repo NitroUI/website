@@ -21,7 +21,7 @@ export default function InputsPage() {
     renderDemo: (state, setState) => (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Input Types and Interactions</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Input Types and Interactions</p>
           <div className="grid gap-4 md:grid-cols-3">
             <Input
               label="Standard Text Field"
@@ -46,7 +46,7 @@ export default function InputsPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Style Variants (Outlined vs Filled)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Style Variants (Outlined vs Filled)</p>
           <div className="grid gap-4 md:grid-cols-2">
             <Input
               label="Outlined Input (Default)"

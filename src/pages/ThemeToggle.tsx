@@ -11,7 +11,7 @@ export default function ThemetogglePage() {
     props: [],
     code: "import { ThemeToggle } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <span>Toggle Theme:</span>\n      <ThemeToggle />\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="p-4 border border-slate-200 rounded-2xl bg-white flex justify-center max-w-[120px] mx-auto">
+      <div className="p-4 border border-line rounded-2xl bg-surface flex justify-center max-w-sm mx-auto">
         <ThemeToggle />
       </div>
     ),

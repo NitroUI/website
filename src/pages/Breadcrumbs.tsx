@@ -13,14 +13,14 @@ export default function BreadcrumbsPage() {
     ],
     code: "import { Breadcrumbs } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  const items = [\n    { label: \"Home\", href: \"/\" },\n    { label: \"Components\", href: \"/components\" },\n    { label: \"Breadcrumbs\" }\n  ];\n\n  return <Breadcrumbs items={items} />;\n}",
     renderDemo: () => (
-      <div className="space-y-6 bg-white p-6 border border-slate-100 rounded-xl">
+      <div className="space-y-6 bg-surface p-6 border border-line rounded-xl">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Single Level Path</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Single Level Path</p>
           <Breadcrumbs items={[{ label: "Overview Console" }]} />
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Multi-Level Navigation Path</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Multi-Level Navigation Path</p>
           <Breadcrumbs
             items={[
               { label: "Home", href: "#" },
@@ -31,7 +31,7 @@ export default function BreadcrumbsPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Deep Nesting Path</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Deep Nesting Path</p>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "#" },

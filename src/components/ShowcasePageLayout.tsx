@@ -83,7 +83,7 @@ function ShowcasePageLayout<
   } as unknown as T,
 }: ShowcasePageLayoutProps<T>) {
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-6">
       <InfoCard title={name} description={description} />
 
       <Panel
@@ -100,7 +100,7 @@ function ShowcasePageLayout<
         title="Live Playground"
         description="Interact with the live component variants, sizes, and states."
       >
-        <div className="p-6 border border-slate-100 rounded-2xl bg-white/50 backdrop-blur">
+        <div className="rounded-2xl border border-line bg-inset p-6">
           <SandboxWrapper initialState={initialState} render={renderDemo} />
         </div>
       </Panel>

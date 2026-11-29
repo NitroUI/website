@@ -14,8 +14,8 @@ export default function TimelinePage() {
     code: "import { Timeline } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  const items = [\n    { id: \"1\", title: \"Git pull main branch\", timestamp: \"08:15 AM\" },\n    { id: \"2\", title: \"npm install dependencies\", timestamp: \"08:18 AM\" },\n    { id: \"3\", title: \"Vite dev server startup\", timestamp: \"08:20 AM\" }\n  ];\n\n  return <Timeline items={items} />;\n}",
     renderDemo: () => (
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white p-6 border border-slate-100 rounded-xl">
-          <p className="text-xs font-semibold text-slate-500 mb-3">Simple Timeline Logs (Title + Timestamps)</p>
+        <div className="bg-surface p-6 border border-line rounded-xl">
+          <p className="text-xs font-semibold text-fg-muted mb-3">Simple Timeline Logs (Title + Timestamps)</p>
           <Timeline
             items={[
               { id: "l1", title: "Git pull master branch", timestamp: "08:15 AM" },
@@ -25,8 +25,8 @@ export default function TimelinePage() {
           />
         </div>
 
-        <div className="bg-white p-6 border border-slate-100 rounded-xl">
-          <p className="text-xs font-semibold text-slate-500 mb-3">Detailed History Timeline (with descriptions)</p>
+        <div className="bg-surface p-6 border border-line rounded-xl">
+          <p className="text-xs font-semibold text-fg-muted mb-3">Detailed History Timeline (with descriptions)</p>
           <Timeline
             items={[
               { id: "h1", title: "Security Vulnerability Found", timestamp: "Yesterday, 04:30 PM", description: "Cross-Site Scripting (XSS) threat detected in input fields sanitizer middleware." },

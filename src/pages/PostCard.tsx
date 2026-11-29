@@ -22,9 +22,9 @@ export default function PostcardPage() {
     ],
     code: "import { PostCard } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <PostCard\n      title=\"Building Design Systems\"\n      description=\"How modular architectures elevate productivity across teams.\"\n      date=\"2026-08-23\"\n      views={42000}\n      imageUrl=\"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60\"\n      tags={[\"Design\", \"React\", \"Architecture\"]}\n    />\n  );\n}",
     renderDemo: () => (
-      <div className="space-y-8">
+      <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">All Style Variants (PostCard)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">All Style Variants (PostCard)</p>
           <div className="grid gap-6 md:grid-cols-2">
             <PostCard
               variant="default"
@@ -58,7 +58,7 @@ export default function PostcardPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Orientation Alignments (Vertical vs Horizontal)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Orientation Alignments (Vertical vs Horizontal)</p>
           <div className="grid gap-6 md:grid-cols-2">
             <PostCard
               orientation="vertical"

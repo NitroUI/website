@@ -17,8 +17,8 @@ export default function ListgroupPage() {
     renderDemo: (state, setState) => (
       <div className="space-y-6">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="bg-white p-4 border border-slate-100 rounded-xl">
-            <p className="text-xs font-semibold text-slate-500 mb-3">Simple List (Label only)</p>
+          <div className="bg-surface p-4 border border-line rounded-xl">
+            <p className="text-xs font-semibold text-fg-muted mb-3">Simple List (Label only)</p>
             <ListGroup
               items={[
                 { id: "op1", label: "Option One" },
@@ -30,8 +30,8 @@ export default function ListgroupPage() {
             />
           </div>
 
-          <div className="bg-white p-4 border border-slate-100 rounded-xl">
-            <p className="text-xs font-semibold text-slate-500 mb-3">Detailed Selectable List (Label + Description)</p>
+          <div className="bg-surface p-4 border border-line rounded-xl">
+            <p className="text-xs font-semibold text-fg-muted mb-3">Detailed Selectable List (Label + Description)</p>
             <ListGroup
               items={[
                 { id: "db1", label: "PostgreSQL Database", description: "Primary relational database hosting profiles and accounts." },
@@ -44,8 +44,8 @@ export default function ListgroupPage() {
           </div>
         </div>
 
-        <div className="text-xs text-slate-500 font-medium">
-          Active detailed choice: <strong className="text-slate-900">{state.listGroupSelection || "db1"}</strong> | Simple Choice: <strong className="text-slate-900">{state.listSimpleSelection || "op1"}</strong>
+        <div className="text-xs text-fg-muted font-medium">
+          Active detailed choice: <strong className="text-fg">{state.listGroupSelection || "db1"}</strong> | Simple Choice: <strong className="text-fg">{state.listSimpleSelection || "op1"}</strong>
         </div>
       </div>
     ),

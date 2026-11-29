@@ -17,7 +17,7 @@ export default function AccordionPage() {
     renderDemo: () => (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Standard Single Selection Accordion</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Standard Single Selection Accordion</p>
           <Accordion
             items={[
               { id: "1", header: "Why choose NitroUI?", content: "It offers a rich design system, custom typography, full typesafety, and standard layouts optimized for client responsiveness." },
@@ -28,7 +28,7 @@ export default function AccordionPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Multi-Expandable Accordion with Pre-opened Section</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Multi-Expandable Accordion with Pre-opened Section</p>
           <Accordion
             allowMultiple
             defaultOpenIds={["sec-a", "sec-c"]}

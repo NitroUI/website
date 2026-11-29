@@ -15,9 +15,9 @@ export default function BadgePage() {
     ],
     code: "import { Badge } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"flex gap-2\">\n      <Badge variant=\"primary\">Primary</Badge>\n      <Badge variant=\"success\">Completed</Badge>\n      <Badge variant=\"warning\">In Progress</Badge>\n      <Badge variant=\"danger\">Error</Badge>\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="space-y-6 bg-white p-6 border rounded-xl">
+      <div className="space-y-6 bg-surface p-6 border rounded-xl border-line">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Color Variants</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Color Variants</p>
           <div className="flex flex-wrap gap-2 items-center">
             <Badge variant="neutral">Neutral</Badge>
             <Badge variant="primary">Primary</Badge>
@@ -29,7 +29,7 @@ export default function BadgePage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Sizing Scale</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Sizing Scale</p>
           <div className="flex flex-wrap gap-2 items-center">
             <Badge size="sm">Small size</Badge>
             <Badge size="md">Medium size</Badge>
@@ -38,7 +38,7 @@ export default function BadgePage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Rounded Borders options</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Rounded Borders options</p>
           <div className="flex flex-wrap gap-2 items-center">
             <Badge rounded={false} variant="primary">Square (rounded-md)</Badge>
             <Badge rounded variant="primary">Pill (rounded-full)</Badge>

@@ -21,8 +21,8 @@ export default function SwitchPage() {
       return (
         <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-3">All Color Variants (When Checked)</p>
-            <div className="flex flex-wrap gap-4 items-center bg-white p-4 border rounded-xl">
+            <p className="text-xs font-semibold text-fg-muted mb-3">All Color Variants (When Checked)</p>
+            <div className="flex flex-wrap gap-4 items-center bg-surface p-4 border rounded-xl border-line">
               <Switch label="Primary" variant="primary" checked={active} onChange={(v) => setState({ switchVal: v })} />
               <Switch label="Secondary" variant="secondary" checked={active} onChange={(v) => setState({ switchVal: v })} />
               <Switch label="Success" variant="success" checked={active} onChange={(v) => setState({ switchVal: v })} />
@@ -34,8 +34,8 @@ export default function SwitchPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-3">Size Variations</p>
-            <div className="flex flex-wrap gap-4 items-center bg-white p-4 border rounded-xl">
+            <p className="text-xs font-semibold text-fg-muted mb-3">Size Variations</p>
+            <div className="flex flex-wrap gap-4 items-center bg-surface p-4 border rounded-xl border-line">
               <Switch label="Small Size (sm)" size="sm" checked={active} onChange={(v) => setState({ switchVal: v })} />
               <Switch label="Medium Size (md)" size="md" checked={active} onChange={(v) => setState({ switchVal: v })} />
               <Switch label="Large Size (lg)" size="lg" checked={active} onChange={(v) => setState({ switchVal: v })} />
@@ -43,8 +43,8 @@ export default function SwitchPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-3">Disabled Switch State</p>
-            <div className="flex flex-wrap gap-4 items-center bg-white p-4 border rounded-xl">
+            <p className="text-xs font-semibold text-fg-muted mb-3">Disabled Switch State</p>
+            <div className="flex flex-wrap gap-4 items-center bg-surface p-4 border rounded-xl border-line">
               <Switch label="Disabled (Off)" disabled checked={false} onChange={() => {}} />
               <Switch label="Disabled (On)" disabled checked={true} onChange={() => {}} />
             </div>

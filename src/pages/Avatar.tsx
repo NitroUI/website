@@ -16,10 +16,10 @@ export default function AvatarPage() {
     ],
     code: "import { Avatar } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Avatar name=\"Ada Lovelace\" size=\"lg\" />\n      <Avatar name=\"Grace Hopper\" shape=\"rounded\" />\n      <Avatar name=\"Alan Turing\" shape=\"square\" />\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="space-y-6 bg-white p-6 border rounded-xl">
+      <div className="space-y-6 bg-surface p-6 border rounded-xl border-line">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-slate-500">Avatar Shapes (Circle, Rounded, Square)</p>
+            <p className="text-xs font-semibold text-fg-muted">Avatar Shapes (Circle, Rounded, Square)</p>
             <div className="flex gap-4 items-center">
               <Avatar name="Grace Hopper" shape="circle" />
               <Avatar name="Grace Hopper" shape="rounded" />
@@ -28,7 +28,7 @@ export default function AvatarPage() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-slate-500">Avatar Sizes (Small, Medium, Large)</p>
+            <p className="text-xs font-semibold text-fg-muted">Avatar Sizes (Small, Medium, Large)</p>
             <div className="flex gap-4 items-center">
               <Avatar name="Alan Turing" size="sm" />
               <Avatar name="Alan Turing" size="md" />

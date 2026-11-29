@@ -154,23 +154,23 @@ export default function OverviewPage() {
   const carouselSlides = [
     <div
       key="slide-1"
-      className="grid gap-4 bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-white sm:grid-cols-[1.1fr_0.9fr] h-full"
+      className="grid gap-4 bg-elevated p-6 text-fg sm:grid-cols-[1.1fr_0.9fr] h-full"
     >
       <div>
-        <p className="text-xs uppercase tracking-[0.25em] text-slate-300">Slide 01</p>
+        <p className="text-xs text-fg-subtle">Slide 01</p>
         <h3 className="mt-2 text-2xl font-semibold tracking-tight">A sharp card inside a carousel</h3>
-        <p className="mt-3 max-w-md text-sm text-slate-300">
+        <p className="mt-3 max-w-md text-sm text-fg-subtle">
           Carousels are useful when the content is visual or sequential.
         </p>
       </div>
-      <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
+      <div className="rounded-2xl bg-inset p-4 backdrop-blur">
         <StatusDot variant="online" label="Live slide" />
         <ProgressBar value={68} variant="success" className="mt-4" />
       </div>
     </div>,
-    <div key="slide-2" className="grid gap-4 bg-white p-6 sm:grid-cols-[0.9fr_1.1fr] h-full">
+    <div key="slide-2" className="grid gap-4 bg-surface p-6 sm:grid-cols-[0.9fr_1.1fr] h-full">
       <Panel title="Carousel slide" description="The slide content can be any JSX.">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-fg-muted">
           This is intentionally simple so the motion stays the focus.
         </p>
       </Panel>
@@ -178,7 +178,7 @@ export default function OverviewPage() {
         Keep the child content short and scannable.
       </Alert>
     </div>,
-    <div key="slide-3" className="grid gap-4 bg-slate-50 p-6 sm:grid-cols-[1fr_1fr]">
+    <div key="slide-3" className="grid gap-4 bg-inset p-6 sm:grid-cols-[1fr_1fr]">
       <EmptyState
         title="No results"
         description="You can also place empty states inside a carousel item if the flow needs it."
@@ -195,18 +195,18 @@ export default function OverviewPage() {
   ];
 
   return (
-    <div className="space-y-8 animate-fadeIn">
-      <section className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-[0_20px_80px_rgba(15,23,42,0.08)] backdrop-blur xl:p-8">
+    <div className="space-y-6">
+      <section className="ui-surface overflow-hidden p-6 xl:p-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
           <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-inset px-3 py-1 text-xs font-medium text-fg-muted">
               <Zap className="h-3.5 w-3.5" />
               Complete component showcase
             </div>
-            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
               A single page that calls every exported component.
             </h1>
-            <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+            <p className="max-w-2xl text-base leading-7 text-fg-muted">
               This demo is organized like a product surface: navigation on the left, controls in
               the middle, and responsive feedback patterns below. It exercises the full library
               without turning into a blank catalog.
@@ -273,7 +273,7 @@ export default function OverviewPage() {
                   icon: Sparkles,
                   content: (
                     <div className="space-y-3">
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-fg-muted">
                         Tabs can switch between any JSX content, not just text.
                       </p>
                       <ProgressBar value={72} variant="primary" />
@@ -416,7 +416,7 @@ export default function OverviewPage() {
                 ]}
                 defaultOptionId="pro"
               />
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-line bg-surface p-4">
                 <Switch label="Feature flag" checked={switchOn} onChange={setSwitchOn} />
                 <div className="mt-3">
                   <ProgressBar
@@ -433,7 +433,7 @@ export default function OverviewPage() {
                 totalPages={5}
                 onPageChange={setCurrentPage}
               />
-              <div className="text-sm text-slate-600">
+              <div className="text-sm text-fg-muted">
                 Page {currentPage} of 5 in the demo pager.
               </div>
             </div>
@@ -544,10 +544,10 @@ export default function OverviewPage() {
             <div className="flex flex-wrap items-center gap-3">
               <Drawer>
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                  <h3 className="text-lg font-semibold tracking-tight text-fg">
                     Drawer content
                   </h3>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-fg-muted">
                     This drawer opens from the built-in trigger and closes when you click outside it.
                   </p>
                   <Button size="sm">Inside drawer</Button>
@@ -653,7 +653,7 @@ export default function OverviewPage() {
         }
       >
         <div className="space-y-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-fg-muted">
             The modal is controlled from App state so you can verify focus, overlay, and keyboard dismissal.
           </p>
           <KeyValueList

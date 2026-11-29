@@ -37,12 +37,12 @@ export default function NavbarPage() {
       return (
         <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Solid Style Navbar (with branding logo and button endslot)</p>
-            <div className="relative border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-2">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Solid Style Navbar (with branding logo and button endslot)</p>
+            <div className="relative border border-line rounded-xl overflow-hidden bg-inset p-2">
               <Navbar
                 sticky={false}
                 surface="solid"
-                logo={<span className="font-bold flex items-center gap-1.5"><Sparkles className="h-4 w-4" /> SolidBar</span>}
+                logo={<span className="font-semibold flex items-center gap-1.5"><Sparkles className="h-4 w-4" /> SolidBar</span>}
                 items={items}
                 activeItemId={state.navDemo1 || "f1"}
                 onItemClick={(item) => setState({ navDemo1: item.id })}
@@ -52,12 +52,12 @@ export default function NavbarPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Glass Surface Navbar (with Search Bar, User Profile Menu, and Theme Toggle)</p>
-            <div className="relative border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-2">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Glass Surface Navbar (with Search Bar, User Profile Menu, and Theme Toggle)</p>
+            <div className="relative border border-line rounded-xl overflow-hidden bg-inset p-2">
               <Navbar
                 sticky={false}
                 surface="glass"
-                logo={<span className="font-bold flex items-center gap-1.5 text-indigo-600"><Rocket className="h-4 w-4" /> GlassSys</span>}
+                logo={<span className="font-semibold flex items-center gap-1.5 text-info"><Rocket className="h-4 w-4" /> GlassSys</span>}
                 items={items}
                 activeItemId={state.navDemo2 || "f1"}
                 onItemClick={(item) => setState({ navDemo2: item.id })}
@@ -66,7 +66,7 @@ export default function NavbarPage() {
                 onSearchChange={(v) => setState({ navSearchDemo: v })}
                 searchPlaceholder="Search database..."
                 userMenu={
-                  <div className="flex items-center gap-1 bg-white border rounded-full p-1 text-xs font-medium pr-3">
+                  <div className="flex items-center gap-1 bg-surface border rounded-full p-1 text-xs font-medium pr-3 border-line">
                     <Avatar name="Grace Hopper" size="sm" />
                     <span>Grace H.</span>
                   </div>

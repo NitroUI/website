@@ -17,7 +17,7 @@ export default function PaginationPage() {
     renderDemo: (state, setState) => (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Pagination - Start State (Page 1 of 5)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Pagination - Start State (Page 1 of 5)</p>
           <Pagination
             currentPage={state.pagDemo1 || 1}
             totalPages={5}
@@ -26,7 +26,7 @@ export default function PaginationPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Pagination - Middle State (Page 3 of 10)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Pagination - Middle State (Page 3 of 10)</p>
           <Pagination
             currentPage={state.pagDemo2 || 3}
             totalPages={10}
@@ -35,7 +35,7 @@ export default function PaginationPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Pagination - End State (Page 15 of 15)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Pagination - End State (Page 15 of 15)</p>
           <Pagination
             currentPage={state.pagDemo3 || 15}
             totalPages={15}

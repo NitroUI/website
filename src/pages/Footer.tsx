@@ -23,15 +23,15 @@ export default function FooterPage() {
         {
           title: "Product",
           links: [
-            { label: "Components", href: "#" },
-            { label: "Documentation", href: "#" },
+            { label: "Components", href: "#components" },
+            { label: "Documentation", href: "#documentation" },
           ],
         },
         {
           title: "Legal",
           links: [
-            { label: "Terms of service", href: "#" },
-            { label: "Security policy", href: "#" },
+            { label: "Terms of service", href: "#terms-of-service" },
+            { label: "Security policy", href: "#security-policy" },
           ],
         },
       ];
@@ -40,10 +40,10 @@ export default function FooterPage() {
         { label: "Twitter", href: "https://twitter.com", icon: <Twitter className="h-4 w-4" /> },
       ];
       return (
-        <div className="space-y-8">
+        <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Bordered Style Footer (Left Aligned)</p>
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Bordered Style Footer (Left Aligned)</p>
+            <div className="border border-line rounded-xl overflow-hidden bg-inset">
               <Footer
                 variant="bordered"
                 align="left"
@@ -57,8 +57,8 @@ export default function FooterPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Glass Surface Style Footer (Center Aligned)</p>
-            <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Glass Surface Style Footer (Center Aligned)</p>
+            <div className="border border-line rounded-xl overflow-hidden bg-inset">
               <Footer
                 variant="glass"
                 align="center"

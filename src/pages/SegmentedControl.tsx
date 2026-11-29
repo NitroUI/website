@@ -17,7 +17,7 @@ export default function SegmentedcontrolPage() {
     renderDemo: (state, setState) => (
       <div className="space-y-6 max-w-md">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">2-Option Toggle Layout</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">2-Option Toggle Layout</p>
           <SegmentedControl
             items={[
               { id: "light", label: "Light Mode" },
@@ -29,7 +29,7 @@ export default function SegmentedcontrolPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">3-Option Metric Layout</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">3-Option Metric Layout</p>
           <SegmentedControl
             items={[
               { id: "hourly", label: "Hourly" },
@@ -42,7 +42,7 @@ export default function SegmentedcontrolPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">4-Option Status Filter Layout</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">4-Option Status Filter Layout</p>
           <SegmentedControl
             items={[
               { id: "all", label: "All Items" },

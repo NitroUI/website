@@ -32,8 +32,8 @@ export default function BottomnavbarPage() {
       return (
         <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Glass Surface BottomNavbar (with labels & active alerts badge)</p>
-            <div className="relative border border-slate-200 rounded-xl p-2 bg-slate-50 overflow-hidden">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Glass Surface BottomNavbar (with labels & active alerts badge)</p>
+            <div className="relative border border-line rounded-xl p-2 bg-inset overflow-hidden">
               <BottomNavbar
                 fixed={false}
                 surface="glass"
@@ -45,8 +45,8 @@ export default function BottomnavbarPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Solid Surface BottomNavbar (Labels hidden)</p>
-            <div className="relative border border-slate-200 rounded-xl p-2 bg-slate-50 overflow-hidden">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Solid Surface BottomNavbar (Labels hidden)</p>
+            <div className="relative border border-line rounded-xl p-2 bg-inset overflow-hidden">
               <BottomNavbar
                 fixed={false}
                 surface="solid"
@@ -59,8 +59,8 @@ export default function BottomnavbarPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Muted Surface BottomNavbar</p>
-            <div className="relative border border-slate-200 rounded-xl p-2 bg-slate-50 overflow-hidden">
+            <p className="text-xs font-semibold text-fg-muted mb-2">Muted Surface BottomNavbar</p>
+            <div className="relative border border-line rounded-xl p-2 bg-inset overflow-hidden">
               <BottomNavbar
                 fixed={false}
                 surface="muted"

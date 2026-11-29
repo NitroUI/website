@@ -26,28 +26,28 @@ export default function SpeeddialPage() {
       ];
       return (
         <div className="space-y-6">
-          <div className="text-sm font-medium text-slate-700">
-            Last Action: <strong className="text-indigo-600">{state.dialLastAction || "None"}</strong>
+          <div className="text-sm font-medium text-fg-soft">
+            Last Action: <strong className="text-info">{state.dialLastAction || "None"}</strong>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="relative h-[220px] border border-slate-200 rounded-xl bg-slate-50 p-4 flex flex-col justify-end items-end">
-              <span className="absolute top-3 left-3 text-xs font-semibold text-slate-500">Direction: UP</span>
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            <div className="relative min-h-32 border border-line rounded-xl bg-inset p-4 flex flex-col justify-end items-end">
+              <span className="absolute top-4 left-3 text-xs font-semibold text-fg-muted">Direction: UP</span>
               <SpeedDial direction="up" actions={actions} />
             </div>
 
-            <div className="relative h-[220px] border border-slate-200 rounded-xl bg-slate-50 p-4 flex flex-col justify-start items-end">
-              <span className="absolute bottom-3 left-3 text-xs font-semibold text-slate-500">Direction: DOWN</span>
+            <div className="relative min-h-32 border border-line rounded-xl bg-inset p-4 flex flex-col justify-start items-end">
+              <span className="absolute bottom-3 left-3 text-xs font-semibold text-fg-muted">Direction: DOWN</span>
               <SpeedDial direction="down" actions={actions} />
             </div>
 
-            <div className="relative h-[220px] border border-slate-200 rounded-xl bg-slate-50 p-4 flex flex-col justify-end items-end">
-              <span className="absolute top-3 left-3 text-xs font-semibold text-slate-500">Direction: LEFT</span>
+            <div className="relative min-h-32 border border-line rounded-xl bg-inset p-4 flex flex-col justify-end items-end">
+              <span className="absolute top-4 left-3 text-xs font-semibold text-fg-muted">Direction: LEFT</span>
               <SpeedDial direction="left" actions={actions} />
             </div>
 
-            <div className="relative h-[220px] border border-slate-200 rounded-xl bg-slate-50 p-4 flex flex-col justify-end items-start">
-              <span className="absolute top-3 right-3 text-xs font-semibold text-slate-500">Direction: RIGHT</span>
+            <div className="relative min-h-32 border border-line rounded-xl bg-inset p-4 flex flex-col justify-end items-start">
+              <span className="absolute top-4 right-3 text-xs font-semibold text-fg-muted">Direction: RIGHT</span>
               <SpeedDial direction="right" actions={actions} />
             </div>
           </div>

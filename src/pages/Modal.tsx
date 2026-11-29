@@ -23,8 +23,8 @@ export default function ModalPage() {
     code: "import React, { useState } from \"react\";\nimport { Modal, Button } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <div>\n      <Button onClick={() => setIsOpen(true)}>Open Modal</Button>\n\n      <Modal\n        isOpen={isOpen}\n        onClose={() => setIsOpen(false)}\n        title=\"Confirm Action\"\n        footer={\n          <div className=\"flex gap-2 justify-end\">\n            <Button appearance=\"outlined\" variant=\"secondary\" onClick={() => setIsOpen(false)}>\n              Cancel\n            </Button>\n            <Button variant=\"primary\" onClick={() => setIsOpen(false)}>\n              Confirm\n            </Button>\n          </div>\n        }\n      >\n        <p className=\"text-sm text-slate-600\">\n          This modal is fully accessible, handles escape dismissal, and mounts via React Portals.\n        </p>\n      </Modal>\n    </div>\n  );\n}",
     renderDemo: (state, setState) => (
       <div className="space-y-6">
-        <p className="text-xs font-semibold text-slate-500 mb-2">Modal Sizes Simulator</p>
-        <div className="flex flex-wrap gap-4 items-center justify-center bg-white p-6 border rounded-xl">
+        <p className="text-xs font-semibold text-fg-muted mb-2">Modal Sizes Simulator</p>
+        <div className="flex flex-wrap gap-4 items-center justify-center bg-surface p-6 border rounded-xl border-line">
           <Button onClick={() => setState({ modalOpenSm: true })}>Open Small (sm)</Button>
           <Button onClick={() => setState({ modalOpenMd: true })}>Open Medium (md)</Button>
           <Button onClick={() => setState({ modalOpenLg: true })}>Open Large (lg)</Button>
@@ -37,7 +37,7 @@ export default function ModalPage() {
           title="Small Modal Window"
           footer={<Button size="sm" onClick={() => setState({ modalOpenSm: false })}>Close</Button>}
         >
-          <p className="text-sm text-slate-600">Perfect for quick alerts, error notifications, or single binary parameters confirmation.</p>
+          <p className="text-sm text-fg-muted">Perfect for quick alerts, error notifications, or single binary parameters confirmation.</p>
         </Modal>
 
         <Modal
@@ -52,7 +52,7 @@ export default function ModalPage() {
             </div>
           }
         >
-          <p className="text-sm text-slate-600">Standard width size configuration suited for detail review sheets or basic inputs configuration panels.</p>
+          <p className="text-sm text-fg-muted">Standard width size configuration suited for detail review sheets or basic inputs configuration panels.</p>
         </Modal>
 
         <Modal
@@ -62,7 +62,7 @@ export default function ModalPage() {
           title="Large Modal Window"
           footer={<Button size="sm" variant="danger" onClick={() => setState({ modalOpenLg: false })}>Dismiss Audit</Button>}
         >
-          <p className="text-sm text-slate-600">Spacious width sizing optimized for datagrid views, tables logs overview, or complex workflows form setups.</p>
+          <p className="text-sm text-fg-muted">Spacious width sizing optimized for datagrid views, tables logs overview, or complex workflows form setups.</p>
         </Modal>
       </div>
     ),

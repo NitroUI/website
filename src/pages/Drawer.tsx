@@ -16,44 +16,44 @@ export default function DrawerPage() {
     code: "import { Drawer, Button } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <Drawer>\n      <div className=\"space-y-4 p-4\">\n        <h3 className=\"text-lg font-bold\">Drawer Content</h3>\n        <p className=\"text-slate-600\">\n          This panel mounts directly to document.body via React Portals.\n        </p>\n        <Button size=\"sm\">Action</Button>\n      </div>\n    </Drawer>\n  );\n}",
     renderDemo: () => (
       <div className="space-y-6">
-        <p className="text-xs font-semibold text-slate-500 mb-2">Drawer Position & Orientation Triggers:</p>
-        <div className="flex flex-wrap gap-4 items-center justify-center bg-white p-6 border rounded-xl">
+        <p className="text-xs font-semibold text-fg-muted mb-2">Drawer Position & Orientation Triggers:</p>
+        <div className="flex flex-wrap gap-4 items-center justify-center bg-surface p-6 border rounded-xl border-line">
           <div className="flex flex-col items-center gap-1">
-            <span className="text-xs text-slate-400">Direction: Left</span>
+            <span className="text-xs text-fg-subtle">Direction: Left</span>
             <Drawer direction="left" variant="primary">
               <div className="space-y-4 p-4">
-                <h3 className="text-lg font-bold">Left Drawer</h3>
-                <p className="text-sm text-slate-600">Mounts on the left viewport margin.</p>
+                <h3 className="text-lg font-semibold">Left Drawer</h3>
+                <p className="text-sm text-fg-muted">Mounts on the left viewport margin.</p>
               </div>
             </Drawer>
           </div>
 
           <div className="flex flex-col items-center gap-1">
-            <span className="text-xs text-slate-400">Direction: Right</span>
+            <span className="text-xs text-fg-subtle">Direction: Right</span>
             <Drawer direction="right" variant="secondary">
               <div className="space-y-4 p-4">
-                <h3 className="text-lg font-bold">Right Drawer</h3>
-                <p className="text-sm text-slate-600">Mounts on the right viewport margin.</p>
+                <h3 className="text-lg font-semibold">Right Drawer</h3>
+                <p className="text-sm text-fg-muted">Mounts on the right viewport margin.</p>
               </div>
             </Drawer>
           </div>
 
           <div className="flex flex-col items-center gap-1">
-            <span className="text-xs text-slate-400">Direction: Top</span>
+            <span className="text-xs text-fg-subtle">Direction: Top</span>
             <Drawer direction="top" variant="success">
               <div className="space-y-4 p-4 text-center">
-                <h3 className="text-lg font-bold">Top Drawer</h3>
-                <p className="text-sm text-slate-600">Mounts on the top viewport margin.</p>
+                <h3 className="text-lg font-semibold">Top Drawer</h3>
+                <p className="text-sm text-fg-muted">Mounts on the top viewport margin.</p>
               </div>
             </Drawer>
           </div>
 
           <div className="flex flex-col items-center gap-1">
-            <span className="text-xs text-slate-400">Direction: Bottom</span>
+            <span className="text-xs text-fg-subtle">Direction: Bottom</span>
             <Drawer direction="bottom" variant="warning">
               <div className="space-y-4 p-4 text-center">
-                <h3 className="text-lg font-bold">Bottom Drawer</h3>
-                <p className="text-sm text-slate-600">Mounts on the bottom viewport margin.</p>
+                <h3 className="text-lg font-semibold">Bottom Drawer</h3>
+                <p className="text-sm text-fg-muted">Mounts on the bottom viewport margin.</p>
               </div>
             </Drawer>
           </div>

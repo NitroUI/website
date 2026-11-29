@@ -14,43 +14,43 @@ export default function ProgressbarPage() {
     ],
     code: "import { ProgressBar } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"space-y-4\">\n      <ProgressBar value={40} variant=\"primary\" />\n      <ProgressBar value={80} variant=\"success\" />\n      <ProgressBar value={60} variant=\"warning\" />\n      <ProgressBar value={90} variant=\"danger\" />\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="grid gap-6 md:grid-cols-2 bg-white p-6 border rounded-xl">
+      <div className="grid gap-6 md:grid-cols-2 bg-surface p-6 border rounded-xl border-line">
         <div className="space-y-4">
-          <p className="text-xs font-semibold text-slate-500">Color Variants (at 75%)</p>
+          <p className="text-xs font-semibold text-fg-muted">Color Variants (at 75%)</p>
           <div>
-            <span className="text-xs text-slate-600">Primary:</span>
+            <span className="text-xs text-fg-muted">Primary:</span>
             <ProgressBar value={75} variant="primary" />
           </div>
           <div>
-            <span className="text-xs text-slate-600">Success:</span>
+            <span className="text-xs text-fg-muted">Success:</span>
             <ProgressBar value={75} variant="success" />
           </div>
           <div>
-            <span className="text-xs text-slate-600">Warning:</span>
+            <span className="text-xs text-fg-muted">Warning:</span>
             <ProgressBar value={75} variant="warning" />
           </div>
           <div>
-            <span className="text-xs text-slate-600">Danger:</span>
+            <span className="text-xs text-fg-muted">Danger:</span>
             <ProgressBar value={75} variant="danger" />
           </div>
         </div>
 
         <div className="space-y-4">
-          <p className="text-xs font-semibold text-slate-500">Progress Increment Scales</p>
+          <p className="text-xs font-semibold text-fg-muted">Progress Increment Scales</p>
           <div>
-            <span className="text-xs text-slate-600">0% Initialized:</span>
+            <span className="text-xs text-fg-muted">0% Initialized:</span>
             <ProgressBar value={0} />
           </div>
           <div>
-            <span className="text-xs text-slate-600">33% Loading:</span>
+            <span className="text-xs text-fg-muted">33% Loading:</span>
             <ProgressBar value={33} variant="primary" />
           </div>
           <div>
-            <span className="text-xs text-slate-600">66% Telemetry:</span>
+            <span className="text-xs text-fg-muted">66% Telemetry:</span>
             <ProgressBar value={66} variant="warning" />
           </div>
           <div>
-            <span className="text-xs text-slate-600">100% Complete:</span>
+            <span className="text-xs text-fg-muted">100% Complete:</span>
             <ProgressBar value={100} variant="success" />
           </div>
         </div>

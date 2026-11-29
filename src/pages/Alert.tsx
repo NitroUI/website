@@ -16,9 +16,9 @@ export default function AlertPage() {
     ],
     code: "import { Alert } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"space-y-4\">\n      <Alert variant=\"primary\" title=\"Primary Notice\">\n        System updates are pending configuration review.\n      </Alert>\n      <Alert variant=\"success\" styleType=\"outlined\" title=\"Success State\">\n        Process finished successfully.\n      </Alert>\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="space-y-8">
+      <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Filled Alerts (Solid Colors)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Filled Alerts (Solid Colors)</p>
           <div className="grid gap-4 md:grid-cols-2">
             <Alert variant="primary" title="Primary Status">System updates are pending configuration review.</Alert>
             <Alert variant="success" title="Backup Complete">Account logs saved to secondary secure vault.</Alert>
@@ -28,7 +28,7 @@ export default function AlertPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Outlined Alerts (Border Outline Style)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Outlined Alerts (Border Outline Style)</p>
           <div className="grid gap-4 md:grid-cols-2">
             <Alert variant="info" styleType="outlined" title="Information Update">Vite version 7 compile features active.</Alert>
             <Alert variant="success" styleType="outlined" title="Validation Checked">Credential certificates verified successfully.</Alert>

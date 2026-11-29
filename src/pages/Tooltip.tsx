@@ -20,8 +20,8 @@ export default function TooltipPage() {
     code: "import { Tooltip, Button } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <Tooltip content=\"Helpful tooltip prompt\">\n      <Button variant=\"help\" appearance=\"outlined\">\n        Hover Over Me\n      </Button>\n    </Tooltip>\n  );\n}",
     renderDemo: () => (
       <div className="space-y-6">
-        <p className="text-xs font-semibold text-slate-500">Hover over different triggers to test Tooltips:</p>
-        <div className="flex flex-wrap gap-4 items-center justify-center bg-white p-6 border rounded-xl">
+        <p className="text-xs font-semibold text-fg-muted">Hover over different triggers to test Tooltips:</p>
+        <div className="flex flex-wrap gap-4 items-center justify-center bg-surface p-6 border rounded-xl border-line">
           <Tooltip content="Purges Redis data cache immediately. Action cannot be undone.">
             <Button variant="danger">Hover Danger Button</Button>
           </Tooltip>

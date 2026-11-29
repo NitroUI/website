@@ -16,9 +16,9 @@ export default function ChipPage() {
     renderDemo: (state, setState) => {
       const tags = state.chipTags ?? ["React", "TypeScript", "Tailwind", "CSS", "Vite", "NextJS"];
       return (
-        <div className="space-y-4 bg-white p-6 border rounded-xl">
+        <div className="space-y-4 bg-surface p-6 border rounded-xl border-line">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-3">Simple Static Tags List (onRemove omitted)</p>
+            <p className="text-xs font-semibold text-fg-muted mb-3">Simple Static Tags List (onRemove omitted)</p>
             <div className="flex flex-wrap gap-2">
               <Chip label="Client Build" />
               <Chip label="Peer Dependency" />
@@ -27,7 +27,7 @@ export default function ChipPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-3">Interactive Removable Tags Sandbox</p>
+            <p className="text-xs font-semibold text-fg-muted mb-3">Interactive Removable Tags Sandbox</p>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag: string) => (
                 <Chip key={tag} label={tag} onRemove={() => setState({ chipTags: tags.filter((t: string) => t !== tag) })} />

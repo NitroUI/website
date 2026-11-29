@@ -61,12 +61,12 @@ export default function SimpletablePage() {
       return (
         <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Simple Text Data Table</p>
+            <p className="text-xs font-semibold text-fg-muted mb-2">Simple Text Data Table</p>
             <SimpleTable columns={simpleCols} rows={simpleRows} />
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Rich Cell Layout Table (with badges, icons, buttons)</p>
+            <p className="text-xs font-semibold text-fg-muted mb-2">Rich Cell Layout Table (with badges, icons, buttons)</p>
             <SimpleTable columns={cols} rows={rows} />
           </div>
         </div>

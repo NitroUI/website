@@ -19,8 +19,8 @@ export default function KeyvaluelistPage() {
     code: "import { KeyValueList, StatusDot, Badge } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  const items = [\n    { key: \"API Endpoint\", value: \"https://api.nitrobrain.dev/v1\" },\n    { key: \"Status\", value: <StatusDot variant=\"online\" label=\"Operational\" /> },\n    { key: \"Version\", value: <Badge variant=\"primary\">v1.0.0</Badge> }\n  ];\n\n  return <KeyValueList items={items} />;\n}",
     renderDemo: () => (
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white p-4 border border-slate-100 rounded-xl">
-          <p className="text-xs font-semibold text-slate-500 mb-2">Simple Specs List</p>
+        <div className="bg-surface p-4 border border-line rounded-xl">
+          <p className="text-xs font-semibold text-fg-muted mb-2">Simple Specs List</p>
           <KeyValueList
             items={[
               { key: "API Endpoint", value: "https://api.nitrohq.co/v1" },
@@ -31,13 +31,13 @@ export default function KeyvaluelistPage() {
           />
         </div>
 
-        <div className="bg-white p-4 border border-slate-100 rounded-xl">
-          <p className="text-xs font-semibold text-slate-500 mb-2">Rich Values List (nodes/badges)</p>
+        <div className="bg-surface p-4 border border-line rounded-xl">
+          <p className="text-xs font-semibold text-fg-muted mb-2">Rich Values List (nodes/badges)</p>
           <KeyValueList
             items={[
               { key: "Deployment Status", value: <StatusDot variant="online" label="Production Live" /> },
               { key: "Engine Engine", value: <Badge variant="primary">V8 compiler</Badge> },
-              { key: "Auth Token", value: <span className="font-mono text-xs text-slate-500">nui_live_841...</span> },
+              { key: "Auth Token", value: <span className="font-mono text-xs text-fg-muted">nui_live_841...</span> },
               { key: "Action Handler", value: <Button size="sm" variant="success">Sync Database</Button> },
             ]}
           />

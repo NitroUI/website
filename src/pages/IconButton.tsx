@@ -28,7 +28,7 @@ export default function IconbuttonPage() {
     renderDemo: () => (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Theme Variants</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Theme Variants</p>
           <div className="flex flex-wrap gap-3">
             <IconButton icon={<Plus className="h-4 w-4" />} label="Default" variant="default" />
             <IconButton icon={<Settings className="h-4 w-4" />} label="Primary action" variant="primary" />
@@ -37,7 +37,7 @@ export default function IconbuttonPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Size Selection</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Size Selection</p>
           <div className="flex flex-wrap items-center gap-3">
             <IconButton icon={<Plus className="h-3 w-3" />} label="Add sm" size="sm" variant="primary" />
             <IconButton icon={<Plus className="h-4 w-4" />} label="Add md" size="md" variant="primary" />

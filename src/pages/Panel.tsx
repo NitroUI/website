@@ -18,14 +18,14 @@ export default function PanelPage() {
     renderDemo: () => (
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Panel with title and description (Default)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Panel with title and description (Default)</p>
           <Panel title="System Statistics" description="Real-time telemetry and resource usage.">
-            <p className="text-sm text-slate-600">The content body handles arbitrary child nodes including tables, forms, or descriptions.</p>
+            <p className="text-sm text-fg-muted">The content body handles arbitrary child nodes including tables, forms, or descriptions.</p>
           </Panel>
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Panel with title only</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Panel with title only</p>
           <Panel title="Workspace Settings">
             <div className="flex gap-2">
               <Button size="sm">Save Configuration</Button>
@@ -35,9 +35,9 @@ export default function PanelPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-2">Panel without headers (Children only)</p>
+          <p className="text-xs font-semibold text-fg-muted mb-2">Panel without headers (Children only)</p>
           <Panel>
-            <p className="text-sm text-slate-700 font-medium">A quiet panel holding simple text content without margins or borders.</p>
+            <p className="text-sm text-fg-soft font-medium">A quiet panel holding simple text content without margins or borders.</p>
           </Panel>
         </div>
       </div>

@@ -21,26 +21,26 @@ export default function StepperPage() {
         { id: "complete", label: "Deployment" },
       ];
       return (
-        <div className="space-y-8">
+        <div className="space-y-6">
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Stepper - Initial State (Step 1 Active)</p>
+            <p className="text-xs font-semibold text-fg-muted mb-2">Stepper - Initial State (Step 1 Active)</p>
             <Stepper items={steps} activeStep={0} />
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Stepper - Mid Process (Step 3 Active)</p>
+            <p className="text-xs font-semibold text-fg-muted mb-2">Stepper - Mid Process (Step 3 Active)</p>
             <Stepper items={steps} activeStep={2} />
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-slate-500 mb-2">Stepper - Completed State (All Completed)</p>
+            <p className="text-xs font-semibold text-fg-muted mb-2">Stepper - Completed State (All Completed)</p>
             <Stepper items={steps} activeStep={4} />
           </div>
 
           <Divider />
 
           <div>
-            <p className="text-xs font-semibold text-indigo-600 mb-3">Interactive Setup Simulator</p>
+            <p className="text-xs font-semibold text-info mb-3">Interactive Setup Simulator</p>
             <Stepper items={steps} activeStep={state.stepperActive || 0} />
             <div className="flex gap-2 mt-4">
               <Button size="sm" appearance="outlined" onClick={() => setState({ stepperActive: Math.max(0, (state.stepperActive || 0) - 1) })}>Back</Button>

@@ -41,19 +41,19 @@ export default function SidebarPage() {
         },
       ];
       return (
-        <div className="grid gap-6 md:grid-cols-[250px_1fr] items-start">
+        <div className="grid gap-6 lg:grid-cols-[272px_minmax(0,1fr)] items-start">
           <Sidebar
             sections={sections}
             activeItemId={state.sidebarItemDemo || "over"}
             onItemSelect={(id) => setState({ sidebarItemDemo: id })}
-            logo={<span className="font-semibold text-indigo-700 flex items-center gap-1.5"><Layers className="h-4 w-4" /> CloudConsole</span>}
-            footer={<span className="text-[10px] text-slate-400">Host: aws-us-east-2</span>}
+            logo={<span className="font-semibold text-info flex items-center gap-1.5"><Layers className="h-4 w-4" /> CloudConsole</span>}
+            footer={<span className="text-[10px] text-fg-subtle">Host: aws-us-east-2</span>}
           />
-          <div className="bg-white border rounded-2xl p-6 text-sm space-y-4">
-            <p className="font-medium text-slate-800">Dynamic Sandbox Selection Context</p>
-            <p>Active Menu Item ID: <strong className="text-indigo-600">{state.sidebarItemDemo || "over"}</strong></p>
+          <div className="bg-surface border rounded-2xl p-6 text-sm space-y-4 border-line">
+            <p className="font-medium text-fg">Dynamic Sandbox Selection Context</p>
+            <p>Active Menu Item ID: <strong className="text-info">{state.sidebarItemDemo || "over"}</strong></p>
             <Divider />
-            <div className="text-slate-500 text-xs">
+            <div className="text-fg-muted text-xs">
               This panel represents the main content viewport which updates dynamically relative to the sidebar selected index.
             </div>
           </div>

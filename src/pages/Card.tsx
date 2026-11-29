@@ -19,10 +19,10 @@ export default function CardPage() {
     ],
     code: "import { Card } from \"@nitrobrain/ui\";\n\nexport default function Example() {\n  return (\n    <div className=\"grid gap-4 md:grid-cols-2\">\n      <Card\n        title=\"Launch Checklist\"\n        description=\"Everything you need to prepare your next release.\"\n        buttonLabel=\"Open Checklist\"\n      />\n      <Card\n        variant=\"glass\"\n        title=\"Glass Workspace\"\n        description=\"A translucent surface with subtle depth and backdrop blur.\"\n        buttonLabel=\"Explore\"\n      />\n    </div>\n  );\n}",
     renderDemo: () => (
-      <div className="space-y-8">
+      <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">All Style Variants</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="text-xs font-semibold text-fg-muted mb-3">All Style Variants</p>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             <Card title="Default Card" description="A clean container with standard shadow and default borders." buttonLabel="Open checklist" />
             <Card title="Glass Workspace" description="Translucent card layout with subtle depth backdrop blur." variant="glass" buttonLabel="Explore" />
             <Card title="Outlined Style" description="Ideal for clean, high-contrast flat layout frameworks." variant="outlined" buttonLabel="Read notes" />
@@ -32,7 +32,7 @@ export default function CardPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Card Sizes</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Card Sizes</p>
           <div className="grid gap-4 sm:grid-cols-3 items-start">
             <Card size="sm" title="Small Card" description="Compact spacing parameters." buttonLabel="Compact Action" />
             <Card size="md" title="Medium Card" description="Standard spacing options." buttonLabel="Medium Action" />
@@ -41,7 +41,7 @@ export default function CardPage() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-slate-500 mb-3">Orientations & Images</p>
+          <p className="text-xs font-semibold text-fg-muted mb-3">Orientations & Images</p>
           <div className="grid gap-6 md:grid-cols-2">
             <Card
               title="Vertical Card with Image"
