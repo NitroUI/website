@@ -51,7 +51,7 @@ export default function MdxPage({ frontmatter, Content }: MdxPageProps) {
         />
       </Panel>
 
-      <article className="ui-surface p-6 xl:p-8">
+      <article className="ui-surface p-6 xl:p-8 [&>div]:mt-6">
         <Content components={mdxComponents} />
       </article>
 

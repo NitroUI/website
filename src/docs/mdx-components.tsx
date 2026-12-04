@@ -33,12 +33,6 @@ export const mdxComponents: Record<string, React.ElementType> = {
   p: (props) => (
     <p {...props} className="mt-4 text-sm leading-7 text-fg-muted" />
   ),
-  div: ({ className, ...props }) => (
-    <div
-      {...props}
-      className={`mt-6 ${className ?? ""}`.trim()}
-    />
-  ),
   ul: (props) => (
     <ul
       {...props}
