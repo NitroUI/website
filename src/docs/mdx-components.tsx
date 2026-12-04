@@ -1,4 +1,34 @@
 import React from "react";
+import { CodeSnippet } from "@nitrobrain/ui";
+
+const codeLanguages = [
+  "tsx",
+  "typescript",
+  "jsx",
+  "javascript",
+  "css",
+  "html",
+  "json",
+  "bash",
+  "shell",
+  "markdown",
+  "rust",
+  "go",
+  "java",
+  "csharp",
+  "python",
+] as const;
+
+type CodeLanguage = (typeof codeLanguages)[number];
+
+function getNodeText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(getNodeText).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return getNodeText(node.props.children);
+  }
+  return "";
+}
 
 /**
  * Tailwind-styled replacements for the elements emitted by MDX. Keeping the
@@ -60,12 +90,33 @@ export const mdxComponents: Record<string, React.ElementType> = {
     />
   ),
   hr: (props) => <hr {...props} className="my-8 border-line" />,
-  pre: (props) => (
-    <pre
-      {...props}
-      className="mt-4 overflow-x-auto rounded-xl border border-line bg-inset p-4 text-xs leading-6 text-fg shadow-highlight"
-    />
-  ),
+  pre: ({ children }) => {
+    const codeElement = React.Children.toArray(children).find(
+      React.isValidElement
+    ) as
+      | React.ReactElement<{ className?: string; children?: React.ReactNode }>
+      | undefined;
+    const requested = /language-([\w-]+)/.exec(
+      codeElement?.props.className ?? ""
+    )?.[1];
+    const language: CodeLanguage =
+      requested && codeLanguages.includes(requested as CodeLanguage)
+        ? (requested as CodeLanguage)
+        : "tsx";
+    const code = getNodeText(codeElement?.props.children ?? children).replace(
+      /\n$/,
+      ""
+    );
+
+    return (
+      <CodeSnippet
+        code={code}
+        language={language}
+        showLineNumbers={false}
+        className="mt-4"
+      />
+    );
+  },
   code: ({ className, children, ...props }) => {
     const isBlock =
       typeof className === "string" && className.startsWith("language-");
