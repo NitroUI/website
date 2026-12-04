@@ -1,0 +1,131 @@
+---
+name: Modal
+description: Popup block overlay block displaying alerts, confirmation dialogs, or configuration logs.
+category: Data Display & Custom
+importName: Modal
+props:
+  - name: isOpen
+    type: boolean
+    default: "false"
+    description: Modal open visibility trigger
+  - name: onClose
+    type: () => void
+    default: —
+    description: Close event callback
+  - name: title
+    type: string
+    default: —
+    description: Header caption
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Modal layout size width scale
+  - name: footer
+    type: React.ReactNode
+    default: —
+    description: Footer button slots
+code: |-
+  import React, { useState } from "react";
+  import { Modal, Button } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <div>
+        <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
+
+        <Modal
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title="Confirm Action"
+          footer={
+            <div className="flex gap-2 justify-end">
+              <Button appearance="outlined" variant="secondary" onClick={() => setIsOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" onClick={() => setIsOpen(false)}>
+                Confirm
+              </Button>
+            </div>
+          }
+        >
+          <p className="text-sm text-slate-600">
+            This modal is fully accessible, handles escape dismissal, and mounts via React Portals.
+          </p>
+        </Modal>
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/modal";
+
+Modal captures attention for focused tasks, confirmations, or high-priority content.
+
+It is the right choice when the user needs to stop, decide, or complete a concentrated task before returning to the page.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- the user must make a decision before continuing
+- the task needs focused interaction
+- the content should temporarily block the rest of the app
+
+## Avoid when
+
+- the message can fit in a banner or alert
+- the interaction should not interrupt the rest of the page
+- the content would be more usable as a drawer or inline section
+
+## Behavior
+
+- the backdrop separates the modal from the page beneath it
+- the dialog is centered and focuses the user on one task
+- the footer can hold primary and secondary actions
+
+## Accessibility
+
+- make the title specific and useful
+- ensure the dismiss action is obvious
+- keep the body copy short enough to scan without scrolling when possible
+
+## Styling notes
+
+- keep confirmation modals small and direct
+- use larger modals when the user needs to complete a longer form
+- avoid excessive content inside the dialog body
+
+## Example
+
+### Confirmation modal
+
+```tsx
+<Modal isOpen={true} onClose={() => setOpen(false)} title="Delete item">
+  This action cannot be undone.
+</Modal>
+```
+
+### Modal with footer actions
+
+```tsx
+<Modal
+  isOpen
+  onClose={() => setOpen(false)}
+  title="Publish changes"
+  footer={<Button>Publish</Button>}
+>
+  Review the final version before publishing.
+</Modal>
+```
+
+## Notes
+
+- keep modal content short and purposeful
+- make the primary and dismiss actions obvious
+- do not use modal for simple inline information
+- reserve it for interruptions that are truly necessary

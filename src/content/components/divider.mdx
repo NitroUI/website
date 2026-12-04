@@ -1,0 +1,83 @@
+---
+name: Divider
+description: Visual separator line for grouping page components and content blocks.
+category: Layout & Structure
+importName: Divider
+props:
+  - name: label
+    type: string
+    default: —
+    description: Optional centered text badge
+  - name: className
+    type: string
+    default: "''"
+    description: Style customizations
+code: |-
+  import { Divider } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="space-y-6">
+        <Divider />
+        <Divider label="OR CONTINUE WITH" />
+        <Divider label="FEATURED SECTION" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/divider";
+
+Divider separates sections of related content with a subtle visual rule.
+
+It is a structural tool, not a replacement for content hierarchy, so it should support the layout instead of defining it.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- content groups need a visual break
+- you want structure without adding more layout weight
+- the boundary should be readable but not dominant
+
+## Behavior
+
+- horizontal dividers split sections top to bottom
+- vertical dividers separate adjacent regions in a row
+- a label can be shown when the boundary needs context such as "or" or "recommended"
+
+## Accessibility
+
+- do not use dividers to communicate essential meaning by themselves
+- if the label matters, make sure the surrounding copy also explains the relationship
+- keep the divider decorative when possible
+
+## Styling notes
+
+- keep spacing around the divider consistent
+- do not use dividers to solve missing layout hierarchy
+- prefer semantic grouping first, then use the divider as support
+
+## Example
+
+### Horizontal divider
+
+```tsx
+<Divider />
+```
+
+### Labeled divider
+
+```tsx
+<Divider label="or" />
+```
+
+## Notes
+
+- keep spacing around the divider consistent
+- do not use dividers to solve missing layout hierarchy
+- prefer semantic grouping first, then use the divider as support
+- use labels sparingly and only when the split needs a hint

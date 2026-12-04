@@ -1,0 +1,98 @@
+---
+name: IconButton
+description: Compact icon container optimized for utility actions, supporting tooltips or standalone bars.
+category: Inputs & Controls
+importName: IconButton
+props:
+  - name: icon
+    type: React.ReactNode
+    default: —
+    description: Lucide SVG or custom node
+  - name: label
+    type: string
+    default: —
+    description: Accessibility aria-label descriptor
+  - name: variant
+    type: "'default' | 'primary' | 'danger'"
+    default: "'default'"
+    description: Color theme variant
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Overall button size scale
+code: |-
+  import { IconButton } from "@nitrobrain/ui";
+  import { Plus, Download, Trash2 } from "lucide-react";
+
+  export default function Example() {
+    return (
+      <div className="flex gap-2">
+        <IconButton icon={<Plus className="h-4 w-4" />} label="Add Item" variant="primary" />
+        <IconButton icon={<Download className="h-4 w-4" />} label="Download" variant="default" />
+        <IconButton icon={<Trash2 className="h-4 w-4" />} label="Delete" variant="danger" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/iconbutton";
+
+Icon Button is a compact action control that uses an icon instead of a text label.
+
+It is meant for obvious actions in tight spaces, such as toolbars, tables, and card headers.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- space is tight
+- the icon meaning is recognizable in context
+- the action is secondary but still important
+
+## Avoid when
+
+- the action needs a full text label to be understandable
+- the icon meaning changes depending on surrounding context
+- the control is part of a primary form action where text is clearer
+
+## Behavior
+
+- the icon sits centered in a circular or rounded control
+- the label is used for accessibility and hints
+- the button behaves like a standard action button despite its compact layout
+
+## Accessibility
+
+- provide a descriptive label instead of relying on icon meaning alone
+- avoid icons that can be mistaken for unrelated actions
+- keep the hit area large enough for touch use
+
+## Styling notes
+
+- use primary for emphasized controls
+- use danger for destructive actions
+- keep icon buttons visually consistent in a toolbar or action cluster
+
+## Example
+
+### Search action
+
+```tsx
+<IconButton aria-label="Search" icon="search" />
+```
+
+### Dangerous action
+
+```tsx
+<IconButton aria-label="Delete" icon="trash" variant="danger" />
+```
+
+## Notes
+
+- provide an accessible label
+- avoid ambiguous icons without text support
+- keep touch targets large enough for mobile use
+- use icon buttons only when the meaning is obvious enough to remain fast

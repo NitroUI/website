@@ -1,0 +1,107 @@
+---
+name: Slider
+description: Single value or range slider with marks, value formatting and color variants.
+category: Inputs & Controls
+importName: Slider
+props:
+  - name: value
+    type: number | [number, number]
+    default: —
+    description: Controlled value or range
+  - name: defaultValue
+    type: number | [number, number]
+    default: "0"
+    description: Uncontrolled initial value
+  - name: onChange
+    type: (value) => void
+    default: —
+    description: Change callback
+  - name: min
+    type: number
+    default: "0"
+    description: Minimum
+  - name: max
+    type: number
+    default: "100"
+    description: Maximum
+  - name: step
+    type: number
+    default: "1"
+    description: Step increment
+  - name: variant
+    type: "'default' | 'success' | 'info' | 'warning' | 'danger'"
+    default: "'default'"
+    description: Track color
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Track thickness
+  - name: label
+    type: string
+    default: —
+    description: Label text
+  - name: showValue
+    type: boolean
+    default: "true"
+    description: Display current value
+  - name: formatValue
+    type: "(value: number) => string"
+    default: String
+    description: Value formatter
+  - name: marks
+    type: "boolean | { value: number; label?: string }[]"
+    default: "false"
+    description: Tick marks
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable interaction
+code: |-
+  import { useState } from "react";
+  import { Slider } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [volume, setVolume] = useState(40);
+
+    return (
+      <Slider
+        label="Volume"
+        value={volume}
+        onChange={(v) => setVolume(v as number)}
+        formatValue={(v) => `${v}%`}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/slider";
+
+`Slider` selects a number or a numeric range by dragging a thumb along a track.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- adjusting a value where approximate selection is enough
+- filtering a range such as price, volume, or duration
+- giving immediate visual feedback while a value changes
+
+## Avoid when
+
+- the exact number matters and must be typed; pair the slider with an `Input`
+- the value is categorical rather than numeric
+
+## Behavior
+
+- pass a number for a single value or a two-number tuple for a range
+- `min`, `max`, and `step` define the allowed increments
+- `marks` and `formatValue` make the scale easier to read
+
+## Accessibility
+
+- provide a `label` that describes the value being adjusted
+- keyboard arrows adjust the value by one step
+- keep `showValue` enabled when the exact value is important

@@ -1,0 +1,103 @@
+---
+name: EmptyState
+description: Placeholder placeholder layout shown when data directories, files, or searches return zero records.
+category: Feedback & Status
+importName: EmptyState
+props:
+  - name: title
+    type: string
+    default: —
+    description: Header title text
+  - name: description
+    type: string
+    default: —
+    description: Instruction summary text
+  - name: icon
+    type: React.ReactNode
+    default: —
+    description: Centered banner logo
+  - name: action
+    type: React.ReactNode
+    default: —
+    description: Primary action trigger
+code: |-
+  import { EmptyState, Button } from "@nitrobrain/ui";
+  import { Lightbulb } from "lucide-react";
+
+  export default function Example() {
+    return (
+      <EmptyState
+        title="No Results Found"
+        description="Try refining your search terms or filter criteria."
+        icon={<Lightbulb className="h-8 w-8" />}
+        action={<Button size="sm">Reset Filters</Button>}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/emptystate";
+
+Empty State explains why a list, page, or panel has no content yet.
+
+It gives the user context and a next step so the screen still feels intentional when there is no data.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- there is no data to show
+- the screen needs guidance on the next action
+- a placeholder should feel intentional instead of broken
+
+## Avoid when
+
+- the content is temporarily hidden by loading state only
+- a lightweight inline helper is enough
+- the page already has another prominent callout with the same message
+
+## Behavior
+
+- the content is centered and easy to scan
+- the icon sits above the copy when provided
+- the action is presented as the next obvious step
+
+## Accessibility
+
+- explain the absence clearly in plain language
+- keep the action label specific and useful
+- do not leave the user without a path forward when an action is possible
+
+## Styling notes
+
+- keep visuals simple and reassuring
+- avoid making the empty state look like an error unless it really is one
+- use a friendly tone when the content is optional or user-generated
+
+## Example
+
+### Basic empty state
+
+```tsx
+<EmptyState title="No items found" description="Create your first item to get started." />
+```
+
+### Empty state with action
+
+```tsx
+<EmptyState
+  title="No results"
+  description="Try a different filter or clear the current search."
+  action={<Button>Clear filters</Button>}
+/>
+```
+
+## Notes
+
+- explain the absence clearly
+- offer one useful next step when possible
+- keep visuals simple and reassuring
+- make the state feel intentional rather than broken

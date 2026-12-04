@@ -1,0 +1,121 @@
+---
+name: DataTable
+description: Feature-rich table with sorting, search, selection, pagination and custom cell rendering.
+category: Layout & Structure
+importName: DataTable
+props:
+  - name: columns
+    type: DataTableColumnDef<T>[]
+    default: —
+    description: "{ key, header, sortable?, width?, align?, render? }"
+  - name: data
+    type: T[]
+    default: —
+    description: Row records
+  - name: rowKey
+    type: keyof T
+    default: —
+    description: Unique row key
+  - name: selectable
+    type: boolean
+    default: —
+    description: Row checkboxes
+  - name: onSelectionChange
+    type: "(rows: T[]) => void"
+    default: —
+    description: Selection callback
+  - name: searchable
+    type: boolean
+    default: —
+    description: Show search field
+  - name: searchKeys
+    type: (keyof T)[]
+    default: —
+    description: Columns searched
+  - name: pagination
+    type: boolean
+    default: —
+    description: Enable paging
+  - name: pageSize
+    type: number
+    default: "10"
+    description: Rows per page
+  - name: pageSizeOptions
+    type: number[]
+    default: —
+    description: Page size choices
+  - name: striped
+    type: boolean
+    default: —
+    description: Zebra rows
+  - name: compact
+    type: boolean
+    default: —
+    description: Dense rows
+  - name: loading
+    type: boolean
+    default: —
+    description: Loading state
+  - name: emptyMessage
+    type: string
+    default: —
+    description: No-data text
+code: |-
+  import { DataTable } from "@nitrobrain/ui";
+
+  const data = [
+    { id: 1, name: "Button", status: "Stable", downloads: 1200 },
+    { id: 2, name: "Modal", status: "Beta", downloads: 640 },
+  ];
+
+  export default function Example() {
+    return (
+      <DataTable
+        rowKey="id"
+        data={data}
+        columns={[
+          { key: "name", header: "Component", sortable: true },
+          { key: "status", header: "Status" },
+          { key: "downloads", header: "Downloads", sortable: true, align: "right" },
+        ]}
+        searchable
+        selectable
+        pagination
+        pageSize={5}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/datatable";
+
+`DataTable` renders rows with sorting, search, selection, pagination, and custom cell content.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- presenting a dataset that users need to scan, sort, or filter
+- selecting rows for a bulk action
+- rendering status badges or actions inside cells
+
+## Avoid when
+
+- the data is a short, static list; a `SimpleTable` or `ListGroup` is lighter
+- each record needs a rich, bespoke layout rather than columns
+
+## Behavior
+
+- `columns` defines keys, headers, sorting, alignment, and custom renderers
+- `searchable` and `searchKeys` filter rows from the toolbar
+- `selectable` exposes row checkboxes and `onSelectionChange`
+- `pagination` and `pageSize` keep large datasets manageable
+
+## Accessibility
+
+- keep column headers short and unique
+- use `align` to match the reading direction of numeric columns
+- provide an `emptyMessage` that explains why the table is empty

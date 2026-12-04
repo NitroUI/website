@@ -1,0 +1,91 @@
+---
+name: Toast
+description: Transient notifications via ToastProvider and the useToast hook, with variants, actions and positions.
+category: Feedback & Status
+importName: Toast
+props:
+  - name: position
+    type: "'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'"
+    default: —
+    description: "ToastProvider: stack position"
+  - name: maxToasts
+    type: number
+    default: —
+    description: "ToastProvider: max visible"
+  - name: title
+    type: string
+    default: —
+    description: "toast(): heading"
+  - name: description
+    type: string
+    default: —
+    description: "toast(): body text"
+  - name: variant
+    type: "'default' | 'success' | 'error' | 'warning' | 'info'"
+    default: "'default'"
+    description: "toast(): accent"
+  - name: duration
+    type: number
+    default: —
+    description: "toast(): auto-dismiss ms"
+  - name: action
+    type: "{ label: string; onClick: () => void }"
+    default: —
+    description: "toast(): action button"
+  - name: dismiss / dismissAll
+    type: (id?) => void
+    default: —
+    description: "useToast(): close toasts"
+code: |-
+  import { ToastProvider, useToast, Button } from "@nitrobrain/ui";
+
+  function SaveButton() {
+    const { toast } = useToast();
+    return (
+      <Button onClick={() => toast({ title: "Saved", description: "Changes stored.", variant: "success" })}>
+        Save
+      </Button>
+    );
+  }
+
+  export default function Example() {
+    return (
+      <ToastProvider position="bottom-right">
+        <SaveButton />
+      </ToastProvider>
+    );
+  }
+---
+import Demo from "../../docs/demos/toast";
+
+Toasts are short-lived notifications rendered by `ToastProvider` and triggered with the `useToast` hook.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- confirming an action without interrupting the workflow
+- reporting background success or failure
+- offering a brief undo or follow-up action
+
+## Avoid when
+
+- the message must stay visible until it is acknowledged
+- the error requires a decision or a correction before continuing
+- the information belongs inline next to the field or record
+
+## Behavior
+
+- wrap the app in `ToastProvider` once
+- call `toast()` with a title, optional description, variant, duration, and action
+- `dismiss` and `dismissAll` close toasts programmatically
+
+## Accessibility
+
+- keep the title short and descriptive
+- do not rely on color alone to communicate success or failure
+- allow enough time to read the message before it disappears

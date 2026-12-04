@@ -1,0 +1,102 @@
+---
+name: ProgressBar
+description: Visual indicator showing task completion status or percentage ranges.
+category: Feedback & Status
+importName: ProgressBar
+props:
+  - name: value
+    type: number
+    default: "0"
+    description: Completed progress value
+  - name: max
+    type: number
+    default: "100"
+    description: Maximum progress value
+  - name: showLabel
+    type: boolean
+    default: "false"
+    description: Display percentage label
+  - name: variant
+    type: "'primary' | 'success' | 'warning' | 'danger'"
+    default: "'primary'"
+    description: Color variant styling
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import { ProgressBar } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="space-y-4">
+        <ProgressBar value={40} variant="primary" />
+        <ProgressBar value={80} variant="success" />
+        <ProgressBar value={60} variant="warning" />
+        <ProgressBar value={90} variant="danger" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/progressbar";
+
+Progress Bar shows completion for a task, upload, or step sequence.
+
+It is the right choice when the user needs a simple visual sense of completion without another full status component.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- you need a simple percentage indicator
+- a background task should feel transparent
+- users need feedback on progress over time
+
+## Avoid when
+
+- the task is not measurable or has no clear completion state
+- the change should be described in words instead of percentages
+- the progress is too coarse to be meaningful
+
+## Behavior
+
+- the bar clamps the value to the available range
+- the label can show the current percentage when enabled
+- the control is intentionally lightweight and readable at a glance
+
+## Accessibility
+
+- provide text context if the meaning of the bar is not obvious
+- do not use progress without a label when the state matters
+- keep the percentage readable when shown
+
+## Styling notes
+
+- use success for positive forward motion when appropriate
+- keep the track and fill contrast clear
+- pair it with the related task or label
+
+## Example
+
+### Basic progress
+
+```tsx
+<ProgressBar value={72} />
+```
+
+### Silent progress
+
+```tsx
+<ProgressBar value={2} max={5} showLabel={false} />
+```
+
+## Notes
+
+- keep labels close to the bar when context matters
+- avoid fake precision if the value is approximate
+- use accessible text for important progress states
+- pair it with the task it describes

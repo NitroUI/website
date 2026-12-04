@@ -1,0 +1,94 @@
+---
+name: PostCard
+description: Premium visual card element customized for articles, previews, or feeds with metadata displays.
+category: Data Display & Custom
+importName: PostCard
+props:
+  - name: title
+    type: string
+    default: —
+    description: Title text descriptor
+  - name: description
+    type: string
+    default: —
+    description: Article snippet text
+  - name: variant
+    type: "'default' | 'glass' | 'gradient' | 'minimal' | 'outlined'"
+    default: "'default'"
+    description: Visual panel theme style
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Card sizing width constraints
+  - name: textSize
+    type: "'sm' | 'md' | 'lg'"
+    default: "'sm'"
+    description: Text layout size options
+  - name: views
+    type: number
+    default: "0"
+    description: Viewer counters
+  - name: date
+    type: string
+    default: —
+    description: Date timestamp
+  - name: imageUrl
+    type: string
+    default: —
+    description: Banner graphic preview URL
+  - name: tags
+    type: string[]
+    default: —
+    description: Sub-badge categories
+  - name: orientation
+    type: "'vertical' | 'horizontal'"
+    default: "'horizontal'"
+    description: Flow orientation layout alignment
+code: |-
+  import { PostCard } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <PostCard
+        title="Building Design Systems"
+        description="How modular architectures elevate productivity across teams."
+        date="2026-08-23"
+        views={42000}
+        imageUrl="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60"
+        tags={["Design", "React", "Architecture"]}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/postcard";
+
+`PostCard` previews an article or update with a title, summary, metadata, and a link to the full content.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- listing blog posts, changelog entries, or release notes
+- showing a compact preview of longer content
+- grouping related articles in a grid
+
+## Avoid when
+
+- the content is a data record rather than an article
+- the preview would need more than a short summary
+
+## Behavior
+
+- the card exposes the title, description, and metadata slot
+- keep the whole card focused on one destination
+- use the same structure for every card in a collection
+
+## Accessibility
+
+- make the title the accessible name of the link
+- do not nest interactive controls inside the card link
+- keep metadata text readable without relying on icon meaning alone

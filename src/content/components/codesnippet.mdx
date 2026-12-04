@@ -1,0 +1,59 @@
+---
+name: CodeSnippet
+description: Shiki-highlighted code block with language label, line numbers and copy button.
+category: Data Display & Custom
+importName: CodeSnippet
+props:
+  - name: code
+    type: string
+    default: —
+    description: Source code to render
+  - name: language
+    type: "'tsx' | 'typescript' | 'css' | 'html' | 'json' | 'bash' | 'python' | …"
+    default: "'javascript'"
+    description: Highlight grammar
+  - name: title
+    type: string
+    default: —
+    description: Optional filename or header title
+  - name: showLineNumbers
+    type: boolean
+    default: "true"
+    description: Show line gutter
+  - name: copyable
+    type: boolean
+    default: "true"
+    description: Show copy button
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import { CodeSnippet } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return <CodeSnippet language="bash" code="npm install @nitrobrain/ui" />;
+  }
+---
+import Demo from "../../docs/demos/codesnippet";
+
+CodeSnippet shows a block of code with line numbers, a language label, and a copy button.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Behavior
+
+- highlighting uses [shiki](https://shiki.style), an optional dependency: run `npm install shiki` to enable it
+- without shiki, the code renders as plain text
+- shiki loads lazily the first time a snippet renders
+- long lines scroll inside the block instead of widening the page
+
+## Example
+
+```tsx
+<CodeSnippet language="tsx" code={`import { Button } from "@nitrobrain/ui";`} />
+```

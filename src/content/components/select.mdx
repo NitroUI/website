@@ -1,0 +1,114 @@
+---
+name: Select
+description: Dropdown field to choose options from list definitions.
+category: Inputs & Controls
+importName: Select
+props:
+  - name: options
+    type: "{ id: string; label: string }[]"
+    default: "[]"
+    description: List options
+  - name: defaultOptionId
+    type: string
+    default: —
+    description: Initially selected item ID
+  - name: onChange
+    type: "(option: SelectOption) => void"
+    default: —
+    description: Change callback
+code: |-
+  import React, { useState } from "react";
+  import { Select } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [choice, setChoice] = useState("pro");
+
+    const options = [
+      { id: "starter", label: "Starter Plan" },
+      { id: "pro", label: "Pro Developer" },
+      { id: "enterprise", label: "Enterprise Scale" }
+    ];
+
+    return (
+      <Select
+        options={options}
+        defaultOptionId={choice}
+        onOptionSelect={setChoice}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/select";
+
+Select allows the user to choose one option from a menu of values.
+
+It is a compact choice control for known option sets and works well when the user should choose once and move on.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- the choice set is known and limited
+- you want to keep the form compact
+- only one value should be selected at a time
+
+## Avoid when
+
+- the choices are better scanned as visible buttons or chips
+- the list is too long to remain useful in a dropdown
+- users need to compare all options at once
+
+## Behavior
+
+- the current selection is shown in the trigger
+- the menu closes after a selection is made
+- the control keeps the form compact while still exposing multiple choices
+
+## Accessibility
+
+- include a useful label or placeholder
+- make sure the selected value is readable when collapsed
+- group long option lists if they need extra structure
+
+## Styling notes
+
+- keep the trigger consistent with other inputs on the page
+- use it for compact choice sets, not for every decision
+- keep the option text short and scannable
+
+## Example
+
+### Basic select
+
+```tsx
+<Select
+  options={[
+    { id: "basic", label: "Basic" },
+    { id: "pro", label: "Pro" },
+  ]}
+/>
+```
+
+### Controlled selection
+
+```tsx
+<Select
+  defaultOptionId="pro"
+  onOptionSelect={(id) => setPlan(id)}
+  options={[
+    { id: "basic", label: "Basic" },
+    { id: "pro", label: "Pro" },
+  ]}
+/>
+```
+
+## Notes
+
+- include a useful placeholder or label
+- group options when the list is long
+- surface validation close to the field
+- keep the choice set small enough to scan quickly

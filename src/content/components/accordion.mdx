@@ -1,0 +1,113 @@
+---
+name: Accordion
+description: Stacked headers that expand to reveal detailed content sections.
+category: Layout & Structure
+importName: Accordion
+props:
+  - name: items
+    type: AccordionItem[]
+    default: "[]"
+    description: Array of items with id, header, and content
+  - name: allowMultiple
+    type: boolean
+    default: "false"
+    description: Allow opening multiple sections simultaneously
+  - name: defaultOpenIds
+    type: string[]
+    default: "[]"
+    description: Initially open section IDs
+code: |-
+  import { Accordion } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const items = [
+      {
+        id: "1",
+        header: "Why choose NitroUI?",
+        content: "It offers a rich design system, custom typography, and type safety."
+      },
+      {
+        id: "2",
+        header: "What dependencies are required?",
+        content: "React, Tailwind CSS, and Lucide icons."
+      }
+    ];
+
+    return <Accordion items={items} defaultOpenIds={["1"]} allowMultiple />;
+  }
+---
+import Demo from "../../docs/demos/accordion";
+
+Accordion is a disclosure component for stacking collapsible sections in constrained vertical space.
+
+It is best for FAQs, settings groups, and content that should stay compact until the user asks for more detail.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- you need FAQ groups
+- you want progressive disclosure for settings or help content
+- multiple related sections should stay compact
+
+## Avoid when
+
+- the content must be visible all at once
+- only one short piece of information is needed
+- the interaction is part of a linear form flow
+
+## Behavior
+
+- sections expand and collapse in place
+- the component keeps the layout compact even with many items
+- the open state can be limited to one section or allow multiple sections
+
+## Accessibility
+
+- headers should read like actionable labels
+- use concise titles so keyboard and screen reader navigation stays clear
+- do not hide essential content behind collapsed panels unless there is a clear default open state
+
+## Styling notes
+
+- use the default variant for general content
+- use stronger variants only when the accordion itself carries meaning, such as warnings or highlighted steps
+- keep spacing between panels consistent with the rest of the layout
+
+## Example
+
+### Basic accordion
+
+```tsx
+<Accordion
+  items={[
+    { id: "one", header: "Shipping", content: "Orders ship in 1-2 business days." },
+    { id: "two", header: "Returns", content: "Returns are accepted within 30 days." },
+  ]}
+/>
+```
+
+### Multiple open sections
+
+```tsx
+<Accordion
+  allowMultiple
+  defaultOpenIds={["shipping"]}
+  items={[
+    { id: "shipping", header: "Shipping", content: "Standard and express shipping are available." },
+    { id: "billing", header: "Billing", content: "Invoices are available from the billing tab." },
+  ]}
+/>
+```
+
+## Notes
+
+- keep headers short and descriptive
+- use `allowMultiple` only when sections are independent
+- default open sections should be limited to the most important content
+- keep each panel focused on one subject
+- avoid long nested content blocks inside a single panel

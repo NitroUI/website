@@ -1,0 +1,72 @@
+---
+name: ThemeToggle
+description: Theme switcher supporting segmented control and dropdown modes across all built-in NitroUI themes.
+category: Data Display & Custom
+importName: ThemeToggle
+props:
+  - name: mode
+    type: '"segmented" | "dropdown"'
+    default: '"segmented"'
+    description: Switcher presentation style
+  - name: size
+    type: '"sm" | "md" | "lg"'
+    default: '"md"'
+    description: Control size
+  - name: showLabels
+    type: boolean
+    default: "false"
+    description: Show theme names next to icons in segmented mode
+  - name: themes
+    type: Theme[]
+    default: THEMES
+    description: Subset of themes to display
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import { ThemeToggle } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="flex flex-wrap items-center gap-4">
+        <ThemeToggle mode="segmented" size="sm" showLabels />
+        <ThemeToggle mode="dropdown" size="sm" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/themetoggle";
+
+ThemeToggle switches between NitroUI's 15 built-in themes using either a compact segmented control or a searchable-style swatch dropdown.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Available themes
+
+- **Core:** `dark` (Zinc), `white` (Warm Sand), `nitro` (Emerald)
+- **Dark:** `brain`, `macaron`, `farcry`, `aurora`, `volcano`, `abyss`, `graphite`, `dusk`
+- **Light:** `sakura`, `sky`, `desert`, `arctic`
+
+## Behavior
+
+- the active theme is stored on `<html data-theme="...">`
+- the choice is saved to `localStorage` and restored synchronously when `@nitrobrain/ui` loads
+- without a saved choice, the theme defaults to `dark`
+
+## Example
+
+```tsx
+<ThemeToggle mode="dropdown" placement="top" />
+```
+
+```tsx
+function DarkModeButton() {
+  const { theme, setTheme } = useTheme();
+  return <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>{theme}</button>;
+}
+```

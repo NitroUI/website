@@ -1,0 +1,63 @@
+---
+name: Tabs
+description: Horizontal layout buttons to partition content sections inside the same page view.
+category: Navigation
+importName: Tabs
+props:
+  - name: items
+    type: TabItem[]
+    default: "[]"
+    description: Panel segments with id, label, icon, and content details
+  - name: variant
+    type: Variant
+    default: "'primary'"
+    description: Style variant
+  - name: defaultTabId
+    type: string
+    default: —
+    description: Initially active tab ID
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import { Tabs } from "@nitrobrain/ui";
+  import { BarChart3, Settings, Bell } from "lucide-react";
+
+  export default function Example() {
+    const tabs = [
+      { id: "analytics", label: "Analytics", icon: BarChart3, content: <p>Traffic logs.</p> },
+      { id: "settings", label: "Settings", icon: Settings, content: <p>Account preferences.</p> },
+      { id: "alerts", label: "Alerts", icon: Bell, content: <p>Notification center.</p> }
+    ];
+
+    return <Tabs items={tabs} variant="primary" />;
+  }
+---
+import Demo from "../../docs/demos/tabs";
+
+Tabs switch between related views within the same context.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- multiple related panels live in one region
+- the user should switch without leaving the page
+- the content categories are close enough to share a container
+
+## Notes
+
+- keep labels short
+- use clear active-state styling
+- do not use tabs when the sections are unrelated
+
+## Example
+
+```tsx
+<Tabs items={[{ label: "Overview" }, { label: "API" }, { label: "Examples" }]} />
+```

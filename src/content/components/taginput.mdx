@@ -1,0 +1,95 @@
+---
+name: TagInput
+description: Free-form tag entry with separators, max tags, duplicates control and error state.
+category: Inputs & Controls
+importName: TagInput
+props:
+  - name: value
+    type: TagInputTag[]
+    default: —
+    description: Controlled tags { id, label }
+  - name: onChange
+    type: "(tags: TagInputTag[]) => void"
+    default: —
+    description: Change callback
+  - name: placeholder
+    type: string
+    default: "'Add tag…'"
+    description: Input placeholder
+  - name: label
+    type: string
+    default: —
+    description: Field label
+  - name: description
+    type: string
+    default: —
+    description: Helper text
+  - name: maxTags
+    type: number
+    default: —
+    description: Maximum number of tags
+  - name: allowDuplicates
+    type: boolean
+    default: "false"
+    description: Allow repeated labels
+  - name: separator
+    type: string | string[]
+    default: "[',', 'Enter']"
+    description: Keys that commit a tag
+  - name: error
+    type: boolean
+    default: "false"
+    description: Error styling
+  - name: errorMessage
+    type: string
+    default: —
+    description: Error text
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable input
+code: |-
+  import { useState } from "react";
+  import { TagInput } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [tags, setTags] = useState([
+      { id: "1", label: "react" },
+      { id: "2", label: "tailwind" },
+    ]);
+
+    return <TagInput label="Topics" value={tags} onChange={setTags} maxTags={5} />;
+  }
+---
+import Demo from "../../docs/demos/taginput";
+
+`TagInput` collects short labels as discrete tags, with support for separators, limits, and duplicate rules.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- entering keywords, labels, or recipients
+- collecting a small set of free-form values
+- building filters where each tag is removable
+
+## Avoid when
+
+- the values come from a known list; use `Combobox` for search and suggestions
+- the user is entering a long paragraph rather than discrete items
+
+## Behavior
+
+- `value` and `onChange` manage the tag list
+- `separator` defines which keys commit a tag
+- `maxTags` and `allowDuplicates` enforce collection rules
+
+## Accessibility
+
+- provide a `label` and a helpful `placeholder`
+- make each tag removable with a clearly labelled button
+- surface `errorMessage` next to the field when validation fails

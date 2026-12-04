@@ -1,0 +1,97 @@
+---
+name: Form
+description: "Composable form layout: sections, rows, labels, descriptions, messages and actions sharing size and variant."
+category: Inputs & Controls
+importName: Form
+props:
+  - name: variant
+    type: "'default' | 'filled'"
+    default: "'default'"
+    description: "Form: control style via context"
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: "Form: control size via context"
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: "Form: disable all controls"
+  - name: title / description
+    type: string
+    default: —
+    description: "FormSection: heading and helper"
+  - name: columns
+    type: 2 | 3 | 4
+    default: "2"
+    description: "FormRow: grid columns"
+  - name: required / optional
+    type: boolean
+    default: —
+    description: "FormLabel: indicator"
+  - name: variant
+    type: "'error' | 'success' | 'warning' | 'info'"
+    default: —
+    description: "FormMessage: tone"
+  - name: align
+    type: "'left' | 'center' | 'right' | 'between'"
+    default: —
+    description: "FormActions: button alignment"
+code: |-
+  import { Form, FormSection, FormRow, FormGroup, FormLabel, FormMessage, FormActions, Input, Button } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <Form onSubmit={(e) => e.preventDefault()}>
+        <FormSection title="Profile" description="Public information.">
+          <FormRow columns={2}>
+            <FormGroup>
+              <FormLabel required>First name</FormLabel>
+              <Input placeholder="Ada" />
+            </FormGroup>
+            <FormGroup>
+              <FormLabel optional>Last name</FormLabel>
+              <Input placeholder="Lovelace" />
+            </FormGroup>
+          </FormRow>
+          <FormMessage variant="info">Shown on your profile.</FormMessage>
+        </FormSection>
+        <FormActions align="right">
+          <Button type="submit">Save</Button>
+        </FormActions>
+      </Form>
+    );
+  }
+---
+import Demo from "../../docs/demos/form";
+
+The `Form` family provides the layout and context for consistent forms: sections, rows, groups, labels, descriptions, messages, and actions.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- building a structured form with several related fields
+- keeping labels, help text, and validation messages aligned
+- applying a shared size, variant, or disabled state to every control
+
+## Avoid when
+
+- the surface only needs a single field or button
+- the layout is not a form and the semantics would be misleading
+
+## Behavior
+
+- `Form` supplies variant, size, and disabled state through context
+- `FormSection` groups related fields under one heading
+- `FormRow` lays out fields in two, three, or four columns
+- `FormActions` aligns the submit and secondary actions
+
+## Accessibility
+
+- every control needs a `FormLabel`
+- use `FormDescription` for persistent guidance and `FormMessage` for feedback
+- keep the tab order in the same order as the visual layout

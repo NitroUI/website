@@ -1,0 +1,65 @@
+---
+name: InfoCard
+description: A prominent card hero surface displaying component titles, descriptions, and customizable badge icons.
+category: Layout & Structure
+importName: InfoCard
+props:
+  - name: title
+    type: string
+    default: —
+    description: Main prominent title header text
+  - name: description
+    type: string
+    default: —
+    description: Subtitle description paragraph
+  - name: badgeLabel
+    type: string
+    default: "'Component documentation'"
+    description: Label text shown inside the top pill badge
+  - name: badgeIcon
+    type: React.ReactNode
+    default: <Layers />
+    description: Icon element embedded inside the top badge
+  - name: className
+    type: string
+    default: "''"
+    description: Additional CSS classes to apply to the card wrapper
+code: |-
+  <InfoCard
+    title="InfoCard"
+    description="Hero header with badge and title for page layouts."
+    badgeLabel="Documentation"
+    badgeIcon={<Zap className="h-3.5 w-3.5" />}
+  />
+---
+import Demo from "../../docs/demos/infocard";
+
+`InfoCard` is the hero header used at the top of documentation and product pages.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- introducing a page with a title and description
+- highlighting the purpose of a component or feature
+- adding a small badge that names the current context
+
+## Avoid when
+
+- the page already has a heading and the card would duplicate it
+- the content is a regular card rather than a page header
+
+## Behavior
+
+- `title` and `description` form the primary message
+- `badgeLabel` and `badgeIcon` customize the context pill
+- `className` extends the surface without changing the structure
+
+## Accessibility
+
+- keep one `InfoCard` per page so the heading hierarchy stays clear
+- write a description that adds information rather than repeating the title

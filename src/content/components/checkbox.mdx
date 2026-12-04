@@ -1,0 +1,92 @@
+---
+name: Checkbox
+description: Binary or indeterminate selection control with label, description, sizes and color variants.
+category: Inputs & Controls
+importName: Checkbox
+props:
+  - name: checked
+    type: boolean
+    default: "false"
+    description: Checked state
+  - name: indeterminate
+    type: boolean
+    default: "false"
+    description: Show mixed state dash
+  - name: onChange
+    type: "(checked: boolean) => void"
+    default: —
+    description: Change callback
+  - name: label
+    type: string
+    default: —
+    description: Label text
+  - name: description
+    type: string
+    default: —
+    description: Helper text under the label
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable interaction
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Box size
+  - name: variant
+    type: "'primary' | 'success' | 'info' | 'warning' | 'danger'"
+    default: "'primary'"
+    description: Checked color
+code: |-
+  import { useState } from "react";
+  import { Checkbox } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [checked, setChecked] = useState(true);
+
+    return (
+      <Checkbox
+        label="Accept terms"
+        description="You agree to our terms of service."
+        checked={checked}
+        onChange={setChecked}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/checkbox";
+
+Checkbox lets people select one or more independent options, or acknowledge a single boolean setting.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- toggling independent options in a form or settings panel
+- selecting multiple rows before a bulk action
+- representing a parent and child selection with an indeterminate state
+
+## Avoid when
+
+- only one option may be selected; use `RadioGroup` instead
+- the change takes effect immediately and behaves like a switch
+
+## Behavior
+
+- `checked` and `onChange` make the control controlled
+- `indeterminate` renders a mixed state without changing the checked value
+- `disabled` removes the control from the tab order
+
+## Accessibility
+
+- always provide a visible `label`
+- keep `description` supplementary rather than a replacement for the label
+- associate a group of checkboxes with a fieldset or a nearby heading
+
+## Notes
+
+- use the same `variant` within a group
+- keep option labels short and parallel

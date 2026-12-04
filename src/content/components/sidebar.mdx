@@ -1,0 +1,154 @@
+---
+name: Sidebar
+description: Vertical collateral menu that supports collapsible structures, header titles, badge highlights, and multi-level sections.
+category: Navigation
+importName: Sidebar
+props:
+  - name: sections
+    type: NavSection[]
+    default: "[]"
+    description: Grouping of menu titles and links
+  - name: activeItemId
+    type: string
+    default: —
+    description: Highlighted link item ID
+  - name: onItemSelect
+    type: "(id: string, item: NavItem) => void"
+    default: —
+    description: Link action handler
+  - name: surface
+    type: "'glass' | 'solid' | 'muted' | 'bordered'"
+    default: "'glass'"
+    description: Visual surface style
+  - name: collapsed
+    type: boolean
+    default: —
+    description: Controlled collapsed state
+  - name: onCollapseChange
+    type: "(collapsed: boolean) => void"
+    default: —
+    description: Callback when collapsed state changes
+  - name: collapsible
+    type: boolean
+    default: "true"
+    description: Allow collapsing the sidebar
+  - name: navHeader
+    type: React.ReactNode
+    default: —
+    description: Slot rendered above navigation sections
+  - name: logo
+    type: "React.ReactNode | ((isCollapsed: boolean) => React.ReactNode)"
+    default: —
+    description: Brand header item
+  - name: footer
+    type: "React.ReactNode | ((isCollapsed: boolean) => React.ReactNode)"
+    default: —
+    description: Sticky footnote info panel
+  - name: sticky
+    type: boolean
+    default: "true"
+    description: Locks layout position
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import React, { useState } from "react";
+  import { Sidebar } from "@nitrobrain/ui";
+  import { Home, FileText, Settings, User } from "lucide-react";
+
+  export default function Example() {
+    const [active, setActive] = useState("home");
+
+    const sections = [
+      {
+        title: "Navigation",
+        items: [
+          { id: "home", label: "Overview", icon: Home },
+          { id: "docs", label: "Documentation", icon: FileText, badge: 12 }
+        ]
+      },
+      {
+        title: "Account",
+        items: [
+          { id: "profile", label: "Profile", icon: User },
+          { id: "settings", label: "Settings", icon: Settings }
+        ]
+      }
+    ];
+
+    return (
+      <Sidebar
+        sections={sections}
+        activeItemId={active}
+        onItemSelect={setActive}
+        sticky={false}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/sidebar";
+
+Sidebar is a structured navigation rail for larger interfaces.
+
+It is the right shell when the product has enough depth to justify persistent grouped navigation.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- the app has a broad navigation hierarchy
+- users need persistent access to multiple sections
+- the layout has enough width to support a rail
+
+## Avoid when
+
+- the app is narrow or mobile-first
+- the navigation set is too small to need a rail
+- the page already has a stronger top-level navigation pattern
+
+## Behavior
+
+- sections can be grouped under meaningful titles
+- the rail can collapse to a compact version
+- active state stays visible while navigating the app
+- below the mobile breakpoint the sidebar becomes a slide-in drawer with a compact, pinned top bar
+- the drawer closes on the close button, the backdrop, Escape, or when an item is picked, and locks page scroll while open
+- set `mobileBar={false}` when another control, such as a navbar button, opens the drawer
+
+## Accessibility
+
+- keep group titles meaningful and concise
+- make the selected item obvious
+- ensure collapsed mode still remains understandable
+
+## Styling notes
+
+- keep the rail width balanced with the main content area
+- use subtle section separators rather than noisy framing
+- do not overload the sidebar with unrelated controls
+
+## Example
+
+### Main navigation
+
+```tsx
+<Sidebar sections={[{ title: "Main", items: [{ label: "Overview" }, { label: "Components" }] }]} />
+```
+
+### Sticky sidebar
+
+```tsx
+<Sidebar sticky sections={[{ title: "Docs", items: [{ label: "Button" }, { label: "Card" }] }]} />
+```
+
+## Notes
+
+- keep group titles meaningful
+- make selected state obvious
+- collapse carefully so labels remain discoverable
+- use it when persistent navigation needs structure and scale

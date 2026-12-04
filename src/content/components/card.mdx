@@ -1,0 +1,124 @@
+---
+name: Card
+description: Cards are used to display styled content chunks, links, or CTA buttons.
+category: Layout & Structure
+importName: Card
+props:
+  - name: title
+    type: string
+    default: —
+    description: Title text
+  - name: description
+    type: string
+    default: —
+    description: Description paragraphs
+  - name: variant
+    type: "'default' | 'glass' | 'gradient' | 'minimal' | 'outlined'"
+    default: "'default'"
+    description: Visual appearance style
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Padding size scale selection
+  - name: orientation
+    type: "'vertical' | 'horizontal'"
+    default: "'vertical'"
+    description: Layout alignment orientation
+  - name: buttonLabel
+    type: string
+    default: "'Learn More'"
+    description: CTA button text
+  - name: imageUrl
+    type: string
+    default: —
+    description: Card background or accent image
+code: |-
+  import { Card } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card
+          title="Launch Checklist"
+          description="Everything you need to prepare your next release."
+          buttonLabel="Open Checklist"
+        />
+        <Card
+          variant="glass"
+          title="Glass Workspace"
+          description="A translucent surface with subtle depth and backdrop blur."
+          buttonLabel="Explore"
+        />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/card";
+
+Card is a structured content container for summaries, previews, and grouped actions.
+
+It is a flexible surface for content that needs a clear boundary without becoming a full page section.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- content needs a clear visual boundary
+- you are presenting a summary block or preview
+- related controls should sit together in a surface
+
+## Avoid when
+
+- the layout needs a plain content block with no frame
+- the content is already inside another prominent container
+- the card would hide too much information behind a small surface
+
+## Behavior
+
+- the card can stack content vertically or position media beside content
+- image support is optional and can be omitted without changing the layout structure
+- the action button sits in a footer row with an arrow affordance
+- `buttonLabel` defaults to "Learn More"; pass an empty string to show only the arrow
+
+## Accessibility
+
+- keep the title concise and specific
+- make the description readable on its own
+- do not rely on the card surface alone to imply interactivity if the contents are not clickable
+
+## Styling notes
+
+- use default for general surfaces
+- use glass for layered or frosted layouts
+- use outlined for a quieter surface
+- use gradient only when the card itself carries a strong emphasis
+
+## Example
+
+### Summary card
+
+```tsx
+<Card title="Usage" description="Production-ready defaults for the button component." />
+```
+
+### Media card
+
+```tsx
+<Card
+  title="New release"
+  description="Version 1.0 is ready for production use."
+  imageUrl="/release.png"
+  buttonLabel="Read more"
+/>
+```
+
+## Notes
+
+- keep content hierarchy obvious
+- avoid overstuffing a card with unrelated actions
+- use consistent padding across the same grid
+- keep each card focused on one idea

@@ -1,0 +1,93 @@
+---
+name: Textarea
+description: Multi-line text field with label, character count, resize control and error state.
+category: Inputs & Controls
+importName: Textarea
+props:
+  - name: label
+    type: string
+    default: —
+    description: Field label
+  - name: description
+    type: string
+    default: —
+    description: Helper text
+  - name: error
+    type: boolean
+    default: "false"
+    description: Error styling
+  - name: errorMessage
+    type: string
+    default: —
+    description: Error text
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Padding and font size
+  - name: variant
+    type: "'default' | 'filled'"
+    default: "'default'"
+    description: Surface style
+  - name: resize
+    type: "'none' | 'vertical' | 'horizontal' | 'both'"
+    default: "'vertical'"
+    description: Resize handle
+  - name: showCount
+    type: boolean
+    default: "false"
+    description: Show character counter
+  - name: maxLength
+    type: number
+    default: —
+    description: Max characters
+code: |-
+  import { useState } from "react";
+  import { Textarea } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [bio, setBio] = useState("");
+
+    return (
+      <Textarea
+        label="Bio"
+        description="Tell us about yourself."
+        value={bio}
+        onChange={(e) => setBio(e.target.value)}
+        showCount
+        maxLength={200}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/textarea";
+
+`Textarea` is the multi-line input for longer free-form text such as notes, descriptions, and messages.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- collecting paragraphs of text
+- allowing line breaks inside a value
+- showing a character budget for a longer message
+
+## Avoid when
+
+- the expected value is a single line; use `Input` instead
+- the content is structured data that should be split into fields
+
+## Behavior
+
+- `showCount` and `maxLength` display and enforce a character budget
+- `resize` controls whether the field can be resized by the user
+- `variant` switches between an outlined and a filled surface
+
+## Accessibility
+
+- provide a `label`; use `description` for guidance
+- announce validation through `error` and `errorMessage`
+- avoid placeholder-only labels, since they disappear while typing

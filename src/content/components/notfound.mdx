@@ -1,0 +1,123 @@
+---
+name: NotFound
+description: Full-featured 404 / missing-route page component with customizable status code, path badge, navigation actions, and helpful quick links.
+category: Feedback & Status
+importName: NotFound
+props:
+  - name: code
+    type: string
+    default: '"404"'
+    description: Displayed status code
+  - name: title
+    type: string
+    default: '"Page not found"'
+    description: Main heading text
+  - name: description
+    type: string
+    default: —
+    description: Supporting explanation message
+  - name: path
+    type: string
+    default: window.location.pathname
+    description: Requested path shown in the path pill
+  - name: showPath
+    type: boolean
+    default: "true"
+    description: Whether to display the requested path
+  - name: homeLabel
+    type: string
+    default: '"Go home"'
+    description: Label for the home button
+  - name: homeHref
+    type: string
+    default: '"/"'
+    description: Destination URL for the home action
+  - name: onHome
+    type: () => void
+    default: —
+    description: Custom click handler for the home button
+  - name: backLabel
+    type: string
+    default: '"Go back"'
+    description: Label for the back button
+  - name: onBack
+    type: () => void
+    default: —
+    description: Custom click handler for the back button
+  - name: showBack
+    type: boolean
+    default: "true"
+    description: Whether to render the back button
+  - name: links
+    type: NotFoundLink[]
+    default: —
+    description: Optional quick-navigation cards ({ label, href?, description?, onClick? })
+  - name: actions
+    type: React.ReactNode
+    default: —
+    description: Extra custom action nodes
+  - name: brand
+    type: React.ReactNode
+    default: —
+    description: Optional brand/logo slot at the top
+  - name: fullScreen
+    type: boolean
+    default: "true"
+    description: Centers inside a full-viewport container when true
+  - name: className
+    type: string
+    default: —
+    description: Additional container CSS classes
+code: |-
+  import { NotFound } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <NotFound
+        code="404"
+        title="Page not found"
+        description="The page you are looking for might have been moved or deleted."
+        path="/docs/missing-route"
+        fullScreen={false}
+        links={[
+          { label: "Documentation", href: "/docs", description: "Browse all UI components" },
+          { label: "Home", href: "/", description: "Return to the landing page" },
+        ]}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/notfound";
+
+NotFound renders a full-screen 404 page aligned with NitroUI's tokens, typography, and active theme.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- handling unmatched routes in a React router (`*` catch-all route)
+- displaying a standalone missing-resource or 404 screen
+
+## Avoid when
+
+- showing an inline empty list or search state inside an existing page (use `EmptyState` instead)
+
+## Behavior
+
+- calls `useTheme()` so standalone 404 pages sync `data-theme` from `localStorage`
+- pressing `Escape` triggers `onBack` (or `window.history.back()`) when `showBack` is enabled
+
+## Example
+
+```tsx
+<NotFound
+  links={[
+    { label: "Dashboard", href: "/", description: "Return to workspace overview" },
+    { label: "Docs", href: "/docs", description: "Browse component guides" },
+  ]}
+/>
+```

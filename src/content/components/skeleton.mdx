@@ -1,0 +1,97 @@
+---
+name: Skeleton
+description: Pulsing layout block to represent content blocks during async load cycles.
+category: Feedback & Status
+importName: Skeleton
+props:
+  - name: variant
+    type: "'line' | 'circle' | 'block'"
+    default: "'line'"
+    description: Visual shape format representation
+  - name: width
+    type: string | number
+    default: —
+    description: Explicit width of the skeleton placeholder
+  - name: height
+    type: string | number
+    default: —
+    description: Explicit height of the skeleton placeholder
+  - name: className
+    type: string
+    default: —
+    description: Additional CSS classes
+code: |-
+  import { Skeleton } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="space-y-3">
+        <Skeleton />
+        <Skeleton variant="circle" />
+        <Skeleton variant="block" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/skeleton";
+
+Skeleton is a loading placeholder that preserves layout while content is fetched.
+
+It gives the user a calm, stable loading state and reduces layout shift while data is arriving.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- content is loading asynchronously
+- you want to reduce layout shift
+- the page needs a more polished loading state
+
+## Avoid when
+
+- the loading state is so brief that a placeholder would flash unnecessarily
+- a simple spinner or text note is enough
+- the shape of the final content is unknown
+
+## Behavior
+
+- the placeholder keeps the same approximate space as the final content
+- the shimmer or pulse effect stays subtle
+- different shapes can represent text, avatars, or larger content blocks
+
+## Accessibility
+
+- do not use the skeleton as the only feedback for a long-running task
+- pair it with loading text when helpful
+- remove it promptly once real content is ready
+
+## Styling notes
+
+- match the final layout shape closely
+- keep the shimmer or pulse subtle
+- use a consistent skeleton language across the app
+
+## Example
+
+### Text placeholder
+
+```tsx
+<Skeleton className="h-4 w-32" />
+```
+
+### Avatar placeholder
+
+```tsx
+<Skeleton variant="circle" width="48px" height="48px" />
+```
+
+## Notes
+
+- match the final layout shape closely
+- keep the shimmer or pulse subtle
+- remove skeletons as soon as real data is ready
+- use them to preserve layout, not to mask bad loading performance

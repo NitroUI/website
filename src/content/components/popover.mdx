@@ -1,0 +1,83 @@
+---
+name: Popover
+description: Floating content anchored to a trigger, opened by click or hover, with 12 placements.
+category: Feedback & Status
+importName: Popover
+props:
+  - name: placement
+    type: "'top' | 'bottom' | 'left' | 'right' (+ '-start' / '-end')"
+    default: —
+    description: Popover.Content position
+  - name: trigger
+    type: "'click' | 'hover'"
+    default: "'click'"
+    description: Open interaction
+  - name: open
+    type: boolean
+    default: —
+    description: Controlled open state
+  - name: defaultOpen
+    type: boolean
+    default: "false"
+    description: Initial open state
+  - name: onOpenChange
+    type: "(open: boolean) => void"
+    default: —
+    description: Open change callback
+  - name: offset
+    type: number
+    default: —
+    description: Distance from trigger
+  - name: arrow
+    type: boolean
+    default: —
+    description: "Popover.Content: show arrow"
+code: |-
+  import { Popover, Button } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <Popover>
+        <Popover.Trigger>
+          <Button appearance="outlined">Open popover</Button>
+        </Popover.Trigger>
+        <Popover.Content placement="bottom">
+          <p>Popover content goes here.</p>
+        </Popover.Content>
+      </Popover>
+    );
+  }
+---
+import Demo from "../../docs/demos/popover";
+
+`Popover` anchors a small surface to a trigger and closes it when focus or the pointer leaves.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- showing contextual actions or a compact form next to a control
+- revealing additional detail without leaving the page
+- when the content is too rich for a tooltip
+
+## Avoid when
+
+- the content is essential and should stay visible
+- the message is a short hint; use `Tooltip` instead
+- the interaction needs a full modal workflow
+
+## Behavior
+
+- the trigger and content are composed by the caller
+- clicking outside or pressing Escape dismisses the surface
+- position the popover so it does not cover its trigger
+
+## Accessibility
+
+- the trigger needs an accessible name
+- move focus into the popover when it opens if it contains controls
+- return focus to the trigger when the popover closes

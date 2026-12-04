@@ -1,0 +1,99 @@
+---
+name: DatePicker
+description: Calendar date input supporting single dates, ranges, min/max limits and clearing.
+category: Inputs & Controls
+importName: DatePicker
+props:
+  - name: value
+    type: Date | null | [Date | null, Date | null]
+    default: —
+    description: Selected date or range
+  - name: onChange
+    type: (value) => void
+    default: —
+    description: Change callback
+  - name: mode
+    type: "'single' | 'range'"
+    default: "'single'"
+    description: Selection mode
+  - name: label
+    type: string
+    default: —
+    description: Field label
+  - name: placeholder
+    type: string
+    default: —
+    description: Empty placeholder
+  - name: minDate
+    type: Date
+    default: —
+    description: Earliest selectable date
+  - name: maxDate
+    type: Date
+    default: —
+    description: Latest selectable date
+  - name: clearable
+    type: boolean
+    default: —
+    description: Show clear button
+  - name: error
+    type: boolean
+    default: "false"
+    description: Error styling
+  - name: errorMessage
+    type: string
+    default: —
+    description: Error text
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable input
+code: |-
+  import { useState } from "react";
+  import { DatePicker } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [date, setDate] = useState<Date | null>(new Date());
+
+    return (
+      <DatePicker
+        label="Due date"
+        value={date}
+        onChange={(v) => setDate(v as Date | null)}
+        clearable
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/datepicker";
+
+`DatePicker` opens a calendar for selecting a single date or a date range.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- scheduling, booking, or filtering by date
+- selecting a start and end date in one interaction
+- when a calendar view makes the available dates easier to understand
+
+## Avoid when
+
+- the value is a known nearby date that a short select could cover
+- the user needs to enter a precise timestamp with a time zone
+
+## Behavior
+
+- `mode` switches between single and range selection
+- `minDate` and `maxDate` constrain the selectable calendar
+- `clearable` allows returning to an empty value
+
+## Accessibility
+
+- provide a `label` and a readable `placeholder`
+- keep the calendar usable with the keyboard
+- describe invalid ranges with `error` and `errorMessage`

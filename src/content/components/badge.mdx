@@ -1,0 +1,96 @@
+---
+name: Badge
+description: Compact status labels display.
+category: Data Display & Custom
+importName: Badge
+props:
+  - name: variant
+    type: "'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info'"
+    default: "'neutral'"
+    description: Accent colors
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'sm'"
+    description: Scale size padding
+  - name: rounded
+    type: boolean
+    default: "true"
+    description: Fully rounded borders vs rounded-md
+code: |-
+  import { Badge } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="flex gap-2">
+        <Badge variant="primary">Primary</Badge>
+        <Badge variant="success">Completed</Badge>
+        <Badge variant="warning">In Progress</Badge>
+        <Badge variant="danger">Error</Badge>
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/badge";
+
+Badge is a compact indicator for counts, states, or labels.
+
+It is useful when you want a small amount of semantic emphasis without turning the content into a button or chip.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- a short piece of metadata needs to stand out
+- status should remain small and readable
+- you want lightweight emphasis without a full chip or button
+
+## Avoid when
+
+- the text needs interaction
+- the label is long enough to need more breathing room
+- the information belongs in a larger callout or alert
+
+## Behavior
+
+- the badge stays inline with surrounding text or controls
+- the visual tone is intentionally subtle compared with buttons or alerts
+- the shape can be softened or made more compact depending on context
+
+## Accessibility
+
+- do not use badges as the only source of important state
+- if the badge conveys an important status, pair it with a label or nearby text
+- keep the contrast readable in all variants
+
+## Styling notes
+
+- use neutral for metadata and counts
+- use semantic colors for state changes or system meaning
+- use a small badge when the surrounding layout is tight
+
+## Example
+
+### Status badge
+
+```tsx
+<Badge variant="success">Live</Badge>
+```
+
+### Count badge
+
+```tsx
+<Badge variant="neutral" size="sm">
+  12
+</Badge>
+```
+
+## Notes
+
+- keep badge text short
+- choose semantic colors by meaning
+- avoid overloading a row with many badges
+- keep badge copy to one or two words

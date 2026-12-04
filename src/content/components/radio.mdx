@@ -1,0 +1,90 @@
+---
+name: Radio
+description: Single-choice selection with RadioGroup managing name, value, orientation and variants.
+category: Inputs & Controls
+importName: Radio
+props:
+  - name: name
+    type: string
+    default: —
+    description: "RadioGroup: input name"
+  - name: value
+    type: string
+    default: —
+    description: "RadioGroup: selected value / Radio: option value"
+  - name: onChange
+    type: "(value: string) => void"
+    default: —
+    description: "RadioGroup: change callback"
+  - name: orientation
+    type: "'vertical' | 'horizontal'"
+    default: "'vertical'"
+    description: "RadioGroup: layout direction"
+  - name: label
+    type: string
+    default: —
+    description: Group or option label
+  - name: description
+    type: string
+    default: —
+    description: "Radio: helper text"
+  - name: size
+    type: "'sm' | 'md' | 'lg'"
+    default: "'md'"
+    description: Circle size
+  - name: variant
+    type: "'primary' | 'success' | 'info' | 'warning' | 'danger'"
+    default: "'primary'"
+    description: Selected color
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable group or option
+code: |-
+  import { useState } from "react";
+  import { Radio, RadioGroup } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const [plan, setPlan] = useState("pro");
+
+    return (
+      <RadioGroup name="plan" label="Plan" value={plan} onChange={setPlan}>
+        <Radio value="starter" label="Starter" description="For individuals" />
+        <Radio value="pro" label="Pro" description="For small teams" />
+        <Radio value="enterprise" label="Enterprise" disabled />
+      </RadioGroup>
+    );
+  }
+---
+import Demo from "../../docs/demos/radio";
+
+`RadioGroup` presents a set of mutually exclusive choices and keeps the selected value in one place.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- choosing exactly one option from a short, visible list
+- presenting mutually exclusive settings or plans
+- when the options should stay visible instead of hiding inside a menu
+
+## Avoid when
+
+- multiple options may be selected; use `Checkbox` instead
+- the list is long enough that a `Select` or `Combobox` would scan better
+
+## Behavior
+
+- pass `value` and `onChange` to the group, not to each radio
+- `orientation` switches between a vertical stack and a horizontal row
+- `disabled` can be applied to the whole group or to a single option
+
+## Accessibility
+
+- the group needs a `label` or a visible heading
+- arrow keys move focus and selection between radios
+- keep `description` text short enough to be announced with the label

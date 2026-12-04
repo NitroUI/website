@@ -1,0 +1,56 @@
+---
+name: Tooltip
+description: Hover popover displaying contextual guidance text on button inputs.
+category: Feedback & Status
+importName: Tooltip
+props:
+  - name: content
+    type: string
+    default: —
+    description: Display explanation text description
+  - name: children
+    type: React.ReactNode
+    default: —
+    description: Target interaction node
+code: |-
+  import { Tooltip, Button } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <Tooltip content="Helpful tooltip prompt">
+        <Button variant="help" appearance="outlined">
+          Hover Over Me
+        </Button>
+      </Tooltip>
+    );
+  }
+---
+import Demo from "../../docs/demos/tooltip";
+
+Tooltip shows short contextual help on hover or focus.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- a brief explanation is enough
+- the interface needs extra context without taking space
+- the label or icon is not fully self-explanatory
+
+## Notes
+
+- keep the text short
+- make it available on keyboard focus as well as hover
+- do not place essential instructions only inside a tooltip
+
+## Example
+
+```tsx
+<Tooltip content="Open settings">
+  <button type="button">Settings</button>
+</Tooltip>
+```

@@ -1,0 +1,97 @@
+---
+name: NumberTicker
+description: Premium ticker animation that counts up to display totals, KPIs, or metrics with custom suffixes.
+category: Feedback & Status
+importName: NumberTicker
+props:
+  - name: value
+    type: number
+    default: "0"
+    description: Goal value target
+  - name: label
+    type: string
+    default: —
+    description: Footer parameter label
+  - name: prefix
+    type: string
+    default: "''"
+    description: Prefix character text
+  - name: suffix
+    type: string
+    default: "''"
+    description: Suffix character text
+code: |-
+  import { NumberTicker } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <div className="grid gap-4 md:grid-cols-3">
+        <NumberTicker value={18240} label="UI Calls" prefix="+" />
+        <NumberTicker value={96} label="Success Rate" suffix="%" />
+        <NumberTicker value={39} label="Components" />
+      </div>
+    );
+  }
+---
+import Demo from "../../docs/demos/numberticker";
+
+Number Ticker animates numeric values for metrics and summaries.
+
+It is useful when a number should feel more alive without changing the rest of the layout.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- a metric should feel dynamic without changing layout
+- you want emphasis on a count, total, or conversion value
+- the value is part of a dashboard-style summary
+
+## Avoid when
+
+- the number is critical and should not animate
+- the motion would distract from the surrounding content
+- the value changes so quickly that animation would become noisy
+
+## Behavior
+
+- numbers animate in place rather than shifting the layout
+- formatting stays readable for large values
+- the label can be used to explain the metric immediately
+
+## Accessibility
+
+- keep the label descriptive if the number is not self-explanatory
+- do not rely on the animation to communicate the meaning of the metric
+- use plain numeric formatting so the result can be read easily
+
+## Styling notes
+
+- pair it with a clear label in dashboards
+- keep the typography consistent with nearby statistics
+- avoid excessive motion in dense analytics views
+
+## Example
+
+### Metric display
+
+```tsx
+<NumberTicker value={1280} />
+```
+
+### Labeled stat
+
+```tsx
+<NumberTicker value={95} label="Success rate" suffix="%" />
+```
+
+## Notes
+
+- keep animation subtle
+- do not rely on motion to communicate critical information
+- format large numbers clearly
+- pair the number with a strong label whenever possible

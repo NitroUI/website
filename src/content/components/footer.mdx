@@ -1,0 +1,104 @@
+---
+name: Footer
+description: Visual footnote element featuring sections navigation, socials links, and copyright text blocks.
+category: Data Display & Custom
+importName: Footer
+props:
+  - name: brand
+    type: string
+    default: —
+    description: Brand title caption
+  - name: description
+    type: string
+    default: —
+    description: Service footnote description
+  - name: sections
+    type: FooterSection[]
+    default: "[]"
+    description: Links layout mapping
+  - name: socials
+    type: SocialItem[]
+    default: "[]"
+    description: Array of social links with icons
+  - name: copyright
+    type: string
+    default: —
+    description: Ownership footer notice
+  - name: variant
+    type: "'default' | 'minimal' | 'bordered' | 'glass'"
+    default: "'default'"
+    description: Background theme style mapping
+  - name: align
+    type: "'left' | 'center'"
+    default: "'left'"
+    description: Footer content alignment orientation
+code: |-
+  import { Footer } from "@nitrobrain/ui";
+  import { Github, Twitter } from "lucide-react";
+
+  export default function Example() {
+    const sections = [
+      {
+        title: "Product",
+        links: [
+          { label: "Components", href: "/components" },
+          { label: "Documentation", href: "/docs" }
+        ]
+      },
+      {
+        title: "Resources",
+        links: [
+          { label: "GitHub", href: "https://github.com" },
+          { label: "Changelog", href: "/changelog" }
+        ]
+      }
+    ];
+
+    const socials = [
+      { label: "GitHub", href: "https://github.com", icon: <Github className="h-4 w-4" /> },
+      { label: "Twitter", href: "https://twitter.com", icon: <Twitter className="h-4 w-4" /> }
+    ];
+
+    return (
+      <Footer
+        brand="NitroUI"
+        description="A modern minimal React component library."
+        sections={sections}
+        socials={socials}
+        copyright="© 2026 NitroUI. All rights reserved."
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/footer";
+
+`Footer` closes a page with grouped links, a brand block, social icons, and a copyright line.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- ending a marketing or documentation page
+- grouping secondary navigation and legal links
+- providing a consistent brand presence across routes
+
+## Avoid when
+
+- the page is a focused task flow that should not offer exits
+- the links would duplicate the primary navigation directly above
+
+## Behavior
+
+- `sections` renders grouped link columns
+- `socials` adds labelled icon links
+- `variant` switches between a plain and bordered treatment
+
+## Accessibility
+
+- give every link a meaningful label
+- mark external links so the destination is clear
+- keep the copyright text short and readable

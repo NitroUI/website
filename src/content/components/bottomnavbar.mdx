@@ -1,0 +1,119 @@
+---
+name: BottomNavbar
+description: Compact navigation bar designed for mobile display, supporting layout badges and dynamic icons.
+category: Navigation
+importName: BottomNavbar
+props:
+  - name: items
+    type: BottomNavbarItem[]
+    default: "[]"
+    description: Item collection array
+  - name: value
+    type: string
+    default: —
+    description: Active ID of current navigation state
+  - name: onValueChange
+    type: "(id: string) => void"
+    default: —
+    description: Action callback
+  - name: fixed
+    type: boolean
+    default: "true"
+    description: Pins bottom navigation to screen border
+  - name: surface
+    type: "'glass' | 'solid' | 'muted'"
+    default: "'glass'"
+    description: Background theme styling
+  - name: showLabels
+    type: boolean
+    default: "true"
+    description: Toggle tab label text visibility
+code: |-
+  import React, { useState } from "react";
+  import { BottomNavbar } from "@nitrobrain/ui";
+  import { Home, Search, Bell, User } from "lucide-react";
+
+  export default function Example() {
+    const [activeTab, setActiveTab] = useState("home");
+
+    const items = [
+      { id: "home", label: "Home", icon: <Home className="h-5 w-5" /> },
+      { id: "search", label: "Search", icon: <Search className="h-5 w-5" /> },
+      { id: "alerts", label: "Alerts", icon: <Bell className="h-5 w-5" />, badge: 3 },
+      { id: "profile", label: "Account", icon: <User className="h-5 w-5" /> },
+    ];
+
+    return (
+      <BottomNavbar
+        items={items}
+        value={activeTab}
+        onValueChange={setActiveTab}
+        surface="glass"
+        fixed={false}
+      />
+    );
+  }
+---
+import Demo from "../../docs/demos/bottomnavbar";
+
+Bottom Navbar provides a mobile-friendly navigation bar anchored to the bottom of the viewport.
+
+It is designed for thumb-friendly navigation in mobile-first layouts where a persistent bottom control makes the app faster to use.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- primary navigation should be accessible on small screens
+- the app is optimized for thumb reach
+- you want a compact tab-like mobile nav pattern
+
+## Avoid when
+
+- the navigation needs to scale to many items
+- the layout is desktop-first and already has a top nav or sidebar
+- the app does not need a persistent mobile control bar
+
+## Behavior
+
+- the active item expands into a raised pill that slides between items
+- links to `#section` anchors scroll smoothly instead of jumping
+- badges can be used for unread counts or alerts
+- safe area inset support keeps the control away from notches and home indicators
+
+## Accessibility
+
+- use text labels even when icons are present
+- keep the number of items small enough to scan quickly
+- make the active item obvious for keyboard and touch users
+
+## Styling notes
+
+- use the solid surface when the bar needs strong contrast
+- use the glass surface when the background is already visually rich
+- avoid tiny icons without labels in production
+
+## Example
+
+### Mobile nav
+
+```tsx
+<BottomNavbar
+  activeItemId="home"
+  items={[
+    { id: "home", label: "Home" },
+    { id: "search", label: "Search" },
+  ]}
+/>
+```
+
+## Notes
+
+- keep the number of actions small
+- label icons clearly for accessibility
+- avoid duplicating every desktop navigation item
+- keep the item count focused, usually three to five actions

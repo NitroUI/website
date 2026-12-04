@@ -1,0 +1,71 @@
+---
+name: Kbd
+description: Keyboard key hints with named-key glyphs, groups, separators, variants and sizes.
+category: Data Display & Custom
+importName: Kbd
+props:
+  - name: keys
+    type: KbdKey | KbdKey[]
+    default: —
+    description: Named keys (cmd, shift, enter…) rendered as glyphs
+  - name: children
+    type: ReactNode
+    default: —
+    description: Custom key label
+  - name: variant
+    type: "'outline' | 'subtle' | 'solid' | 'ghost'"
+    default: —
+    description: Key style
+  - name: size
+    type: "'xs' | 'sm' | 'md' | 'lg'"
+    default: —
+    description: Key size
+  - name: separator
+    type: ReactNode
+    default: —
+    description: Separator between keys
+code: |-
+  import { Kbd, KbdGroup } from "@nitrobrain/ui";
+
+  export default function Example() {
+    return (
+      <KbdGroup separator="+">
+        <Kbd keys="cmd" />
+        <Kbd keys="shift" />
+        <Kbd>P</Kbd>
+      </KbdGroup>
+    );
+  }
+---
+import Demo from "../../docs/demos/kbd";
+
+`Kbd` renders keyboard keys and shortcuts as compact, recognizable glyphs.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- documenting a shortcut next to a command
+- showing the keys that trigger an action
+- building a shortcut reference or command palette hint
+
+## Avoid when
+
+- the label is not actually a key or shortcut
+- the hint is long enough to need a sentence instead
+
+## Behavior
+
+- pass one key or an array of keys to `keys`
+- named keys such as `cmd`, `shift`, and `enter` render as glyphs
+- `separator` controls the mark between keys
+
+## Accessibility
+
+- keep the visible key text understandable without the glyph
+- do not hide essential instructions inside a `Kbd`
+- pair the shortcut with a text description when it is first introduced

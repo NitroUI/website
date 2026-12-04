@@ -1,0 +1,106 @@
+---
+name: SimpleTable
+description: Tabular display layout for structured data rows.
+category: Layout & Structure
+importName: SimpleTable
+props:
+  - name: columns
+    type: Column[]
+    default: "[]"
+    description: Column definitions with key and header
+  - name: rows
+    type: Row[]
+    default: "[]"
+    description: Data records
+code: |-
+  import { SimpleTable, Badge } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const columns = [
+      { key: "metric", header: "Metric" },
+      { key: "value", header: "Value" },
+      { key: "status", header: "Status" }
+    ];
+
+    const rows = [
+      { id: "1", metric: "Build Time", value: "1.10s", status: <Badge variant="success">Fast</Badge> },
+      { id: "2", metric: "Library Size", value: "138 kB", status: <Badge variant="info">Optimized</Badge> }
+    ];
+
+    return <SimpleTable columns={columns} rows={rows} />;
+  }
+---
+import Demo from "../../docs/demos/simpletable";
+
+Simple Table renders structured data in a compact grid.
+
+It is ideal for clean comparisons when the user needs rows and columns but not a full data-grid experience.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- data is best compared in rows and columns
+- you need a lightweight table without advanced interactions
+- scanability matters more than dense configuration
+
+## Avoid when
+
+- the table needs sorting, filtering, or other advanced controls
+- the content would be easier to read as cards or key/value pairs
+- the layout becomes crowded on small screens
+
+## Behavior
+
+- the table keeps the layout compact and easy to scan
+- horizontal scrolling can be used when the available space is narrow
+- the structure stays simple so the data remains the focus
+
+## Accessibility
+
+- use clear headers that describe each column
+- keep row content concise and legible
+- ensure the data reads sensibly in a linear order
+
+## Styling notes
+
+- keep headers short and consistent
+- avoid cramming too much content into one cell
+- maintain a readable hierarchy between header and body
+
+## Example
+
+### Simple table
+
+```tsx
+<SimpleTable
+  headers={["Name", "Status"]}
+  rows={[
+    ["Button", "Ready"],
+    ["Card", "Ready"],
+  ]}
+/>
+```
+
+### Summary table
+
+```tsx
+<SimpleTable
+  headers={["Component", "Usage"]}
+  rows={[
+    ["Alert", "Warnings"],
+    ["Badge", "Counts"],
+  ]}
+/>
+```
+
+## Notes
+
+- keep headers short and consistent
+- avoid cramming too much content into one cell
+- maintain a readable hierarchy between header and body
+- use the table only when side-by-side comparison is the goal

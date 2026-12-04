@@ -1,0 +1,55 @@
+---
+name: Timeline
+description: Chronological chain of status logs, notes, or history events.
+category: Layout & Structure
+importName: Timeline
+props:
+  - name: items
+    type: TimelineItem[]
+    default: "[]"
+    description: "List of details: id, title, timestamp, and optional description"
+code: |-
+  import { Timeline } from "@nitrobrain/ui";
+
+  export default function Example() {
+    const items = [
+      { id: "1", title: "Git pull main branch", timestamp: "08:15 AM" },
+      { id: "2", title: "npm install dependencies", timestamp: "08:18 AM" },
+      { id: "3", title: "Vite dev server startup", timestamp: "08:20 AM" }
+    ];
+
+    return <Timeline items={items} />;
+  }
+---
+import Demo from "../../docs/demos/timeline";
+
+Timeline presents a chronological list of events or milestones.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## Use when
+
+- order matters
+- you want to show a sequence of events or states
+- history or activity needs a visual path
+
+## Notes
+
+- keep event text short and scannable
+- show time or date context when relevant
+- use consistent spacing between entries
+
+## Example
+
+```tsx
+<Timeline
+  items={[
+    { title: "Created", description: "Project initialized" },
+    { title: "Published", description: "Ready for npm" },
+  ]}
+/>
+```

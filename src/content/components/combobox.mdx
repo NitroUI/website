@@ -1,0 +1,98 @@
+---
+name: Combobox
+description: Searchable select with grouped options, descriptions, clear button and empty state.
+category: Inputs & Controls
+importName: Combobox
+props:
+  - name: options
+    type: ComboboxOption[]
+    default: —
+    description: "{ value, label, description?, disabled?, group? }"
+  - name: value
+    type: string | null
+    default: —
+    description: Selected value
+  - name: onChange
+    type: "(value: string | null) => void"
+    default: —
+    description: Change callback
+  - name: placeholder
+    type: string
+    default: —
+    description: Trigger placeholder
+  - name: searchPlaceholder
+    type: string
+    default: —
+    description: Search field placeholder
+  - name: label
+    type: string
+    default: —
+    description: Field label
+  - name: clearable
+    type: boolean
+    default: —
+    description: Show clear button
+  - name: emptyMessage
+    type: string
+    default: —
+    description: No-results text
+  - name: error
+    type: boolean
+    default: "false"
+    description: Error styling
+  - name: errorMessage
+    type: string
+    default: —
+    description: Error text
+  - name: disabled
+    type: boolean
+    default: "false"
+    description: Disable input
+code: |-
+  import { useState } from "react";
+  import { Combobox } from "@nitrobrain/ui";
+
+  const options = [
+    { value: "react", label: "React", group: "Frameworks" },
+    { value: "vue", label: "Vue", group: "Frameworks" },
+    { value: "vite", label: "Vite", group: "Tooling" },
+  ];
+
+  export default function Example() {
+    const [value, setValue] = useState<string | null>("react");
+
+    return <Combobox label="Stack" options={options} value={value} onChange={setValue} clearable />;
+  }
+---
+import Demo from "../../docs/demos/combobox";
+
+`Combobox` combines a text field with a searchable list, supporting descriptions, groups, and an empty state.
+
+## Live example
+
+<div className="rounded-2xl border border-line bg-inset p-6">
+  <Demo />
+</div>
+
+## When to use
+
+- choosing from a long list that benefits from searching
+- when options need descriptions or grouping
+- when a plain select would be too long to scan
+
+## Avoid when
+
+- the list has only a handful of options; a `Select` is simpler
+- the user should be free to enter any value without suggestions
+
+## Behavior
+
+- `options` accepts values, labels, descriptions, disabled flags, and groups
+- `clearable` adds a control for returning to an empty value
+- `emptyMessage` explains the result when no option matches
+
+## Accessibility
+
+- provide a `label` for the trigger
+- the search field should remain reachable from the keyboard
+- announce `errorMessage` when the field is invalid
