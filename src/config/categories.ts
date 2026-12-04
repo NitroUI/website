@@ -57,6 +57,7 @@ export const showcaseCategories: ShowcaseCategory[] = [
       { id: "alert", label: "Alert" },
       { id: "banner", label: "Banner" },
       { id: "emptystate", label: "EmptyState" },
+      { id: "notfound", label: "NotFound" },
       { id: "progressbar", label: "ProgressBar" },
       { id: "skeleton", label: "Skeleton" },
       { id: "statusdot", label: "StatusDot" },
