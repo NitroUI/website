@@ -1,7 +1,68 @@
 import React, { useEffect, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
-import { Input, Sidebar, ThemeToggle } from "@nitrobrain/ui";
-import { Github, Home, LayoutGrid, Rocket } from "lucide-react";
+import { Input, Select, Sidebar, THEMES, THEME_META, useTheme, type Theme } from "@nitrobrain/ui";
+import {
+  Activity,
+  AlertTriangle,
+  AlignLeft,
+  AppWindow,
+  ArrowLeftRight,
+  Award,
+  Bell,
+  Calendar,
+  CheckSquare,
+  ChevronDown,
+  ChevronRight,
+  ChevronsUpDown,
+  CircleDot,
+  ClipboardList,
+  Code2,
+  Columns3,
+  CreditCard,
+  Disc,
+  FileQuestion,
+  FileText,
+  GalleryHorizontal,
+  GitCommitHorizontal,
+  Github,
+  Hash,
+  Home,
+  Inbox,
+  Info,
+  Keyboard,
+  LayoutGrid,
+  LayoutTemplate,
+  List,
+  ListChecks,
+  ListOrdered,
+  Loader,
+  Maximize2,
+  Megaphone,
+  MessageCircle,
+  MessageSquare,
+  Minus,
+  MousePointerClick,
+  Navigation,
+  Palette,
+  PanelBottom,
+  PanelLeft,
+  PanelRight,
+  PanelTop,
+  PlusCircle,
+  RectangleHorizontal,
+  Rocket,
+  Search,
+  SlidersHorizontal,
+  SunMoon,
+  Table,
+  TableProperties,
+  Tag,
+  Tags,
+  TextCursorInput,
+  ToggleRight,
+  UserCircle,
+  type LucideIcon,
+} from "lucide-react";
 import { showcaseCategories } from "../config/categories";
 import { GITHUB_URL } from "../config/site";
 
@@ -23,9 +84,73 @@ function useIsDesktop() {
 const githubLinkClass =
   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-subtle shadow-highlight hover:border-line-strong hover:text-fg transition-colors";
 
+const themeOptions = THEMES.map((id) => ({
+  id,
+  label: THEME_META[id].label,
+  icon: Palette,
+}));
+
+const componentIcons: Record<string, LucideIcon> = {
+  infocard: Info,
+  panel: PanelTop,
+  card: CreditCard,
+  accordion: ChevronsUpDown,
+  divider: Minus,
+  simpletable: Table,
+  keyvaluelist: List,
+  timeline: GitCommitHorizontal,
+  listgroup: ListChecks,
+  datatable: TableProperties,
+  navbar: Navigation,
+  sidebar: PanelLeft,
+  bottomnavbar: PanelBottom,
+  breadcrumbs: ChevronRight,
+  tabs: AppWindow,
+  segmentedcontrol: Columns3,
+  pagination: ArrowLeftRight,
+  stepper: ListOrdered,
+  button: MousePointerClick,
+  iconbutton: CircleDot,
+  input: TextCursorInput,
+  select: ChevronDown,
+  switch: ToggleRight,
+  checkbox: CheckSquare,
+  radio: Disc,
+  textarea: AlignLeft,
+  slider: SlidersHorizontal,
+  taginput: Tags,
+  combobox: Search,
+  datepicker: Calendar,
+  form: ClipboardList,
+  speeddial: PlusCircle,
+  alert: AlertTriangle,
+  banner: Megaphone,
+  emptystate: Inbox,
+  progressbar: Loader,
+  skeleton: RectangleHorizontal,
+  statusdot: Activity,
+  tooltip: MessageSquare,
+  numberticker: Hash,
+  toast: Bell,
+  popover: MessageCircle,
+  notfound: FileQuestion,
+  avatar: UserCircle,
+  badge: Award,
+  chip: Tag,
+  carousel: GalleryHorizontal,
+  drawer: PanelRight,
+  modal: Maximize2,
+  themetoggle: SunMoon,
+  postcard: FileText,
+  footer: LayoutTemplate,
+  kbd: Keyboard,
+  codesnippet: Code2,
+};
+
 export default function AppLayout() {
   const [searchValue, setSearchValue] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const { theme, setTheme } = useTheme();
   const isDesktop = useIsDesktop();
   const location = useLocation();
   const navigate = useNavigate();
@@ -50,7 +175,11 @@ export default function AppLayout() {
         title: cat.title,
         items: cat.items
           .filter((item) => item.label.toLowerCase().includes(query))
-          .map((item) => ({ id: item.id, label: item.label, icon: LayoutGrid })),
+          .map((item) => ({
+            id: item.id,
+            label: item.label,
+            icon: componentIcons[item.id] ?? LayoutGrid,
+          })),
       }))
       .filter((cat) => cat.items.length > 0),
   ];
@@ -102,8 +231,14 @@ export default function AppLayout() {
                     <Github className="h-4 w-4" />
                   </a>
                 ) : (
-                  <div className="flex items-center justify-between gap-3">
-                    <ThemeToggle size="sm" />
+                  <div className="flex items-center justify-between gap-2">
+                    <Select
+                      options={themeOptions}
+                      defaultOptionId={theme}
+                      onOptionSelect={(id) => setTheme(id as Theme)}
+                      className="min-w-0 flex-1"
+                      placement="top"
+                    />
                     <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className={githubLinkClass}>
                       <Github className="h-4 w-4" />
                     </a>

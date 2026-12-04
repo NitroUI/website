@@ -41,12 +41,10 @@ import {
   Check,
   Download,
   FileText,
-  Home,
   Lightbulb,
   Mail,
   Plus,
   Play,
-  Sparkles,
   Trash2,
   Zap
 } from "lucide-react";
@@ -200,7 +198,6 @@ export default function OverviewPage() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-center">
           <div className="space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-inset px-3 py-1 text-xs font-medium text-fg-muted">
-              <Zap className="h-3.5 w-3.5" />
               Complete component showcase
             </div>
             <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
@@ -270,7 +267,7 @@ export default function OverviewPage() {
                 {
                   id: "summary",
                   label: "Summary",
-                  icon: Sparkles,
+                  icon: Zap,
                   content: (
                     <div className="space-y-3">
                       <p className="text-sm text-fg-muted">
