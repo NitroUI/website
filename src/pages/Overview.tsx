@@ -19,6 +19,8 @@ import {
   KeyValueList,
   ListGroup,
   Modal,
+  Navbar,
+  BottomNavbar,
   NumberTicker,
   Pagination,
   Panel,
@@ -41,6 +43,7 @@ import {
   Check,
   Download,
   FileText,
+  Home,
   Lightbulb,
   Mail,
   Plus,
@@ -80,6 +83,7 @@ export default function OverviewPage() {
   const [currentPage, setCurrentPage] = useState(2);
   const [activeStep, setActiveStep] = useState(1);
   const [activeListItem, setActiveListItem] = useState("alpha");
+  const [activeRoute, setActiveRoute] = useState("overview");
   const [modalOpen, setModalOpen] = useState(false);
   const [tagValues, setTagValues] = useState(["Design", "Motion", "Systems"]);
   const [latestAction, setLatestAction] = useState("No quick action used yet");
@@ -92,11 +96,11 @@ export default function OverviewPage() {
     key: "name" | "status" | "variant" | "notes";
     header: string;
   }> = [
-    { key: "name", header: "Component" },
-    { key: "status", header: "Status" },
-    { key: "variant", header: "Variant" },
-    { key: "notes", header: "Notes" },
-  ];
+      { key: "name", header: "Component" },
+      { key: "status", header: "Status" },
+      { key: "variant", header: "Variant" },
+      { key: "notes", header: "Notes" },
+    ];
 
   const tableRows = [
     {
@@ -247,71 +251,140 @@ export default function OverviewPage() {
       </section>
 
       <section id="layout" className="grid gap-6 xl:grid-cols-2">
-        <Panel
-          title="Navigation systems"
-          description="Navbar, breadcrumbs, sidebar, bottom bar, tabs, and segmented controls."
-        >
-          <div className="space-y-6">
-            <SegmentedControl
-              items={[
-                { id: "day", label: "Day" },
-                { id: "week", label: "Week" },
-                { id: "month", label: "Month" },
-              ]}
-              value={activeSegment}
-              onChange={setActiveSegment}
-            />
+        <div className="space-y-6">
+          <Panel
+            title="Navigation systems"
+            description="Navbar, breadcrumbs, sidebar, bottom bar, tabs, and segmented controls."
+          >
+            <div className="space-y-6">
+              <SegmentedControl
+                items={[
+                  { id: "day", label: "Day" },
+                  { id: "week", label: "Week" },
+                  { id: "month", label: "Month" },
+                ]}
+                value={activeSegment}
+                onChange={setActiveSegment}
+              />
 
-            <Tabs
-              items={[
-                {
-                  id: "summary",
-                  label: "Summary",
-                  icon: Zap,
-                  content: (
-                    <div className="space-y-3">
-                      <p className="text-sm text-fg-muted">
-                        Tabs can switch between any JSX content, not just text.
-                      </p>
-                      <ProgressBar value={72} variant="primary" />
-                      <div className="flex flex-wrap gap-2">
-                        <Chip label="Overview" />
-                        <Chip label="Systems" />
-                        <Chip label="Motion" />
+              <Tabs
+                items={[
+                  {
+                    id: "summary",
+                    label: "Summary",
+                    icon: Zap,
+                    content: (
+                      <div className="space-y-3">
+                        <p className="text-sm text-fg-muted">
+                          Tabs can switch between any JSX content, not just text.
+                        </p>
+                        <ProgressBar value={72} variant="primary" />
+                        <div className="flex flex-wrap gap-2">
+                          <Chip label="Overview" />
+                          <Chip label="Systems" />
+                          <Chip label="Motion" />
+                        </div>
                       </div>
-                    </div>
-                  ),
-                },
-                {
-                  id: "metrics",
-                  label: "Metrics",
-                  icon: BarChart3,
-                  content: (
-                    <div className="space-y-3">
-                      <KeyValueList
-                        items={[
-                          { key: "Render path", value: "Client" },
-                          { key: "Latency", value: "12 ms" },
-                          { key: "Coverage", value: "Full" },
-                        ]}
-                      />
-                    </div>
-                  ),
-                },
-                {
-                  id: "notes",
-                  label: "Notes",
-                  icon: FileText,
-                  content: <Timeline items={timelineItems} />,
-                },
-              ]}
-              variant="primary"
-            />
+                    ),
+                  },
+                  {
+                    id: "metrics",
+                    label: "Metrics",
+                    icon: BarChart3,
+                    content: (
+                      <div className="space-y-3">
+                        <KeyValueList
+                          items={[
+                            { key: "Render path", value: "Client" },
+                            { key: "Latency", value: "12 ms" },
+                            { key: "Coverage", value: "Full" },
+                          ]}
+                        />
+                      </div>
+                    ),
+                  },
+                  {
+                    id: "notes",
+                    label: "Notes",
+                    icon: FileText,
+                    content: <Timeline items={timelineItems} />,
+                  },
+                ]}
+                variant="primary"
+              />
 
-            <CodeSnippet language="typescript" code="import {
+              <CodeSnippet language="typescript" code="import {
   CodeSnippet, useState } from 'react';" />
-          </div>
-        </Panel>
+            </div>
+          </Panel>
+
+          <Panel
+            title="Navigation details"
+            description="Breadcrumbs, route bar, bottom navigation, and pagination."
+          >
+            <div className="space-y-5">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "#overview" },
+                  { label: "Library", href: "#layout" },
+                  { label: "Navigation" },
+                ]}
+              />
+
+              <Navbar
+                floating={false}
+                surface="muted"
+                rounded="xl"
+                items={[
+                  { id: "home", label: "Home", href: "#overview" },
+                  { id: "library", label: "Library", href: "#layout" },
+                  { id: "atlas", label: "Atlas", href: "#inputs" },
+                ]}
+                activeItemId="library"
+                logo={<span className="text-sm font-semibold tracking-tight text-fg">Atlas</span>}
+                onItemClick={(item) => setLatestAction(`Opened ${item.label}`)}
+                showMobileToggle={false}
+              />
+
+              <BottomNavbar
+                fixed={false}
+                floating={false}
+                surface="muted"
+                items={[
+                  { id: "home", label: "Home", icon: <Home className="h-4 w-4" /> },
+                  { id: "insights", label: "Insights", icon: <BarChart3 className="h-4 w-4" /> },
+                  { id: "notes", label: "Notes", icon: <FileText className="h-4 w-4" /> },
+                ]}
+                defaultValue="home"
+              />
+
+              <ListGroup
+                items={[
+                  { id: "overview", label: "Overview", description: "Showcase landing" },
+                  { id: "layouts", label: "Layouts", description: "Panels and cards" },
+                  { id: "inputs", label: "Inputs", description: "Controls and forms" },
+                ]}
+                activeId={activeRoute}
+                onSelect={setActiveRoute}
+              />
+
+              <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={5}
+                  onPageChange={setCurrentPage}
+                />
+                <span className="text-sm text-fg-muted">Page {currentPage} of 5</span>
+              </div>
+              <div className="flex gap-4">
+                <StatusDot variant="online" label="Online" />
+                <StatusDot variant="busy" label="Busy" />
+                <StatusDot variant="away" label="Away" />
+                <StatusDot variant="offline" label="Offline" />
+              </div>
+            </div>
+          </Panel>
+        </div>
 
         <Panel
           title="Structure and presentation"
@@ -421,17 +494,6 @@ export default function OverviewPage() {
                     variant={switchOn ? "success" : "warning"}
                   />
                 </div>
-              </div>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={5}
-                onPageChange={setCurrentPage}
-              />
-              <div className="text-sm text-fg-muted">
-                Page {currentPage} of 5 in the demo pager.
               </div>
             </div>
           </div>
