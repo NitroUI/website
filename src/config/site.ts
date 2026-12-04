@@ -1,6 +1,6 @@
 import { showcaseCategories } from "./categories";
 
-export const GITHUB_URL = "https://github.com/NitroBrain/NitroUI";
+export const GITHUB_URL = "https://github.com/NitroUI/NitroUI";
 
 export const INSTALL_COMMAND = "npm install @nitrobrain/ui";
 
