@@ -20,35 +20,37 @@ function DataTableDemo() {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold text-fg-muted mb-3">Search, sort, select, paginate</p>
-        <div className="space-y-4 bg-surface p-4 border border-line rounded-xl">
-          <DataTable<Row>
-            rowKey="id"
-            data={rows}
-            columns={[
-              { key: "name", header: "Component", sortable: true },
-              {
-                key: "status",
-                header: "Status",
-                render: (v) => <Badge variant={v === "Beta" ? "warning" : "success"}>{String(v)}</Badge>,
-              },
-              { key: "downloads", header: "Downloads", sortable: true, align: "right" },
-            ]}
-            searchable
-            searchKeys={["name", "status"]}
-            selectable
-            pagination
-            pageSize={5}
-            pageSizeOptions={[5, 10]}
-            striped
-          />
-        </div>
+        <DataTable<Row>
+          rowKey="id"
+          data={rows}
+          columns={[
+            { key: "name", header: "Component", sortable: true },
+            {
+              key: "status",
+              header: "Status",
+              render: (v) => <Badge variant={v === "Beta" ? "warning" : "success"}>{String(v)}</Badge>,
+            },
+            { key: "downloads", header: "Downloads", sortable: true, align: "right" },
+          ]}
+          searchable
+          searchKeys={["name", "status"]}
+          selectable
+          pagination
+          pageSize={5}
+          pageSizeOptions={[5, 10]}
+          striped
+        />
       </div>
 
       <div>
         <p className="text-xs font-semibold text-fg-muted mb-3">Compact and empty</p>
-        <div className="space-y-4 bg-surface p-4 border border-line rounded-xl">
-          <DataTable<Row> rowKey="id" data={[]} columns={[{ key: "name", header: "Component" }]} compact emptyMessage="No components match." />
-        </div>
+        <DataTable<Row>
+          rowKey="id"
+          data={[]}
+          columns={[{ key: "name", header: "Component" }]}
+          compact
+          emptyMessage="No components match."
+        />
       </div>
     </div>
   );

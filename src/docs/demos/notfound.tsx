@@ -1,5 +1,4 @@
-import { Badge, NotFound } from "@nitrobrain/ui";
-import { Compass } from "lucide-react";
+import { NotFound } from "@nitrobrain/ui";
 
 import { DemoSandbox } from "../../components/DemoSandbox";
 
@@ -13,13 +12,6 @@ export default function Demo() {
             title="Page not found"
             description="The page you are looking for might have been moved, renamed, or no longer exists."
             path="/components/unknown-page"
-            brand={
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-fg-muted">
-                <Compass className="h-4 w-4 text-info" />
-                <span>NitroUI</span>
-                <Badge variant="info" size="sm">Status 404</Badge>
-              </div>
-            }
             onHome={() => setState({ notFoundAction: "Clicked Go home" })}
             onBack={() => setState({ notFoundAction: "Clicked Go back" })}
             links={[
