@@ -55,22 +55,17 @@ import {
   Zap,
 } from "lucide-react";
 import { showcaseCategories } from "../config/categories";
-import { GITHUB_URL, INSTALL_COMMAND, componentCount } from "../config/site";
+import { siteNavItems } from "../config/navigation";
+import { GITHUB_URL, INSTALL_COMMAND, componentCount, templateCount } from "../config/site";
 
 const BACKGROUND =
   "min-h-screen w-full bg-canvas bg-[radial-gradient(60%_40%_at_20%_0%,rgb(var(--nb-help)/calc(0.08*var(--nb-glow))),transparent),radial-gradient(50%_35%_at_85%_0%,rgb(var(--nb-info)/calc(0.07*var(--nb-glow))),transparent)] text-[var(--nb-canvas-fg,var(--nb-fg))]";
 
 const tileClass =
-  "flex w-full items-center justify-between gap-2 rounded-xl border border-line bg-inset px-3 py-2 text-left text-sm text-fg-soft shadow-highlight transition-colors hover:border-line-strong hover:text-fg";
+  "flex w-full items-center justify-between gap-2 rounded-xl border border-line bg-inset px-3 py-2 text-left text-sm text-fg-soft transition-colors hover:border-line-strong hover:text-fg";
 
 const iconBoxClass =
   "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-inset text-fg-muted";
-
-const navItems = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "docs", label: "Docs", href: "/docs" },
-  { id: "templates", label: "Templates", href: "/templates" },
-];
 
 const usageCode = `import { Button, ToastProvider } from "@nitrobrain/ui";
 
@@ -261,7 +256,7 @@ function LandingContent() {
               NitroUI
             </span>
           }
-          items={navItems}
+          items={siteNavItems}
           activeItemId="home"
           onItemClick={(item) => navigate(item.href)}
           endSlot={
@@ -283,7 +278,8 @@ function LandingContent() {
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl space-y-7">
               <div className="ui-caption inline-flex items-center gap-2 rounded-full border border-line-strong bg-overlay/[0.03] px-3 py-1 text-[var(--nb-canvas-fg-muted,var(--nb-fg-muted))]">
-                {componentCount} components · {THEMES.length} built-in themes
+                {componentCount} components · {templateCount} templates · {THEMES.length} built-in
+                themes
               </div>
               <h1 className="text-5xl font-medium tracking-tighter text-[var(--nb-canvas-fg,var(--nb-fg))] sm:text-7xl lg:text-8xl">
                 Build calm, polished interfaces faster.
@@ -600,6 +596,7 @@ function LandingContent() {
               links: [
                 { label: "Overview", href: "/docs" },
                 { label: "Components", href: "/components/button" },
+                { label: "Templates", href: "/templates" },
               ],
             },
             {
