@@ -12,6 +12,10 @@ props:
     type: Row[]
     default: "[]"
     description: Data records
+  - name: emptyMessage
+    type: string
+    default: '"No data to display."'
+    description: Message shown when there are no rows
 code: |-
   import { SimpleTable, Badge } from "@nitrobrain/ui";
 
