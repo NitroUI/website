@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@nitrobrain/ui": "^2.0.0",
+    "@nitrobrain/ui": "^2.1.0",
     "lucide-react": "^0.540.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
