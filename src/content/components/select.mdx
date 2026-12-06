@@ -1,48 +1,65 @@
 ---
 name: Select
-description: Dropdown field to choose options from list definitions.
+description: Dropdown field for choosing one option from a list.
 category: Inputs & Controls
 importName: Select
 props:
   - name: options
-    type: "{ id: string; label: string }[]"
+    type: "{ id: string; label: string; icon?: React.ElementType }[]"
     default: "[]"
-    description: List options
+    description: Options to display. Each option may include an icon component.
+  - name: variant
+    type: Variant
+    default: "'primary'"
+    description: Color variant used for selected-state accents.
   - name: defaultOptionId
     type: string
+    default: "options[0]?.id"
+    description: Initially selected option ID. Selection is managed internally after initialization.
+  - name: className
+    type: string
+    default: "''"
+    description: Additional CSS classes for the trigger container.
+  - name: placement
+    type: "'top' | 'bottom'"
+    default: "'bottom'"
+    description: Preferred placement of the options list.
+  - name: ariaLabel
+    type: string
     default: —
-    description: Initially selected item ID
-  - name: onChange
-    type: "(option: SelectOption) => void"
+    description: Accessible name for the select trigger and options list.
+  - name: onOptionSelect
+    type: "(id: string) => void"
     default: —
-    description: Change callback
+    description: Called with the selected option ID.
 code: |-
-  import React, { useState } from "react";
+  import { useState } from "react";
   import { Select } from "@nitrobrain/ui";
 
   export default function Example() {
-    const [choice, setChoice] = useState("pro");
-
+    const [plan, setPlan] = useState("pro");
     const options = [
       { id: "starter", label: "Starter Plan" },
       { id: "pro", label: "Pro Developer" },
-      { id: "enterprise", label: "Enterprise Scale" }
+      { id: "enterprise", label: "Enterprise Scale" },
     ];
 
     return (
-      <Select
-        options={options}
-        defaultOptionId={choice}
-        onOptionSelect={setChoice}
-      />
+      <>
+        <Select
+          ariaLabel="Plan"
+          options={options}
+          defaultOptionId="pro"
+          onOptionSelect={setPlan}
+        />
+        <p>Selected plan ID: {plan}</p>
+      </>
     );
   }
 ---
 import Demo from "../../docs/demos/select";
 
-Select allows the user to choose one option from a menu of values.
-
-It is a compact choice control for known option sets and works well when the user should choose once and move on.
+`Select` lets users choose one option from a compact dropdown list.
 
 ## Live example
 
@@ -52,63 +69,51 @@ It is a compact choice control for known option sets and works well when the use
 
 ## Use when
 
-- the choice set is known and limited
-- you want to keep the form compact
-- only one value should be selected at a time
+- the available choices are known and reasonably short
+- only one option should be selected
+- a compact control is preferable to showing all choices at once
 
 ## Avoid when
 
-- the choices are better scanned as visible buttons or chips
-- the list is too long to remain useful in a dropdown
-- users need to compare all options at once
+- users need to compare every choice at a glance
+- the list is long enough to need search; use `Combobox` instead
+- users need to enter a value that is not in the options
 
 ## Behavior
 
-- the current selection is shown in the trigger
-- the menu closes after a selection is made
-- the control keeps the form compact while still exposing multiple choices
+- `options` contains `{ id, label }` entries with an optional icon component
+- the first option is selected by default unless `defaultOptionId` is provided
+- choosing an option closes the list and calls `onOptionSelect` with its ID
+- arrow-key and typeahead navigation immediately update the selected option and call `onOptionSelect` when it changes
+- the selected option is managed internally; `defaultOptionId` is an initial value, not a controlled value
+- `placement` chooses the preferred side for the floating options list
+
+## Keyboard interaction
+
+- click, `ArrowDown`, or `ArrowUp` on the trigger to open the list
+- use `ArrowDown` and `ArrowUp` to change the selected option immediately
+- use `Home` and `End` to select the first or last option
+- type letters to jump to matching options
+- press `Enter` or `Space` on a focused option to confirm and close the list
+- press `Escape` to close the list and return focus to the trigger
+- `Tab` closes the list and continues normal page navigation
 
 ## Accessibility
 
-- include a useful label or placeholder
-- make sure the selected value is readable when collapsed
-- group long option lists if they need extra structure
-
-## Styling notes
-
-- keep the trigger consistent with other inputs on the page
-- use it for compact choice sets, not for every decision
-- keep the option text short and scannable
+- provide `ariaLabel` so the trigger has an accessible name
+- the options are exposed as a listbox with a selected state
+- use the keyboard controls to navigate and choose options without a pointer
 
 ## Example
 
-### Basic select
-
 ```tsx
 <Select
+  ariaLabel="Plan"
   options={[
     { id: "basic", label: "Basic" },
     { id: "pro", label: "Pro" },
   ]}
-/>
-```
-
-### Controlled selection
-
-```tsx
-<Select
-  defaultOptionId="pro"
+  defaultOptionId="basic"
   onOptionSelect={(id) => setPlan(id)}
-  options={[
-    { id: "basic", label: "Basic" },
-    { id: "pro", label: "Pro" },
-  ]}
 />
 ```
-
-## Notes
-
-- include a useful placeholder or label
-- group options when the list is long
-- surface validation close to the field
-- keep the choice set small enough to scan quickly
