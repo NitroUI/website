@@ -1,25 +1,25 @@
 ---
 name: ThemeToggle
-description: Theme switcher supporting segmented control and dropdown modes across all built-in NitroUI themes.
+description: Compact segmented theme switcher for all built-in NitroUI themes.
 category: Data Display & Custom
 importName: ThemeToggle
 props:
-  - name: mode
-    type: '"segmented" | "dropdown"'
-    default: '"segmented"'
-    description: Switcher presentation style
   - name: size
     type: '"sm" | "md" | "lg"'
-    default: '"md"'
+    default: '"sm"'
     description: Control size
   - name: showLabels
     type: boolean
     default: "false"
-    description: Show theme names next to icons in segmented mode
+    description: Show theme names next to the icons
   - name: themes
     type: Theme[]
-    default: THEMES
+    default: '["dark", "white", "nitro"]'
     description: Subset of themes to display
+  - name: transitionDuration
+    type: number
+    default: "800"
+    description: Duration of the circular theme reveal in milliseconds
   - name: className
     type: string
     default: —
@@ -30,15 +30,16 @@ code: |-
   export default function Example() {
     return (
       <div className="flex flex-wrap items-center gap-4">
-        <ThemeToggle mode="segmented" size="sm" showLabels />
-        <ThemeToggle mode="dropdown" size="sm" />
+        <ThemeToggle size="sm" />
+        <ThemeToggle size="md" showLabels />
       </div>
     );
   }
 ---
+
 import Demo from "../../docs/demos/themetoggle";
 
-ThemeToggle switches between NitroUI's 15 built-in themes using either a compact segmented control or a searchable-style swatch dropdown.
+ThemeToggle switches between NitroUI's built-in themes with a compact segmented control. By default it shows the three core themes: `dark`, `white`, and `nitro`.
 
 ## Live example
 
@@ -57,16 +58,29 @@ ThemeToggle switches between NitroUI's 15 built-in themes using either a compact
 - the active theme is stored on `<html data-theme="...">`
 - the choice is saved to `localStorage` and restored synchronously when `@nitrobrain/ui` loads
 - without a saved choice, the theme defaults to `dark`
+- selecting a theme plays a circular View Transition that expands from the toggle's position; browsers without the View Transition API switch instantly, and `prefers-reduced-motion: reduce` skips the reveal
 
 ## Example
 
 ```tsx
-<ThemeToggle mode="dropdown" placement="top" />
+<ThemeToggle />
+```
+
+```tsx
+<ThemeToggle
+  themes={["dark", "white", "nitro", "sakura"]}
+  size="md"
+  showLabels
+/>
 ```
 
 ```tsx
 function DarkModeButton() {
   const { theme, setTheme } = useTheme();
-  return <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>{theme}</button>;
+  return (
+    <button onClick={() => setTheme(theme === "dark" ? "white" : "dark")}>
+      {theme}
+    </button>
+  );
 }
 ```
