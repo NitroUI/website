@@ -261,7 +261,7 @@ function LandingContent() {
           onItemClick={(item) => navigate(item.href)}
           endSlot={
             <div className="flex items-center gap-2">
-              <ThemeToggle mode="dropdown" size="lg" />
+              <ThemeToggle themes={["white", "dark"]} size="md" />
               <Button size="md" appearance="outlined" variant="primary" onClick={() => window.open(GITHUB_URL, "_blank", "noopener")}>
                 <span className="inline-flex items-center gap-2">
                   <Github className="h-4 w-4" />
