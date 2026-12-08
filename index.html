@@ -1,13 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nitro UI | Docs</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitro UI | Docs</title>
+  <script>
+    (() => {
+      const themes = [
+        "dark", "white", "nitro", "brain", "sakura", "macaron", "sky", "dust",
+        "farcry", "aurora", "volcano", "abyss", "graphite", "arctic", "dusk",
+      ];
+      try {
+        const saved = localStorage.getItem("nitro-ui-theme");
+        if (saved && themes.includes(saved)) {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>
