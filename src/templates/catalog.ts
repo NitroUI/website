@@ -24,6 +24,15 @@ export const templateCategories: TemplateCategory[] = [
 
 export const templates: TemplateMeta[] = [
   {
+    id: "analytics-dashboard",
+    name: "Analytics dashboard",
+    description:
+      "A sales overview with KPI cards, revenue progress, channel performance and recent orders.",
+    category: "Dashboard",
+    tags: ["Analytics", "Revenue", "Admin"],
+    components: ["Sidebar", "Panel", "Badge", "Button", "IconButton", "ThemeToggle", "NumberTicker", "ProgressBar", "Avatar", "DataTable"],
+  },
+  {
     id: "customers-table",
     name: "Customers table",
     description:
@@ -48,7 +57,7 @@ export const templates: TemplateMeta[] = [
       "A sales and support contact form with topic selection, validation-ready fields and response details.",
     category: "Forms",
     tags: ["Lead gen", "Support", "Form"],
-    components: ["Form", "Input", "Select", "Textarea", "Checkbox"],
+    components: ["Form", "Input", "Select", "Textarea", "Checkbox", "Badge", "Divider", "Button"],
   },
   {
     id: "settings",
@@ -57,7 +66,7 @@ export const templates: TemplateMeta[] = [
       "Account settings with a section rail, profile fields, notification switches and a danger zone.",
     category: "Application",
     tags: ["Preferences", "Switches", "Admin"],
-    components: ["ListGroup", "Input", "Select", "Switch", "Button"],
+    components: ["ListGroup", "SegmentedControl", "Form", "Input", "Select", "Switch", "Divider", "Button"],
   },
   {
     id: "user-profile",
@@ -66,7 +75,7 @@ export const templates: TemplateMeta[] = [
       "A profile header with avatar, role, stats and recent activity built from timeline and key-value lists.",
     category: "Application",
     tags: ["Profile", "Timeline", "Activity"],
-    components: ["Avatar", "Badge", "Timeline", "KeyValueList", "Button"],
+    components: ["Avatar", "Badge", "StatusDot", "Timeline", "KeyValueList", "Button"],
   },
   {
     id: "onboarding",
@@ -75,7 +84,7 @@ export const templates: TemplateMeta[] = [
       "A stepped workspace setup with plan selection, team invites and a progress checklist.",
     category: "Application",
     tags: ["Stepper", "Setup", "Wizard"],
-    components: ["Stepper", "Form", "RadioGroup", "ProgressBar", "Button"],
+    components: ["Stepper", "Form", "Input", "Select", "RadioGroup", "Checkbox", "ProgressBar", "Badge", "Button"],
   },
   {
     id: "notifications",
@@ -129,7 +138,7 @@ export const templates: TemplateMeta[] = [
       "An editorial homepage with a featured story, recent posts, topic navigation and newsletter signup.",
     category: "Marketing",
     tags: ["Blog", "Editorial", "Publishing"],
-    components: ["Navbar", "PostCard", "Footer", "Badge", "Button", "Input", "Divider"],
+    components: ["Navbar", "PostCard", "Footer", "Panel", "Badge", "Button", "Input", "Divider"],
   },
   {
     id: "team-members",
@@ -138,7 +147,7 @@ export const templates: TemplateMeta[] = [
       "A member directory with roles, invite status, search and access actions.",
     category: "Application",
     tags: ["Team", "Access", "Admin"],
-    components: ["Avatar", "Badge", "StatusDot", "Input", "Button"],
+    components: ["Avatar", "Badge", "StatusDot", "Input", "Button", "IconButton", "EmptyState"],
   },
   {
     id: "messages",
@@ -156,7 +165,7 @@ export const templates: TemplateMeta[] = [
       "A two-column checkout with contact, shipping and payment fields plus order summary.",
     category: "Commerce",
     tags: ["Payments", "Cart", "Form"],
-    components: ["Form", "Input", "Select", "Checkbox", "Button"],
+    components: ["Form", "Input", "Checkbox", "Badge", "Divider", "Button"],
   },
   {
     id: "help-center",
@@ -165,6 +174,6 @@ export const templates: TemplateMeta[] = [
       "A support hub with search, topic categories, popular articles and a contact action.",
     category: "Marketing",
     tags: ["Support", "Docs", "Search"],
-    components: ["Input", "Badge", "Accordion", "Button"],
+    components: ["Input", "Accordion", "Panel", "Button"],
   },
 ];
