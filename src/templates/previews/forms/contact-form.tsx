@@ -36,7 +36,7 @@ export function ContactFormPreview({ compact = false }: ContactFormPreviewProps)
         </div>
       </div>
 
-      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_220px]")}>
+      <div className={cx("grid min-w-0 gap-3", compact ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px]")}>
         <Panel>
           <Form
             onSubmit={(event) => {
@@ -56,7 +56,7 @@ export function ContactFormPreview({ compact = false }: ContactFormPreviewProps)
                 </FormGroup>
               </>
             ) : (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <FormGroup>
                   <FormLabel required>Full name</FormLabel>
                   <Input value={name} onChange={(event) => setName(event.target.value)} />
@@ -113,8 +113,8 @@ export function ContactFormPreview({ compact = false }: ContactFormPreviewProps)
 
         {!compact && (
           <div className="space-y-2">
-            <Panel className="space-y-3">
-              <div className="flex items-center gap-2">
+            <Panel className="[&>div:last-child]:space-y-4">
+              <div className="flex items-center gap-3">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-inset text-fg-muted">
                   <Mail className="h-3.5 w-3.5" />
                 </span>
@@ -124,7 +124,7 @@ export function ContactFormPreview({ compact = false }: ContactFormPreviewProps)
                 </div>
               </div>
               <Divider />
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-inset text-fg-muted">
                   <MessageSquare className="h-3.5 w-3.5" />
                 </span>
@@ -134,7 +134,7 @@ export function ContactFormPreview({ compact = false }: ContactFormPreviewProps)
                 </div>
               </div>
             </Panel>
-            <Panel className="space-y-1">
+            <Panel className="[&>div:last-child]:space-y-1">
               <p className="text-[11px] font-medium text-fg">Need a custom plan?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Enterprise teams get onboarding, SSO and a dedicated channel.

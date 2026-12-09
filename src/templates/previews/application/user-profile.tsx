@@ -9,7 +9,7 @@ export interface UserProfilePreviewProps {
 const activity = [
   {
     id: "a1",
-    title: "Shipped the component library v2",
+    title: "Shipped NitroUI v2",
     description: "Published 15 themes and a new docs experience.",
     timestamp: "2h ago",
   },
@@ -77,8 +77,8 @@ export function UserProfilePreview({ compact = false }: UserProfilePreviewProps)
         </div>
       </div>
 
-      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-2")}>
-        <Panel className="space-y-2">
+      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2")}>
+        <Panel className="[&>div:last-child]:space-y-2">
           <p className="text-xs font-medium text-fg">About</p>
           <KeyValueList
             items={[
@@ -88,9 +88,12 @@ export function UserProfilePreview({ compact = false }: UserProfilePreviewProps)
             ]}
           />
         </Panel>
-        <Panel className="space-y-3">
+        <Panel className="[&>div:last-child]:space-y-3">
           <p className="text-xs font-medium text-fg">Recent activity</p>
-          <Timeline items={compact ? activity.slice(0, 2) : activity} />
+          <Timeline
+            items={compact ? activity.slice(0, 2) : activity}
+            className="[&_li>div]:flex-wrap [&_li>div]:gap-x-2 [&_li>div]:gap-y-1 [&_li>div>h4]:min-w-0 [&_li>div>h4]:flex-1 [&_li>div>h4]:text-xs"
+          />
         </Panel>
       </div>
     </div>

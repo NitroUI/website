@@ -143,8 +143,8 @@ export function AnalyticsDashboardPreview({ compact = false }: AnalyticsDashboar
     <div
       className={
         compact
-          ? "grid h-dvh min-h-0 grid-rows-1 gap-2 overflow-hidden font-sans md:grid-cols-[auto_minmax(0,1fr)]"
-          : "grid h-dvh min-h-0 grid-rows-1 gap-3 overflow-hidden font-sans md:grid-cols-[auto_minmax(0,1fr)]"
+          ? "grid min-h-[48rem] grid-cols-1 gap-2 font-sans md:h-dvh md:min-h-0 md:grid-rows-1 md:grid-cols-[auto_minmax(0,1fr)] md:overflow-hidden"
+          : "grid min-h-[48rem] grid-cols-1 gap-3 font-sans md:h-dvh md:min-h-0 md:grid-rows-1 md:grid-cols-[auto_minmax(0,1fr)] md:overflow-hidden"
       }
     >
       <Sidebar
@@ -219,10 +219,10 @@ export function AnalyticsDashboardPreview({ compact = false }: AnalyticsDashboar
           )
         }
         sticky={false}
-        mobileLayout="inline"
+        mobileLayout="drawer"
         className="h-full !max-h-none rounded-xl border border-line"
       />
-      <main className="h-full min-h-0 w-full min-w-0 space-y-3 overflow-y-auto pr-1">
+      <main className="min-h-0 w-full min-w-0 space-y-3 overflow-y-auto pr-1 md:h-full">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-[10px] text-fg-subtle">Workspace / Overview</p>

@@ -70,7 +70,7 @@ export function HelpCenterPreview({ compact = false }: HelpCenterPreviewProps) {
         </div>
       </div>
 
-      <div className={cx("grid gap-2", compact ? "grid-cols-2" : "grid-cols-4")}>
+      <div className={cx("grid gap-2", compact ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4")}>
         {helpCategories.map((category) => (
           <div key={category.id} className="space-y-1.5 rounded-xl border border-line bg-surface p-3">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-inset text-fg-muted">
@@ -85,8 +85,8 @@ export function HelpCenterPreview({ compact = false }: HelpCenterPreviewProps) {
         ))}
       </div>
 
-      <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-2")}>
-        <Panel className="space-y-2">
+      <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2")}>
+        <Panel className="[&>div:last-child]:space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-fg">Popular articles</p>
             <span className="text-[10px] text-fg-subtle">Updated weekly</span>
@@ -110,7 +110,7 @@ export function HelpCenterPreview({ compact = false }: HelpCenterPreviewProps) {
 
         {!compact && (
           <div className="space-y-2">
-            <Panel className="space-y-2">
+            <Panel className="[&>div:last-child]:space-y-4">
               <p className="text-[11px] font-medium text-fg">Still need help?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Our team replies within one business day.

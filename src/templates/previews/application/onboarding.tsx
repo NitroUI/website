@@ -57,8 +57,8 @@ export function OnboardingPreview({ compact = false }: OnboardingPreviewProps) {
 
       <Stepper items={onboardingSteps} activeStep={step} />
 
-      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_220px]")}>
-        <Panel className="space-y-3">
+      <div className={cx("grid min-w-0 gap-3", compact ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px]")}>
+        <Panel className="[&>div:last-child]:space-y-3">
           <div>
             <p className="text-xs font-medium text-fg">{stepTitle}</p>
             <p className="mt-0.5 text-[10px] text-fg-subtle">You can change this later in settings.</p>
@@ -138,7 +138,7 @@ export function OnboardingPreview({ compact = false }: OnboardingPreviewProps) {
 
         {!compact && (
           <div className="space-y-2">
-            <Panel className="space-y-3">
+            <Panel className="[&>div:last-child]:space-y-3">
               <p className="text-xs font-medium text-fg">Setup progress</p>
               <ProgressBar value={(step / 3) * 100} variant="success" showLabel />
               <div className="space-y-2">
@@ -162,7 +162,7 @@ export function OnboardingPreview({ compact = false }: OnboardingPreviewProps) {
                 })}
               </div>
             </Panel>
-            <Panel className="space-y-1">
+            <Panel className="[&>div:last-child]:space-y-1">
               <p className="text-[11px] font-medium text-fg">Need a hand?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Book a 20-minute onboarding call with the team.

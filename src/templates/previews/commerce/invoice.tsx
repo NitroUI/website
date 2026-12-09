@@ -42,8 +42,8 @@ export function InvoicePreview({ compact = false }: InvoicePreviewProps) {
         </div>
       </div>
 
-      <div className={cx("grid gap-2", compact ? "grid-cols-2" : "grid-cols-3")}>
-        <Panel className="space-y-1">
+      <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
+        <Panel className="[&>div:last-child]:space-y-1">
           <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">Billed to</p>
           <p className="text-[11px] font-medium text-fg">Nitro Labs Ltd.</p>
           <p className="text-[10px] leading-4 text-fg-muted">
@@ -52,7 +52,7 @@ export function InvoicePreview({ compact = false }: InvoicePreviewProps) {
             London, W1K 3QT
           </p>
         </Panel>
-        <Panel className="space-y-1">
+        <Panel className="[&>div:last-child]:space-y-1">
           <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">From</p>
           <p className="text-[11px] font-medium text-fg">NitroBrain, Inc.</p>
           <p className="text-[10px] leading-4 text-fg-muted">
@@ -62,7 +62,7 @@ export function InvoicePreview({ compact = false }: InvoicePreviewProps) {
           </p>
         </Panel>
         {!compact && (
-          <Panel className="space-y-1">
+          <Panel className="[&>div:last-child]:space-y-1">
             <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">Payment</p>
             <p className="text-[11px] font-medium text-fg">Visa ending in 4242</p>
             <p className="text-[10px] leading-4 text-fg-muted">Paid on 18 November 2026</p>
@@ -70,13 +70,17 @@ export function InvoicePreview({ compact = false }: InvoicePreviewProps) {
         )}
       </div>
 
-      <Panel className="space-y-3">
-        <SimpleTable columns={invoiceColumns} rows={invoiceItems} />
+      <Panel className="[&>div:last-child]:space-y-3">
+        <SimpleTable
+          columns={invoiceColumns}
+          rows={invoiceItems}
+          className="[&_table]:min-w-0 [&_th]:px-2 [&_td]:px-2 sm:[&_table]:min-w-[560px]"
+        />
         <Divider />
         <div
           className={cx(
             "ml-auto space-y-1.5",
-            compact ? "w-full" : "w-56"
+            compact ? "w-full" : "w-full sm:w-56"
           )}
         >
           <div className="flex items-center justify-between text-[10px] text-fg-muted">

@@ -35,8 +35,8 @@ export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
         </div>
       </div>
 
-      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_240px]")}>
-        <Panel className="space-y-3">
+      <div className={cx("grid min-w-0 gap-3", compact ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px]")}>
+        <Panel className="[&>div:last-child]:space-y-3">
           <Form
             onSubmit={(event) => {
               event.preventDefault();
@@ -58,7 +58,7 @@ export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
               <p className="text-xs font-medium text-fg">Shipping address</p>
               <p className="text-[10px] text-fg-subtle">Where should we send the license?</p>
             </div>
-            <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-2")}>
+            <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2")}>
               <FormGroup>
                 <FormLabel required>First name</FormLabel>
                 <Input placeholder="Ada" />
@@ -72,7 +72,7 @@ export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
               <FormLabel required>Address</FormLabel>
               <Input placeholder="18 Orchard Street" />
             </FormGroup>
-            <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-3")}>
+            <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
               <FormGroup>
                 <FormLabel required>City</FormLabel>
                 <Input placeholder="London" />
@@ -100,7 +100,7 @@ export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
               <FormLabel required>Card number</FormLabel>
               <Input placeholder="4242 4242 4242 4242" />
             </FormGroup>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <FormGroup>
                 <FormLabel required>Expiry</FormLabel>
                 <Input placeholder="MM / YY" />
@@ -120,9 +120,9 @@ export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
           </Form>
         </Panel>
 
-        <Panel className="space-y-2">
+        <Panel className="[&>div:last-child]:space-y-3">
           <p className="text-xs font-medium text-fg">Order summary</p>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {summaryItems.map((item) => (
               <div key={item.id} className="flex items-start justify-between gap-2">
                 <div className="min-w-0">

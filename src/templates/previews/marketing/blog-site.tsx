@@ -230,7 +230,12 @@ export function BlogSitePreview({ compact = false }: BlogSitePreviewProps) {
         </p>
       </header>
 
-      <article className="group relative grid overflow-hidden rounded-2xl border border-line bg-elevated shadow-highlight md:grid-cols-[1.05fr_.95fr]">
+      <article
+        className={cx(
+          "group relative grid overflow-hidden rounded-2xl border border-line bg-elevated shadow-highlight",
+          !compact && "md:grid-cols-[1.05fr_.95fr]"
+        )}
+      >
         <div className="flex flex-col items-start justify-center gap-4 p-5 sm:p-7">
           <Badge variant="warning" size="sm">
             Editor&apos;s pick · {featuredPost.category}

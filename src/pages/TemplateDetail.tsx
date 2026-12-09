@@ -74,7 +74,7 @@ export default function TemplateDetailPage() {
         title="Live preview"
         description="Rendered with NitroUI components and the current theme."
       >
-        <div className="overflow-hidden rounded-xl border border-line bg-canvas p-4 sm:p-6">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-line bg-canvas p-4 sm:p-6">
           <Preview />
         </div>
       </Panel>

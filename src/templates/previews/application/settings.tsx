@@ -77,7 +77,7 @@ export function SettingsPreview({ compact = false }: SettingsPreviewProps) {
         </div>
       </div>
 
-      <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[170px_1fr]")}>
+      <div className={cx("grid min-w-0 gap-3", compact ? "grid-cols-1" : "grid-cols-1 md:grid-cols-[170px_minmax(0,1fr)]")}>
         {compact ? (
           <SegmentedControl
             items={settingSections.map(({ id, label }) => ({ id, label }))}
@@ -89,7 +89,7 @@ export function SettingsPreview({ compact = false }: SettingsPreviewProps) {
           <ListGroup items={settingSections} activeId={active} onSelect={setActive} />
         )}
 
-        <Panel className="space-y-3">
+        <Panel className="[&>div:last-child]:space-y-3">
           <div>
             <p className="text-xs font-medium text-fg">{sectionTitles[active]}</p>
             <p className="mt-0.5 text-[10px] text-fg-subtle">
@@ -177,14 +177,16 @@ export function SettingsPreview({ compact = false }: SettingsPreviewProps) {
 
           <Divider />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-danger/30 bg-danger/[0.04] px-3 py-2">
-            <div>
-              <p className="text-[11px] font-medium text-fg">Danger zone</p>
-              <p className="text-[10px] text-fg-muted">Archive this workspace and revoke access.</p>
+          <div className="pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-danger/30 bg-danger/[0.04] px-3 py-2">
+              <div>
+                <p className="text-[11px] font-medium text-fg">Danger zone</p>
+                <p className="text-[10px] text-fg-muted">Archive this workspace and revoke access.</p>
+              </div>
+              <Button size="sm" appearance="outlined" variant="danger">
+                Archive workspace
+              </Button>
             </div>
-            <Button size="sm" appearance="outlined" variant="danger">
-              Archive workspace
-            </Button>
           </div>
         </Panel>
       </div>

@@ -70,11 +70,11 @@ export function MessagesPreview({ compact = false }: MessagesPreviewProps) {
     <div
       className={cx(
         "overflow-hidden rounded-xl border border-line bg-surface",
-        compact ? "block" : "grid grid-cols-[220px_1fr]"
+        compact ? "block" : "block lg:grid lg:grid-cols-[220px_minmax(0,1fr)]"
       )}
     >
       {!compact && (
-        <div className="border-r border-line bg-inset/50">
+        <div className="hidden border-r border-line bg-inset/50 lg:block">
           <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
             <span className="text-xs font-medium text-fg">Messages</span>
             <Button size="sm" appearance="outlined" variant="secondary">
