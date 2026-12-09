@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Button, Checkbox, Divider, Form, FormGroup, FormLabel, Input } from "@nitrobrain/ui";
 import { ArrowRight, Chrome, Github, Lock, ShieldCheck } from "lucide-react";
-import { type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
 
-export function SignInPreview({ compact = false }: TemplatePreviewProps) {
+export interface SignInPreviewProps {
+  compact?: boolean;
+}
+
+export function SignInPreview({ compact = false }: SignInPreviewProps) {
   const [email, setEmail] = useState("ada@nitrobrain.dev");
   const [password, setPassword] = useState("nitro-ui");
   const [remember, setRemember] = useState(true);

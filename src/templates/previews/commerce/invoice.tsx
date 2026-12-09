@@ -1,7 +1,10 @@
-import { Badge, Button, Divider, SimpleTable } from "@nitrobrain/ui";
+import { Badge, Button, Divider, Panel, SimpleTable } from "@nitrobrain/ui";
 import { Download, Send } from "lucide-react";
-import { PreviewHeading, PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface InvoicePreviewProps {
+  compact?: boolean;
+}
 
 const invoiceItems = [
   { id: "1", description: "NitroUI Pro · 12 seats", quantity: "12", rate: "$29.00", amount: "$348.00" },
@@ -16,29 +19,31 @@ const invoiceColumns = [
   { key: "amount" as const, header: "Amount" },
 ];
 
-export function InvoicePreview({ compact = false }: TemplatePreviewProps) {
+export function InvoicePreview({ compact = false }: InvoicePreviewProps) {
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Invoice NB-2048"
-        description="Issued on 12 November 2026 · Due on 26 November 2026"
-        actions={
-          <>
-            <Badge variant="success" size="sm">
-              Paid
-            </Badge>
-            <Button size="sm" appearance="outlined" variant="secondary">
-              <span className="inline-flex items-center gap-1.5">
-                <Download className="h-3.5 w-3.5" />
-                PDF
-              </span>
-            </Button>
-          </>
-        }
-      />
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Invoice NB-2048</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Issued on 12 November 2026 · Due on 26 November 2026
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <Badge variant="success" size="sm">
+            Paid
+          </Badge>
+          <Button size="sm" appearance="outlined" variant="secondary">
+            <span className="inline-flex items-center gap-1.5">
+              <Download className="h-3.5 w-3.5" />
+              PDF
+            </span>
+          </Button>
+        </div>
+      </div>
 
       <div className={cx("grid gap-2", compact ? "grid-cols-2" : "grid-cols-3")}>
-        <PreviewPanel className="space-y-1">
+        <Panel className="space-y-1">
           <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">Billed to</p>
           <p className="text-[11px] font-medium text-fg">Nitro Labs Ltd.</p>
           <p className="text-[10px] leading-4 text-fg-muted">
@@ -46,8 +51,8 @@ export function InvoicePreview({ compact = false }: TemplatePreviewProps) {
             <br />
             London, W1K 3QT
           </p>
-        </PreviewPanel>
-        <PreviewPanel className="space-y-1">
+        </Panel>
+        <Panel className="space-y-1">
           <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">From</p>
           <p className="text-[11px] font-medium text-fg">NitroBrain, Inc.</p>
           <p className="text-[10px] leading-4 text-fg-muted">
@@ -55,17 +60,17 @@ export function InvoicePreview({ compact = false }: TemplatePreviewProps) {
             <br />
             San Francisco, CA 94111
           </p>
-        </PreviewPanel>
+        </Panel>
         {!compact && (
-          <PreviewPanel className="space-y-1">
+          <Panel className="space-y-1">
             <p className="text-[9px] uppercase tracking-[0.1em] text-fg-subtle">Payment</p>
             <p className="text-[11px] font-medium text-fg">Visa ending in 4242</p>
             <p className="text-[10px] leading-4 text-fg-muted">Paid on 18 November 2026</p>
-          </PreviewPanel>
+          </Panel>
         )}
       </div>
 
-      <PreviewPanel className="space-y-3">
+      <Panel className="space-y-3">
         <SimpleTable columns={invoiceColumns} rows={invoiceItems} />
         <Divider />
         <div
@@ -87,7 +92,7 @@ export function InvoicePreview({ compact = false }: TemplatePreviewProps) {
             <span>$1,240.00</span>
           </div>
         </div>
-      </PreviewPanel>
+      </Panel>
 
       {!compact && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 py-2">

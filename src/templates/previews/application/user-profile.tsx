@@ -1,7 +1,10 @@
-import { Avatar, Badge, Button, KeyValueList, StatusDot, Timeline } from "@nitrobrain/ui";
+import { Avatar, Badge, Button, KeyValueList, Panel, StatusDot, Timeline } from "@nitrobrain/ui";
 import { Mail, MapPin } from "lucide-react";
-import { PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface UserProfilePreviewProps {
+  compact?: boolean;
+}
 
 const activity = [
   {
@@ -24,7 +27,7 @@ const activity = [
   },
 ];
 
-export function UserProfilePreview({ compact = false }: TemplatePreviewProps) {
+export function UserProfilePreview({ compact = false }: UserProfilePreviewProps) {
   return (
     <div className="space-y-3">
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
@@ -75,7 +78,7 @@ export function UserProfilePreview({ compact = false }: TemplatePreviewProps) {
       </div>
 
       <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-2")}>
-        <PreviewPanel className="space-y-2">
+        <Panel className="space-y-2">
           <p className="text-xs font-medium text-fg">About</p>
           <KeyValueList
             items={[
@@ -84,11 +87,11 @@ export function UserProfilePreview({ compact = false }: TemplatePreviewProps) {
               { key: "Timezone", value: "GMT+0" },
             ]}
           />
-        </PreviewPanel>
-        <PreviewPanel className="space-y-3">
+        </Panel>
+        <Panel className="space-y-3">
           <p className="text-xs font-medium text-fg">Recent activity</p>
           <Timeline items={compact ? activity.slice(0, 2) : activity} />
-        </PreviewPanel>
+        </Panel>
       </div>
     </div>
   );

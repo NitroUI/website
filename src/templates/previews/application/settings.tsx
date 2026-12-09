@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Button, Divider, Form, FormGroup, FormLabel, Input, ListGroup, SegmentedControl, Select, Switch } from "@nitrobrain/ui";
+import { Button, Divider, Form, FormGroup, FormLabel, Input, ListGroup, Panel, SegmentedControl, Select, Switch } from "@nitrobrain/ui";
 import { Check } from "lucide-react";
-import { PreviewHeading, PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface SettingsPreviewProps {
+  compact?: boolean;
+}
 
 const settingSections = [
   { id: "profile", label: "Profile", description: "Workspace identity" },
@@ -47,7 +50,7 @@ function SettingToggle({
   );
 }
 
-export function SettingsPreview({ compact = false }: TemplatePreviewProps) {
+export function SettingsPreview({ compact = false }: SettingsPreviewProps) {
   const [active, setActive] = useState("profile");
   const [workspace, setWorkspace] = useState("Nitro Labs");
   const [digest, setDigest] = useState(true);
@@ -57,18 +60,22 @@ export function SettingsPreview({ compact = false }: TemplatePreviewProps) {
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Workspace settings"
-        description="Manage your workspace identity, notifications and access."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Workspace settings</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Manage your workspace identity, notifications and access.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button size="sm">
             <span className="inline-flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5" />
               Save changes
             </span>
           </Button>
-        }
-      />
+        </div>
+      </div>
 
       <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[170px_1fr]")}>
         {compact ? (
@@ -82,7 +89,7 @@ export function SettingsPreview({ compact = false }: TemplatePreviewProps) {
           <ListGroup items={settingSections} activeId={active} onSelect={setActive} />
         )}
 
-        <PreviewPanel className="space-y-3">
+        <Panel className="space-y-3">
           <div>
             <p className="text-xs font-medium text-fg">{sectionTitles[active]}</p>
             <p className="mt-0.5 text-[10px] text-fg-subtle">
@@ -179,7 +186,7 @@ export function SettingsPreview({ compact = false }: TemplatePreviewProps) {
               Archive workspace
             </Button>
           </div>
-        </PreviewPanel>
+        </Panel>
       </div>
     </div>
   );

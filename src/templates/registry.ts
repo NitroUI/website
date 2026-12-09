@@ -18,13 +18,15 @@ import { HelpCenterPreview } from "./previews/marketing/help-center";
 import { PricingPreview } from "./previews/marketing/pricing";
 import { CheckoutPreview } from "./previews/commerce/checkout";
 import { InvoicePreview } from "./previews/commerce/invoice";
-import type { TemplatePreviewProps } from "./shared";
+type PreviewProps = {
+  compact?: boolean;
+};
 
 export interface TemplateDefinition extends TemplateMeta {
-  preview: ComponentType<TemplatePreviewProps>;
+  preview: ComponentType<PreviewProps>;
 }
 
-const previews: Record<string, ComponentType<TemplatePreviewProps>> = {
+const previews: Record<string, ComponentType<PreviewProps>> = {
   "analytics-dashboard": AnalyticsDashboardPreview,
   "customers-table": CustomersTablePreview,
   "sign-in": SignInPreview,

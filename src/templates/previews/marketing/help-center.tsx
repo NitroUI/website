@@ -1,7 +1,10 @@
-import { Accordion, Button, Input } from "@nitrobrain/ui";
+import { Accordion, Button, Input, Panel } from "@nitrobrain/ui";
 import { ArrowRight, BookOpen, CreditCard, Rocket, Search, ShieldCheck } from "lucide-react";
-import { PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface HelpCenterPreviewProps {
+  compact?: boolean;
+}
 
 const helpCategories = [
   {
@@ -54,7 +57,7 @@ const helpFaq = [
   },
 ];
 
-export function HelpCenterPreview({ compact = false }: TemplatePreviewProps) {
+export function HelpCenterPreview({ compact = false }: HelpCenterPreviewProps) {
   return (
     <div className="space-y-3">
       <div className="space-y-2 rounded-xl border border-line bg-surface p-4 text-center">
@@ -83,7 +86,7 @@ export function HelpCenterPreview({ compact = false }: TemplatePreviewProps) {
       </div>
 
       <div className={cx("grid gap-2", compact ? "grid-cols-1" : "grid-cols-2")}>
-        <PreviewPanel className="space-y-2">
+        <Panel className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-medium text-fg">Popular articles</p>
             <span className="text-[10px] text-fg-subtle">Updated weekly</span>
@@ -103,11 +106,11 @@ export function HelpCenterPreview({ compact = false }: TemplatePreviewProps) {
               </button>
             ))}
           </div>
-        </PreviewPanel>
+        </Panel>
 
         {!compact && (
           <div className="space-y-2">
-            <PreviewPanel className="space-y-2">
+            <Panel className="space-y-2">
               <p className="text-[11px] font-medium text-fg">Still need help?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Our team replies within one business day.
@@ -115,7 +118,7 @@ export function HelpCenterPreview({ compact = false }: TemplatePreviewProps) {
               <Button size="sm" fullWidth>
                 Contact support
               </Button>
-            </PreviewPanel>
+            </Panel>
             <Accordion items={helpFaq} defaultOpenIds={["faq1"]} />
           </div>
         )}

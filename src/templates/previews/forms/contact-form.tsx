@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Badge, Button, Checkbox, Divider, Form, FormActions, FormGroup, FormLabel, Input, Select, Textarea } from "@nitrobrain/ui";
+import { Badge, Button, Checkbox, Divider, Form, FormActions, FormGroup, FormLabel, Input, Panel, Select, Textarea } from "@nitrobrain/ui";
 import { ArrowRight, Mail, MessageSquare } from "lucide-react";
-import { PreviewHeading, PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface ContactFormPreviewProps {
+  compact?: boolean;
+}
 
 const topicOptions = [
   { id: "sales", label: "Sales & pricing" },
@@ -11,7 +14,7 @@ const topicOptions = [
   { id: "other", label: "Something else" },
 ];
 
-export function ContactFormPreview({ compact = false }: TemplatePreviewProps) {
+export function ContactFormPreview({ compact = false }: ContactFormPreviewProps) {
   const [name, setName] = useState("Ada Lovelace");
   const [email, setEmail] = useState("ada@nitrobrain.dev");
   const [message, setMessage] = useState("We would like to roll NitroUI out across our product team.");
@@ -19,18 +22,22 @@ export function ContactFormPreview({ compact = false }: TemplatePreviewProps) {
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Talk to our team"
-        description="Tell us what you are building and we will get back within one business day."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Talk to our team</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Tell us what you are building and we will get back within one business day.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Badge variant="info" size="sm">
             Usually replies in 4h
           </Badge>
-        }
-      />
+        </div>
+      </div>
 
       <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_220px]")}>
-        <PreviewPanel>
+        <Panel>
           <Form
             onSubmit={(event) => {
               event.preventDefault();
@@ -102,11 +109,11 @@ export function ContactFormPreview({ compact = false }: TemplatePreviewProps) {
               </Button>
             </FormActions>
           </Form>
-        </PreviewPanel>
+        </Panel>
 
         {!compact && (
           <div className="space-y-2">
-            <PreviewPanel className="space-y-3">
+            <Panel className="space-y-3">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-inset text-fg-muted">
                   <Mail className="h-3.5 w-3.5" />
@@ -126,13 +133,13 @@ export function ContactFormPreview({ compact = false }: TemplatePreviewProps) {
                   <p className="text-[10px] text-fg-subtle">Mon–Fri, 9am–6pm CET</p>
                 </div>
               </div>
-            </PreviewPanel>
-            <PreviewPanel className="space-y-1">
+            </Panel>
+            <Panel className="space-y-1">
               <p className="text-[11px] font-medium text-fg">Need a custom plan?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Enterprise teams get onboarding, SSO and a dedicated channel.
               </p>
-            </PreviewPanel>
+            </Panel>
           </div>
         )}
       </div>

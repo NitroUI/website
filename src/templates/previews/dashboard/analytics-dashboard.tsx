@@ -104,7 +104,11 @@ const orderStatusTone = {
   Refunded: "neutral",
 } as const;
 
-export function AnalyticsDashboardPreview() {
+export interface AnalyticsDashboardPreviewProps {
+  compact?: boolean;
+}
+
+export function AnalyticsDashboardPreview({ compact = false }: AnalyticsDashboardPreviewProps) {
   const [activeItem, setActiveItem] = useState("overview");
 
   const orderColumns: OrderColumn[] = [
@@ -136,7 +140,13 @@ export function AnalyticsDashboardPreview() {
   ];
 
   return (
-    <div className="grid h-dvh min-h-0 grid-rows-1 gap-3 overflow-hidden font-sans md:grid-cols-[auto_minmax(0,1fr)]">
+    <div
+      className={
+        compact
+          ? "grid h-dvh min-h-0 grid-rows-1 gap-2 overflow-hidden font-sans md:grid-cols-[auto_minmax(0,1fr)]"
+          : "grid h-dvh min-h-0 grid-rows-1 gap-3 overflow-hidden font-sans md:grid-cols-[auto_minmax(0,1fr)]"
+      }
+    >
       <Sidebar
         sections={[
           {

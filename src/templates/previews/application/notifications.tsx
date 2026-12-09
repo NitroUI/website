@@ -2,8 +2,11 @@ import type React from "react";
 import { useState } from "react";
 import { Badge, Button, EmptyState, SegmentedControl } from "@nitrobrain/ui";
 import { Bell, BellOff, CheckCheck, CreditCard, Megaphone, MessageSquare, Shield, ShieldCheck, UserPlus, Users } from "lucide-react";
-import { PreviewHeading, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface NotificationsPreviewProps {
+  compact?: boolean;
+}
 
 type NotificationItem = {
   id: string;
@@ -57,7 +60,7 @@ const notifications: NotificationItem[] = [
   },
 ];
 
-export function NotificationsPreview({ compact = false }: TemplatePreviewProps) {
+export function NotificationsPreview({ compact = false }: NotificationsPreviewProps) {
   const [filter, setFilter] = useState("all");
   const [readIds, setReadIds] = useState<string[]>([]);
 
@@ -71,10 +74,14 @@ export function NotificationsPreview({ compact = false }: TemplatePreviewProps) 
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Notifications"
-        description="Mentions, billing events and workspace activity in one place."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Notifications</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Mentions, billing events and workspace activity in one place.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <>
             <Badge variant={unreadCount > 0 ? "info" : "neutral"} size="sm">
               {unreadCount} unread
@@ -91,8 +98,8 @@ export function NotificationsPreview({ compact = false }: TemplatePreviewProps) 
               </span>
             </Button>
           </>
-        }
-      />
+        </div>
+      </div>
 
       <div className="-mx-1 overflow-x-auto px-1 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <SegmentedControl

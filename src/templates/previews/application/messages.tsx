@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Avatar, Badge, Button, Input, StatusDot } from "@nitrobrain/ui";
 import { MoreHorizontal, Plus, Send } from "lucide-react";
-import type { TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface MessagesPreviewProps {
+  compact?: boolean;
+}
 
 type Conversation = {
   id: string;
@@ -42,7 +45,7 @@ const initialThreads: Record<string, ChatMessage[]> = {
   ],
 };
 
-export function MessagesPreview({ compact = false }: TemplatePreviewProps) {
+export function MessagesPreview({ compact = false }: MessagesPreviewProps) {
   const [activeId, setActiveId] = useState("c1");
   const [draft, setDraft] = useState("");
   const [threads, setThreads] = useState<Record<string, ChatMessage[]>>(initialThreads);

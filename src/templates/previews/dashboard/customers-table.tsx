@@ -1,7 +1,10 @@
 import type React from "react";
 import { Avatar, Badge, Button, DataTable } from "@nitrobrain/ui";
 import { Plus, Search } from "lucide-react";
-import { PreviewHeading, type TemplatePreviewProps } from "../../shared";
+
+export interface CustomersTablePreviewProps {
+  compact?: boolean;
+}
 
 type CustomerRow = {
   id: string;
@@ -78,7 +81,7 @@ const statusTone = (status: string) => {
   return "neutral" as const;
 };
 
-export function CustomersTablePreview({ compact = false }: TemplatePreviewProps) {
+export function CustomersTablePreview({ compact = false }: CustomersTablePreviewProps) {
   const columns: CustomerColumn[] = [
     {
       key: "name",
@@ -117,18 +120,22 @@ export function CustomersTablePreview({ compact = false }: TemplatePreviewProps)
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Customers"
-        description="Manage accounts, plans and billing status."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Customers</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Manage accounts, plans and billing status.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button size="sm">
             <span className="inline-flex items-center gap-1.5">
               <Plus className="h-3.5 w-3.5" />
               Add customer
             </span>
           </Button>
-        }
-      />
+        </div>
+      </div>
 
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-xl border border-line bg-surface p-3">

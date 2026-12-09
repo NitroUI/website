@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Badge, Button, Checkbox, Divider, Form, FormGroup, FormLabel, Input } from "@nitrobrain/ui";
+import { Badge, Button, Checkbox, Divider, Form, FormGroup, FormLabel, Input, Panel } from "@nitrobrain/ui";
 import { CreditCard, Lock } from "lucide-react";
-import { PreviewHeading, PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface CheckoutPreviewProps {
+  compact?: boolean;
+}
 
 const summaryItems = [
   { id: "s1", name: "NitroUI Pro", detail: "12 seats · annual", price: "$348.00" },
@@ -10,26 +13,30 @@ const summaryItems = [
   { id: "s3", name: "Priority support", detail: "3 months", price: "$252.00" },
 ];
 
-export function CheckoutPreview({ compact = false }: TemplatePreviewProps) {
+export function CheckoutPreview({ compact = false }: CheckoutPreviewProps) {
   const [billingSame, setBillingSame] = useState(true);
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Checkout"
-        description="Complete your order securely in one step."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Checkout</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Complete your order securely in one step.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Badge variant="success" size="sm">
             <span className="inline-flex items-center gap-1">
               <Lock className="h-3 w-3" />
               Secure
             </span>
           </Badge>
-        }
-      />
+        </div>
+      </div>
 
       <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_240px]")}>
-        <PreviewPanel className="space-y-3">
+        <Panel className="space-y-3">
           <Form
             onSubmit={(event) => {
               event.preventDefault();
@@ -111,9 +118,9 @@ export function CheckoutPreview({ compact = false }: TemplatePreviewProps) {
               size="sm"
             />
           </Form>
-        </PreviewPanel>
+        </Panel>
 
-        <PreviewPanel className="space-y-2">
+        <Panel className="space-y-2">
           <p className="text-xs font-medium text-fg">Order summary</p>
           <div className="space-y-2">
             {summaryItems.map((item) => (
@@ -150,7 +157,7 @@ export function CheckoutPreview({ compact = false }: TemplatePreviewProps) {
           <p className="text-center text-[10px] text-fg-subtle">
             By paying you agree to the terms of service.
           </p>
-        </PreviewPanel>
+        </Panel>
       </div>
     </div>
   );

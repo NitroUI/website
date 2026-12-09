@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Button, Checkbox, Divider, Form, FormGroup, FormLabel, Input } from "@nitrobrain/ui";
 import { ArrowRight, Chrome, Github, UserPlus } from "lucide-react";
-import { type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
 
-export function SignUpPreview({ compact = false }: TemplatePreviewProps) {
+export interface SignUpPreviewProps {
+  compact?: boolean;
+}
+
+export function SignUpPreview({ compact = false }: SignUpPreviewProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("nitro-ui-2026");

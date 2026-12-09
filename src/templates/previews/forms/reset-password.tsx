@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Alert, Button, Form, FormGroup, FormLabel, Input } from "@nitrobrain/ui";
 import { ArrowLeft, KeyRound } from "lucide-react";
-import { type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
 
-export function ResetPasswordPreview({ compact = false }: TemplatePreviewProps) {
+export interface ResetPasswordPreviewProps {
+  compact?: boolean;
+}
+
+export function ResetPasswordPreview({ compact = false }: ResetPasswordPreviewProps) {
   const [email, setEmail] = useState("ada@nitrobrain.dev");
   const [sent, setSent] = useState(false);
 

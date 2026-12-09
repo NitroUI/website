@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Divider, SegmentedControl } from "@nitrobrain/ui";
 import { ArrowRight, Check, FileText, Sparkles, Zap } from "lucide-react";
-import { type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
 
 const billingItems = [
   { id: "monthly", label: "Monthly" },
@@ -40,7 +39,11 @@ const plans = [
   },
 ];
 
-export function PricingPreview({ compact = false }: TemplatePreviewProps) {
+export interface PricingPreviewProps {
+  compact?: boolean;
+}
+
+export function PricingPreview({ compact = false }: PricingPreviewProps) {
   const [billing, setBilling] = useState("monthly");
 
   return (

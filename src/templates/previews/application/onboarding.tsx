@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Badge, Button, Checkbox, Form, FormActions, FormGroup, FormLabel, Input, ProgressBar, Radio, RadioGroup, Select, Stepper } from "@nitrobrain/ui";
+import { Badge, Button, Checkbox, Form, FormActions, FormGroup, FormLabel, Input, Panel, ProgressBar, Radio, RadioGroup, Select, Stepper } from "@nitrobrain/ui";
 import { Check } from "lucide-react";
-import { PreviewHeading, PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { clsx as cx } from "clsx";
+
+export interface OnboardingPreviewProps {
+  compact?: boolean;
+}
 
 const onboardingSteps = [
   { id: "workspace", label: "Workspace" },
@@ -17,7 +20,7 @@ const teamSizeOptions = [
   { id: "large", label: "51+ people" },
 ];
 
-export function OnboardingPreview({ compact = false }: TemplatePreviewProps) {
+export function OnboardingPreview({ compact = false }: OnboardingPreviewProps) {
   const [step, setStep] = useState(1);
   const [plan, setPlan] = useState("pro");
   const [invite, setInvite] = useState("grace@nitrobrain.dev");
@@ -38,20 +41,24 @@ export function OnboardingPreview({ compact = false }: TemplatePreviewProps) {
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Set up your workspace"
-        description="Three quick steps and your team is ready to ship."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Set up your workspace</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Three quick steps and your team is ready to ship.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Badge variant="info" size="sm">
             Step {step + 1} of 3
           </Badge>
-        }
-      />
+        </div>
+      </div>
 
       <Stepper items={onboardingSteps} activeStep={step} />
 
       <div className={cx("grid gap-3", compact ? "grid-cols-1" : "grid-cols-[1fr_220px]")}>
-        <PreviewPanel className="space-y-3">
+        <Panel className="space-y-3">
           <div>
             <p className="text-xs font-medium text-fg">{stepTitle}</p>
             <p className="mt-0.5 text-[10px] text-fg-subtle">You can change this later in settings.</p>
@@ -127,11 +134,11 @@ export function OnboardingPreview({ compact = false }: TemplatePreviewProps) {
               </Button>
             </FormActions>
           </Form>
-        </PreviewPanel>
+        </Panel>
 
         {!compact && (
           <div className="space-y-2">
-            <PreviewPanel className="space-y-3">
+            <Panel className="space-y-3">
               <p className="text-xs font-medium text-fg">Setup progress</p>
               <ProgressBar value={(step / 3) * 100} variant="success" showLabel />
               <div className="space-y-2">
@@ -154,13 +161,13 @@ export function OnboardingPreview({ compact = false }: TemplatePreviewProps) {
                   );
                 })}
               </div>
-            </PreviewPanel>
-            <PreviewPanel className="space-y-1">
+            </Panel>
+            <Panel className="space-y-1">
               <p className="text-[11px] font-medium text-fg">Need a hand?</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Book a 20-minute onboarding call with the team.
               </p>
-            </PreviewPanel>
+            </Panel>
           </div>
         )}
       </div>

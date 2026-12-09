@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Avatar, Badge, Button, EmptyState, IconButton, Input, StatusDot } from "@nitrobrain/ui";
 import { MoreHorizontal, Search, UserPlus } from "lucide-react";
-import { PreviewHeading, type TemplatePreviewProps } from "../../shared";
+export interface TeamMembersPreviewProps {
+  compact?: boolean;
+}
 
 type TeamMember = {
   id: string;
@@ -62,7 +64,7 @@ const roleTone = (role: TeamMember["role"]) => {
   return "neutral" as const;
 };
 
-export function TeamMembersPreview({ compact = false }: TemplatePreviewProps) {
+export function TeamMembersPreview({ compact = false }: TeamMembersPreviewProps) {
   const [query, setQuery] = useState("");
 
   const term = query.trim().toLowerCase();
@@ -77,18 +79,22 @@ export function TeamMembersPreview({ compact = false }: TemplatePreviewProps) {
 
   return (
     <div className="space-y-3">
-      <PreviewHeading
-        title="Team members"
-        description="Manage who can access this workspace and what they can do."
-        actions={
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium tracking-tight text-fg">Team members</h3>
+          <p className="mt-0.5 text-[11px] leading-4 text-fg-muted">
+            Manage who can access this workspace and what they can do.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button size="sm">
             <span className="inline-flex items-center gap-1.5">
               <UserPlus className="h-3.5 w-3.5" />
               Invite
             </span>
           </Button>
-        }
-      />
+        </div>
+      </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <Input

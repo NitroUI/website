@@ -1,6 +1,9 @@
-import { Badge, Button, Divider, Input, Footer, Navbar, PostCard } from "@nitrobrain/ui";
-import { PreviewPanel, type TemplatePreviewProps } from "../../shared";
-import { cx } from "../../utils";
+import { Badge, Button, Divider, Footer, Input, Navbar, Panel, PostCard } from "@nitrobrain/ui";
+import { clsx as cx } from "clsx";
+
+export interface BlogSitePreviewProps {
+  compact?: boolean;
+}
 
 const blogPosts = [
   {
@@ -86,7 +89,7 @@ const blogPosts = [
   },
 ];
 
-export function BlogSitePreview({ compact = false }: TemplatePreviewProps) {
+export function BlogSitePreview({ compact = false }: BlogSitePreviewProps) {
   return (
     <div className="space-y-4">
       <Navbar
@@ -152,7 +155,7 @@ export function BlogSitePreview({ compact = false }: TemplatePreviewProps) {
 
         {!compact && (
           <aside className="space-y-3">
-            <PreviewPanel className="space-y-2">
+            <Panel className="space-y-2">
               <p className="text-xs font-medium text-fg">A good read, weekly</p>
               <p className="text-[10px] leading-4 text-fg-muted">
                 Get our latest ideas delivered straight to your inbox.
@@ -161,15 +164,15 @@ export function BlogSitePreview({ compact = false }: TemplatePreviewProps) {
               <Button size="sm" fullWidth>Join the newsletter</Button>
               <Divider />
               <p className="text-[9px] text-fg-subtle">No spam. Unsubscribe anytime.</p>
-            </PreviewPanel>
-            <PreviewPanel className="space-y-2">
+            </Panel>
+            <Panel className="space-y-2">
               <p className="text-[11px] font-medium text-fg">Explore topics</p>
               <div className="flex flex-wrap gap-1.5">
                 {["Design", "Engineering", "Culture"].map((topic) => (
                   <Badge key={topic} variant="neutral" size="sm">{topic}</Badge>
                 ))}
               </div>
-            </PreviewPanel>
+            </Panel>
           </aside>
         )}
       </div>
