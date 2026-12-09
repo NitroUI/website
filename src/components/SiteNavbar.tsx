@@ -13,7 +13,21 @@ export default function SiteNavbar({ activeItemId }: SiteNavbarProps) {
   const navigate = useNavigate();
 
   return (
-    <div className="sticky top-4 z-[100] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div
+      className="sticky top-4 z-[100] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
+      onClickCapture={(event) => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest("a");
+        if (link?.origin !== window.location.origin) return;
+
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          event.stopPropagation();
+          return;
+        }
+
+        event.preventDefault();
+      }}
+    >
       <Navbar
         surface="glass"
         rounded="2xl"
