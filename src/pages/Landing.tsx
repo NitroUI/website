@@ -17,7 +17,6 @@ import {
   Input,
   KeyValueList,
   Modal,
-  Navbar,
   NumberTicker,
   Pagination,
   Panel,
@@ -30,7 +29,6 @@ import {
   Tabs,
   THEMES,
   THEME_META,
-  ThemeToggle,
   Timeline,
   ToastProvider,
   Tooltip,
@@ -48,15 +46,14 @@ import {
   LayoutGrid,
   Moon,
   Palette,
-  Rocket,
   SquareMousePointer,
   Table2,
   Type,
   Zap,
 } from "lucide-react";
 import { showcaseCategories } from "../config/categories";
-import { siteNavItems } from "../config/navigation";
 import { GITHUB_URL, INSTALL_COMMAND, componentCount, templateCount } from "../config/site";
+import SiteNavbar from "../components/SiteNavbar";
 
 const BACKGROUND =
   "min-h-screen w-full bg-canvas bg-[radial-gradient(60%_40%_at_20%_0%,rgb(var(--nb-help)/calc(0.08*var(--nb-glow))),transparent),radial-gradient(50%_35%_at_85%_0%,rgb(var(--nb-info)/calc(0.07*var(--nb-glow))),transparent)] text-[var(--nb-canvas-fg,var(--nb-fg))]";
@@ -246,32 +243,7 @@ function LandingContent() {
 
   return (
     <div className={BACKGROUND}>
-      <div className="sticky top-4 z-40 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Navbar
-          surface="glass"
-          rounded="2xl"
-          logo={
-            <span className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-fg">
-              <Rocket className="h-4 w-4" />
-              NitroUI
-            </span>
-          }
-          items={siteNavItems}
-          activeItemId="home"
-          onItemClick={(item) => navigate(item.href)}
-          endSlot={
-            <div className="flex items-center gap-2">
-              <ThemeToggle themes={["white", "dark"]} size="md" />
-              <Button size="md" appearance="outlined" variant="primary" onClick={() => window.open(GITHUB_URL, "_blank", "noopener")}>
-                <span className="inline-flex items-center gap-2">
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </span>
-              </Button>
-            </div>
-          }
-        />
-      </div>
+      <SiteNavbar activeItemId="home" />
 
       <main className="w-full">
         <section className="relative flex min-h-[calc(100vh-72px)] w-full items-center py-16 lg:py-24">
