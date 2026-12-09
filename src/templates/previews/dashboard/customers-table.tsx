@@ -137,16 +137,16 @@ export function CustomersTablePreview({ compact = false }: CustomersTablePreview
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-xl border border-line bg-surface p-3">
+      <div className="flex flex-wrap gap-2">
+        <div className="basis-[calc(50%-0.25rem)] shrink-0 rounded-xl border border-line bg-surface p-3 sm:basis-[calc(33.333%-0.375rem)]">
           <p className="text-[10px] uppercase tracking-[0.08em] text-fg-subtle">Customers</p>
           <p className="mt-1 text-lg font-medium text-fg">2,480</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-3">
+        <div className="basis-[calc(50%-0.25rem)] shrink-0 rounded-xl border border-line bg-surface p-3 sm:basis-[calc(33.333%-0.375rem)]">
           <p className="text-[10px] uppercase tracking-[0.08em] text-fg-subtle">Active</p>
           <p className="mt-1 text-lg font-medium text-fg">2,214</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-3">
+        <div className="basis-[calc(50%-0.25rem)] shrink-0 rounded-xl border border-line bg-surface p-3 sm:basis-[calc(33.333%-0.375rem)]">
           <p className="text-[10px] uppercase tracking-[0.08em] text-fg-subtle">MRR</p>
           <p className="mt-1 text-lg font-medium text-fg">$84.2k</p>
         </div>
