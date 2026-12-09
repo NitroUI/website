@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Input, Select, Sidebar, THEMES, THEME_META, useTheme, type Theme } from "@nitrobrain/ui";
+import { SiteMobileNavbar } from "./SiteNavbar";
 import {
   Activity,
   AlertTriangle,
@@ -187,10 +188,10 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen bg-canvas bg-[radial-gradient(60%_40%_at_20%_0%,rgb(var(--nb-help)/calc(0.08*var(--nb-glow))),transparent),radial-gradient(50%_35%_at_85%_0%,rgb(var(--nb-info)/calc(0.07*var(--nb-glow))),transparent)] text-fg">
       <main
-        className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 py-6 gap-6 transition-[grid-template-columns] duration-[350ms] ease-smooth ${sidebarCollapsed
+        className={`mx-auto grid grid-cols-[minmax(0,1fr)] px-4 pt-6 pb-24 gap-6 transition-[grid-template-columns] duration-[350ms] ease-smooth ${sidebarCollapsed
           ? "lg:grid-cols-[68px_minmax(0,1fr)]"
           : "lg:grid-cols-[272px_minmax(0,1fr)]"
-          } lg:px-6`}
+          } lg:px-6 lg:pb-6`}
       >
         <aside
           className="flex flex-col gap-3 lg:sticky lg:self-start"
@@ -254,6 +255,7 @@ export default function AppLayout() {
           <Outlet />
         </div>
       </main>
+      <SiteMobileNavbar activeItemId="docs" className="lg:hidden" />
       <ScrollRestoration />
     </div>
   );

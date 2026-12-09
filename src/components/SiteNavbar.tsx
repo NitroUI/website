@@ -1,5 +1,5 @@
-import { BottomNavbar, Button, Navbar, ThemeToggle } from "@nitrobrain/ui";
-import { BookOpen, Github, House, LayoutTemplate, Rocket } from "lucide-react";
+import { BottomNavbar, Button, Navbar, ThemeToggle, useTheme } from "@nitrobrain/ui";
+import { BookOpen, Github, House, LayoutTemplate, Moon, Rocket, Sun } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { siteNavItems } from "../config/navigation";
@@ -9,13 +9,51 @@ interface SiteNavbarProps {
   activeItemId: string;
 }
 
+const baseMobileNavItems = [
+  { id: "home", label: "Home", icon: <House className="h-5 w-5" /> },
+  { id: "docs", label: "Docs", icon: <BookOpen className="h-5 w-5" /> },
+  { id: "templates", label: "Templates", icon: <LayoutTemplate className="h-5 w-5" /> },
+];
+
+export function SiteMobileNavbar({
+  activeItemId,
+  className = "md:hidden",
+}: SiteNavbarProps & { className?: string }) {
+  const navigate = useNavigate();
+  const { theme, setTheme } = useTheme();
+  const mobileNavItems = [
+    ...baseMobileNavItems,
+    {
+      id: "theme",
+      label: "Theme",
+      icon: theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />,
+    },
+  ];
+
+  return (
+    <BottomNavbar
+      items={mobileNavItems}
+      value={activeItemId}
+      onItemClick={(item) => {
+        if (item.id === "theme") {
+          setTheme(theme === "dark" ? "white" : "dark");
+          return;
+        }
+        const target = siteNavItems.find(({ id }) => id === item.id);
+        if (target) navigate(target.href);
+      }}
+      surface="glass"
+      fixed
+      safeAreaInset
+      showLabels
+      className={className}
+      ariaLabel="Site navigation"
+    />
+  );
+}
+
 export default function SiteNavbar({ activeItemId }: SiteNavbarProps) {
   const navigate = useNavigate();
-  const mobileNavItems = [
-    { id: "home", label: "Home", icon: <House className="h-5 w-5" /> },
-    { id: "docs", label: "Docs", icon: <BookOpen className="h-5 w-5" /> },
-    { id: "templates", label: "Templates", icon: <LayoutTemplate className="h-5 w-5" /> },
-  ];
 
   return (
     <>
@@ -64,20 +102,7 @@ export default function SiteNavbar({ activeItemId }: SiteNavbarProps) {
           }
         />
       </div>
-      <BottomNavbar
-        items={mobileNavItems}
-        value={activeItemId}
-        onItemClick={(item) => {
-          const target = siteNavItems.find(({ id }) => id === item.id);
-          if (target) navigate(target.href);
-        }}
-        surface="glass"
-        fixed
-        safeAreaInset
-        showLabels
-        className="md:hidden"
-        ariaLabel="Site navigation"
-      />
+      <SiteMobileNavbar activeItemId={activeItemId} />
     </>
   );
 }
