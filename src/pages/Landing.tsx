@@ -245,7 +245,7 @@ function LandingContent() {
     <div className={BACKGROUND}>
       <SiteNavbar activeItemId="home" />
 
-      <main className="w-full">
+      <main className="w-full pb-24 md:pb-0">
         <section className="relative flex min-h-[calc(100vh-72px)] w-full items-center py-16 lg:py-24">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl space-y-7">
