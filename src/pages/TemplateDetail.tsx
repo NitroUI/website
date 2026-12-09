@@ -91,9 +91,11 @@ export default function TemplateDetailPage() {
           </Badge>
         }
       >
-        <div className="max-h-[32rem] overflow-y-auto">
-          <CodeSnippet language="tsx" code={code} />
-        </div>
+        <CodeSnippet
+          language="tsx"
+          code={code}
+          className="max-h-[32rem] overflow-y-auto"
+        />
       </Panel>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
