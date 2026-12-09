@@ -2,7 +2,7 @@
 
 Documentation site for [`@nitrobrain/ui`](https://github.com/NitroUI/NitroUI), built with React 19, Vite, React Router, Tailwind CSS, Shiki, and MDX.
 
-The site pairs long-form documentation with live component playgrounds. Component prose lives in MDX, while the interactive demos stay in TypeScript so they can use hooks and local state.
+The site pairs long-form documentation with live component playgrounds. Component prose lives in MDX, while the interactive demos stay in TypeScript so they can use hooks and local state. A separate templates gallery shows larger composed layouts with a live preview and starter code for each one.
 
 ## Getting started
 
@@ -34,9 +34,11 @@ npm link ../NitroUI
 src/
 ├── components/
 │   ├── AppLayout.tsx        # Sidebar, theme switcher, and outlet
-│   └── DemoSandbox.tsx      # Shared state host for interactive demos
+│   ├── DemoSandbox.tsx      # Shared state host for interactive demos
+│   └── TemplatesLayout.tsx  # Standalone header for the templates area
 ├── config/
 │   ├── categories.ts        # Sidebar sections and component order
+│   ├── navigation.ts        # Shared marketing/docs navigation items
 │   ├── routes.tsx           # Routes, generated from the MDX registry
 │   └── site.ts              # Package/install constants
 ├── content/
@@ -49,7 +51,14 @@ src/
 │   └── types.ts             # Frontmatter and registry types
 ├── pages/
 │   ├── Landing.tsx          # Marketing landing page
-│   └── Overview.tsx         # Full component showcase at /docs
+│   ├── Overview.tsx         # Full component showcase at /docs
+│   ├── TemplateDetail.tsx   # Live preview and starter code at /templates/:id
+│   └── Templates.tsx        # Template gallery at /templates
+├── templates/
+│   ├── catalog.ts           # Template metadata, categories, and tags
+│   ├── registry.ts          # Maps catalog entries to preview components
+│   ├── shared.tsx           # Preview helpers and shared template primitives
+│   └── previews/            # Live template compositions
 ├── index.css
 ├── main.tsx
 └── router.tsx
@@ -119,8 +128,47 @@ Markdown headings, lists, inline code, tables, and fenced code blocks are styled
 
 The sidebar and routes are generated from `categories.ts` and the MDX registry, so no manual route entry is required.
 
+## Templates gallery
+
+The templates gallery is a standalone area of the site, separate from the documentation shell.
+
+- `/templates` shows searchable, category-filtered cards for every template.
+- `/templates/:id` shows the live template, its starter code, and the NitroUI components it uses.
+- `TemplatesLayout` provides the small shared header for both routes without reusing the marketing landing page.
+
+Each template is assembled from real NitroUI components, not screenshots. The live previews support a `compact` prop so the same composition can adapt to narrow containers.
+
+```text
+src/templates/
+├── catalog.ts        # id, name, description, category, tags, components
+├── registry.ts       # catalog entry -> preview component
+├── shared.tsx        # preview helpers (preview props, stat tiles, charts)
+├── snippets.ts       # starter code shown on the detail page
+├── utils.ts          # class-name helper
+└── previews/
+    ├── application/  # messages, notifications, onboarding, settings, team-members, user-profile
+    ├── commerce/     # checkout, invoice
+    ├── dashboard/    # customers-table
+    ├── forms/        # contact-form, reset-password, sign-in, sign-up
+    └── marketing/    # blog-site, help-center, pricing
+```
+
+### Adding a template
+
+1. Create or extend a preview component in `src/templates/previews/`.
+   - Accept `TemplatePreviewProps` and use `compact` for card-sized layouts.
+   - Compose only documented `@nitrobrain/ui` components.
+2. Add the template metadata to `src/templates/catalog.ts`.
+   - Use one of the existing `TemplateCategory` values or add a new category.
+3. Register the preview component in `src/templates/registry.ts`.
+4. Add a starter snippet for the template id in `src/templates/snippets.ts`.
+5. Run `npm run build` to verify the route, preview, and code panel.
+
+The current gallery ships sixteen templates across dashboard, forms, application, marketing, and commerce categories.
+
 ## Notes
 
-- Tailwind scans `src/**/*.{js,ts,jsx,tsx,mdx}`, so classes used in MDX are included in the build.
+- Tailwind scans `src/**/*.{js,ts,jsx,tsx,mdx}`, so classes used in MDX and template previews are included in the build.
 - `vite.config.ts` registers `@mdx-js/rollup` plus `remark-frontmatter` and `remark-mdx-frontmatter`.
 - The `/docs` route renders the full component showcase. Individual component pages live under `/components/*`.
+- Template previews should be composed from library components so they stay accurate as the design system evolves.
