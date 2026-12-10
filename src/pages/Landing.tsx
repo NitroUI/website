@@ -274,6 +274,14 @@ function LandingContent() {
                 </Button>
               </div>
 
+              <div className="max-w-md pt-1">
+                <CodeSnippet
+                  language="bash"
+                  showLineNumbers={false}
+                  code={INSTALL_COMMAND}
+                />
+              </div>
+
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <Badge variant="primary">React 19</Badge>
                 <Badge variant="info">TypeScript</Badge>
