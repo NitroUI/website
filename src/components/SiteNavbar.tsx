@@ -81,6 +81,8 @@ export default function SiteNavbar({ activeItemId }: SiteNavbarProps) {
               NitroUI
             </span>
           }
+          logoHref="/"
+          onLogoClick={() => navigate("/")}
           items={siteNavItems}
           activeItemId={activeItemId}
           onItemClick={(item) => navigate(item.href)}
