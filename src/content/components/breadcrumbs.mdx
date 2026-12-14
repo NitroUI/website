@@ -7,18 +7,35 @@ props:
   - name: items
     type: BreadcrumbItem[]
     default: "[]"
-    description: Array of levels containing label and optional href
+    description: Ordered trail of levels with label and optional href, onClick, or icon
+  - name: variant
+    type: "'plain' | 'contained'"
+    default: "'plain'"
+    description: Render the trail inline, or wrap it in an inset route bar
+  - name: separator
+    type: React.ReactNode
+    default: chevron
+    description: Custom separator rendered between levels
+  - name: ariaLabel
+    type: string
+    default: "'Breadcrumb'"
+    description: Accessible label for the navigation landmark
+  - name: className
+    type: string
+    default: "''"
+    description: Additional classes for the navigation element
 code: |-
   import { Breadcrumbs } from "@nitrobrain/ui";
+  import { House } from "lucide-react";
 
   export default function Example() {
     const items = [
-      { label: "Home", href: "/" },
+      { label: "Workspace", href: "/", icon: House },
       { label: "Components", href: "/components" },
       { label: "Breadcrumbs" }
     ];
 
-    return <Breadcrumbs items={items} />;
+    return <Breadcrumbs variant="contained" items={items} />;
   }
 ---
 import Demo from "../../docs/demos/breadcrumbs";
@@ -47,20 +64,25 @@ They help users orient themselves and quickly move back to parent sections witho
 
 ## Behavior
 
-- the last item represents the current page
-- parents are clickable when a destination exists
+- the last item represents the current page and receives `aria-current="page"`
+- parents are rendered as links when `href` is provided, or as buttons when only `onClick` is set
+- the trail stays on one line and scrolls horizontally when space is tight
+- the `contained` variant wraps the trail in a compact inset route bar
 - the trail should stay short enough to scan at a glance
 
 ## Accessibility
 
-- render breadcrumbs inside a navigation landmark
-- keep the current page text non-interactive
+- breadcrumbs render inside a labeled navigation landmark
+- the current page is non-interactive and marked with `aria-current`
+- separators are hidden from assistive technology
+- customize the landmark label with `ariaLabel` when the page has more than one navigation region
 - make item labels clear and concise so the path is easy to parse
 
 ## Styling notes
 
-- keep breadcrumbs visually light
-- they should provide structure without becoming the loudest thing on the page
+- the default trail uses compact pills, chevron separators, and a raised current state
+- interactive levels gain `ui-focus`, hover, and press feedback from the system
+- use the contained variant when the trail sits over busy or scrolling page content
 - trim very deep paths or collapse them if the UI requires it
 
 ## Example
@@ -69,6 +91,32 @@ They help users orient themselves and quickly move back to parent sections witho
 
 ```tsx
 <Breadcrumbs items={[{ label: "Projects" }, { label: "NitroUI" }, { label: "Accordion" }]} />
+```
+
+### Contained route bar
+
+```tsx
+<Breadcrumbs
+  variant="contained"
+  items={[
+    { label: "Workspace", href: "/", icon: House },
+    { label: "Design", href: "/design" },
+    { label: "Tokens" },
+  ]}
+/>
+```
+
+### Custom separator
+
+```tsx
+<Breadcrumbs
+  separator={<span className="text-fg-faint">›</span>}
+  items={[
+    { label: "Dashboard", href: "/" },
+    { label: "Users", href: "/users" },
+    { label: "Grace Hopper" },
+  ]}
+/>
 ```
 
 ## Notes
