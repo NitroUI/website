@@ -307,7 +307,7 @@ export default function OverviewPage() {
                     id: "notes",
                     label: "Notes",
                     icon: FileText,
-                    content: <Timeline items={timelineItems} />,
+                    content: <Timeline variant="compact" items={timelineItems} />,
                   },
                 ]}
                 variant="primary"
@@ -590,7 +590,7 @@ export default function OverviewPage() {
         <div className="space-y-6">
           <Panel title="Data views" description="Timeline, key value list, and table components.">
             <div className="space-y-5">
-              <Timeline items={timelineItems} />
+              <Timeline variant="compact" items={timelineItems} />
               <SimpleTable columns={tableColumns} rows={tableRows} />
             </div>
           </Panel>

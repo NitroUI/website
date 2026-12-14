@@ -440,6 +440,7 @@ function LandingContent() {
 
             <Panel title="Release Timeline" description="Track deployments and milestones.">
               <Timeline
+                variant="compact"
                 items={[
                   {
                     id: "v1-2",
