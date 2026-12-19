@@ -8,6 +8,26 @@ props:
     type: React.ReactNode[]
     default: "[]"
     description: Array of JSX elements to slide through
+  - name: autoSlide
+    type: boolean
+    default: 'false'
+    description: Advance to the next slide on an interval
+  - name: autoSlideInterval
+    type: number
+    default: '3000'
+    description: Slide timing in milliseconds when autoSlide is enabled
+  - name: label
+    type: string
+    default: "'Carousel'"
+    description: Accessible name for the carousel region
+  - name: fullWidth
+    type: boolean
+    default: 'false'
+    description: Stretch to the container instead of the default narrow width
+  - name: className
+    type: string
+    default: ''
+    description: Extra classes merged into the carousel surface
 code: |-
   import { Carousel, Panel } from "@nitrobrain/ui";
 
