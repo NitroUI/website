@@ -12,6 +12,14 @@ props:
     type: string
     default: —
     description: Description paragraphs
+  - name: eyebrow
+    type: string
+    default: —
+    description: Small caption shown above the title
+  - name: icon
+    type: ReactNode
+    default: —
+    description: Icon rendered in a tile in the top corner
   - name: variant
     type: "'default' | 'glass' | 'gradient' | 'minimal' | 'outlined'"
     default: "'default'"
@@ -27,13 +35,45 @@ props:
   - name: buttonLabel
     type: string
     default: "'Learn More'"
-    description: CTA button text
+    description: CTA button text; pass an empty string to hide it
+  - name: onButtonClick
+    type: () => void
+    default: —
+    description: Handler for the default CTA button
+  - name: actions
+    type: ReactNode
+    default: —
+    description: Custom footer content that replaces the default button, for example two links
+  - name: href
+    type: string
+    default: —
+    description: Makes the whole card a link without wrapping it in an anchor
+  - name: linkComponent
+    type: React.ElementType
+    default: "'a'"
+    description: Router link component used for href, such as Next.js Link
+  - name: linkLabel
+    type: string
+    default: title
+    description: Accessible label for the stretched card link
+  - name: external
+    type: boolean
+    default: 'false'
+    description: Opens href in a new tab with rel="noopener noreferrer"
+  - name: showArrow
+    type: boolean
+    default: 'true'
+    description: Shows the footer arrow affordance
+  - name: children
+    type: ReactNode
+    default: —
+    description: Extra content rendered between the description and the footer
   - name: imageUrl
     type: string
     default: —
     description: Card background or accent image
 code: |-
-  import { Card } from "@nitrobrain/ui";
+  import { Button, Card } from "@nitrobrain/ui";
 
   export default function Example() {
     return (
@@ -44,10 +84,15 @@ code: |-
           buttonLabel="Open Checklist"
         />
         <Card
-          variant="glass"
-          title="Glass Workspace"
-          description="A translucent surface with subtle depth and backdrop blur."
-          buttonLabel="Explore"
+          eyebrow="Open source"
+          title="NitroUI"
+          description="A typed React component library with 54 components and 15 themes."
+          actions={
+            <>
+              <Button size="sm" variant="white">Live</Button>
+              <Button size="sm" variant="white" appearance="outlined">GitHub</Button>
+            </>
+          }
         />
       </div>
     );
@@ -83,12 +128,18 @@ It is a flexible surface for content that needs a clear boundary without becomin
 - image support is optional and can be omitted without changing the layout structure
 - the action button sits in a footer row with an arrow affordance
 - `buttonLabel` defaults to "Learn More"; pass an empty string to show only the arrow
+- `actions` replaces the default button, so a card can carry several links or buttons
+- `href` turns the whole card into a link; `actions` stay clickable above it
+- `linkComponent` lets an app pass its router link, for example Next.js `Link`
+- `external` opens the link in a new tab and adds `rel="noopener noreferrer"`
+- `showArrow` hides the footer arrow when the card has no single destination
 
 ## Accessibility
 
 - keep the title concise and specific
 - make the description readable on its own
-- do not rely on the card surface alone to imply interactivity if the contents are not clickable
+- give `linkLabel` a meaningful value when the title alone is not enough
+- do not nest an interactive element inside the card link area, use `actions` instead
 
 ## Styling notes
 
@@ -113,6 +164,35 @@ It is a flexible surface for content that needs a clear boundary without becomin
   description="Version 1.0 is ready for production use."
   imageUrl="/release.png"
   buttonLabel="Read more"
+/>
+```
+
+### Card with grouped actions
+
+```tsx
+<Card
+  eyebrow="Open source"
+  title="NitroUI"
+  description="A typed React component library with 54 components and 15 themes."
+  href="/projects/nitroui"
+  actions={
+    <>
+      <a href="https://ui.nitrobrain.dev">Live</a>
+      <a href="https://github.com/NitroUI">GitHub</a>
+    </>
+  }
+/>
+```
+
+### Linked card with a router
+
+```tsx
+<Card
+  title="Component documentation"
+  description="Every prop, behavior and accessibility note in one place."
+  href="/docs"
+  linkComponent={Link}
+  linkLabel="Open component documentation"
 />
 ```
 
